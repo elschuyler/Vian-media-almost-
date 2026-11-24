@@ -1,0 +1,2012 @@
+[19:22:42.810] [Navigation] main
+[19:22:32.318] [PlaybackService] cleaning up notification, session, and owned player
+[19:22:32.293] [PlayerScreen] ON_DESTROY
+[19:22:32.283] [PlayerScreen] ON_STOP
+[19:22:29.810] [PlayerScreen] ON_PAUSE
+[19:22:29.805] [PlayerScreen] [PlayerScreen] Playback ended with repeatMode OFF -> closing PlayerScreen
+[19:22:29.801] [PlayerScreen] onTracksChanged
+[19:22:29.800] [PlayerScreen] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[19:22:29.797] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[19:22:29.796] [PlayerScreen] PositionDiscontinuity from 841672ms to 0ms (reason: 4)
+[19:22:29.793] [PlaybackService] onTimelineChanged (itemCount=0)
+[19:22:29.792] [PlayerScreen] PlaybackState changed to: STATE_IDLE
+[19:22:29.791] [PlaybackService] STATE_IDLE
+[19:22:29.790] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:22:29.788] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:22:29.788] [PlayerScreen] onIsPlayingChanged = false
+[19:22:29.786] [PlaybackService] onIsPlayingChanged = false
+[19:22:29.785] [PlayerScreen] [PlayerScreen] End of media item reached with repeatMode OFF -> closing player
+[19:22:29.785] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 5
+[19:22:29.783] [PlaybackService] onPlayWhenReadyChanged = false, reason = 5
+[19:22:29.782] [PlayerScreen] [PlayerScreen] Player reached STATE_ENDED with repeatMode OFF -> closing player
+[19:22:29.781] [PlayerScreen] PlaybackState changed to: STATE_ENDED
+[19:22:29.752] [PlaybackService] [PlaybackService] Playback ended with repeatMode OFF -> closing overlay/service & resetting widget
+[19:22:29.752] [PlaybackService] [PlaybackService] Playback ended with repeatMode OFF -> closing player/overlay/service
+[19:22:29.751] [PlaybackService] STATE_ENDED
+[19:22:29.312] [PlayerScreen] onIsPlayingChanged = true
+[19:22:29.301] [PlaybackService] onIsPlayingChanged = true
+[19:22:29.300] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:22:29.297] [PlaybackService] STATE_READY
+[19:22:28.839] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:22:28.829] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:22:28.827] [PlayerScreen] PositionDiscontinuity from 831853ms to 841661ms (reason: 1)
+[19:22:28.776] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:22:28.774] [PlaybackService] STATE_BUFFERING
+[19:22:28.773] [PlayerScreen] PositionDiscontinuity from 829890ms to 831853ms (reason: 1)
+[19:22:28.770] [PlayerScreen] onIsPlayingChanged = false
+[19:22:28.768] [PlaybackService] onIsPlayingChanged = false
+[19:22:28.768] [PlayerManager] Flushed progress to storage (829890 ms)
+[19:22:28.767] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:22:28.764] [PlaybackService] Starting 5-minute pause grace timer
+[19:22:28.763] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:16:52.138] [PlayerManager] Flushed progress to storage (493265 ms)
+[19:16:52.104] [PlayerManager] Flushed progress to storage (493234 ms)
+[19:16:52.052] [PlayerManager] Flushed progress to storage (493183 ms)
+[19:16:52.051] [PlayerScreen] ON_RESUME
+[19:16:52.051] [PlayerScreen] ON_START
+[19:16:52.051] [PlayerScreen] ON_CREATE
+[19:16:51.996] [PlayerScreen] [PlayerScreen] Attaching PlayerScreen listeners to PlaybackService player
+[19:16:51.839] [PlayerManager] Flushed progress to storage (492973 ms)
+[19:16:49.049] [PlaybackService] onIsPlayingChanged = true
+[19:16:49.047] [PlaybackService] STATE_READY
+[19:16:48.727] [PlaybackService] onIsPlayingChanged = false
+[19:16:48.726] [PlayerManager] Flushed progress to storage (490686 ms)
+[19:16:48.724] [PlaybackService] STATE_BUFFERING
+[19:16:48.714] [PlayerManager] Flushed progress to storage (490686 ms)
+[19:16:48.713] [PlayerManager] setVideoTrackEnabled(true) - video track disabled: false
+[19:16:48.713] [PlayerManager] Flushed progress to storage (490644 ms) (repeated 2x more)
+[19:16:48.671] [PlayerManager] Flushed progress to storage (490644 ms)
+[19:16:45.120] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[19:16:45.120] [PlayerManager] Flushed progress to storage (487093 ms)
+[19:16:45.119] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[19:16:45.119] [PlayerManager] Flushed progress to storage (487093 ms)
+[19:16:45.096] [PlayerManager] Flushed progress to storage (487062 ms)
+[19:16:45.046] [PlayerManager] setVideoTrackEnabled(false) - video track disabled: true
+[19:16:45.045] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[19:16:45.045] [PlayerManager] Flushed progress to storage (487010 ms) (repeated 3x more)
+[19:16:45.036] [PlayerManager] Flushed progress to storage (487010 ms)
+[19:16:40.995] [PlayerManager] Flushed progress to storage (482965 ms)
+[19:16:40.980] [PlayerScreen] ON_DESTROY
+[19:16:40.975] [PlayerScreen] Preserving video surface for floating video overlay
+[19:16:40.974] [PlayerScreen] ON_STOP
+[19:16:40.584] [PlayerManager] Flushed progress to storage (482548 ms)
+[19:16:40.555] [PlayerManager] Flushed progress to storage (482527 ms)
+[19:16:40.554] [PlayerScreen] ON_PAUSE
+[19:16:40.554] [PlayerManager] Flushed progress to storage (482372 ms) (repeated 1x more)
+[19:16:40.399] [PlayerManager] Flushed progress to storage (482372 ms)
+[19:16:34.385] [PlayerScreen] onIsPlayingChanged = true
+[19:16:34.374] [PlaybackService] onIsPlayingChanged = true
+[19:16:34.373] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:16:34.371] [PlaybackService] STATE_READY
+[19:16:34.084] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:16:34.072] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:16:34.071] [PlayerScreen] PositionDiscontinuity from 441357ms to 476536ms (reason: 1)
+[19:16:33.969] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:16:33.966] [PlaybackService] STATE_BUFFERING
+[19:16:33.965] [PlayerScreen] PositionDiscontinuity from 438665ms to 441357ms (reason: 1)
+[19:16:33.963] [PlayerScreen] onIsPlayingChanged = false
+[19:16:33.962] [PlaybackService] onIsPlayingChanged = false
+[19:16:33.961] [PlayerManager] Flushed progress to storage (438665 ms)
+[19:16:33.960] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:16:33.957] [PlaybackService] Starting 5-minute pause grace timer
+[19:16:33.956] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:16:30.857] [PlayerScreen] onIsPlayingChanged = true
+[19:16:30.847] [PlaybackService] onIsPlayingChanged = true
+[19:16:30.847] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:16:30.845] [PlaybackService] STATE_READY
+[19:16:30.684] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:16:30.672] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:16:30.671] [PlayerScreen] PositionDiscontinuity from 416610ms to 435954ms (reason: 1)
+[19:16:30.599] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:16:30.597] [PlaybackService] STATE_BUFFERING
+[19:16:30.596] [PlayerScreen] PositionDiscontinuity from 417484ms to 416610ms (reason: 1)
+[19:16:30.594] [PlayerScreen] onIsPlayingChanged = false
+[19:16:30.593] [PlaybackService] onIsPlayingChanged = false
+[19:16:30.592] [PlayerManager] Flushed progress to storage (417484 ms)
+[19:16:30.591] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:16:30.589] [PlaybackService] Starting 5-minute pause grace timer
+[19:16:30.589] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:16:28.039] [PlayerScreen] onIsPlayingChanged = true
+[19:16:28.028] [PlaybackService] onIsPlayingChanged = true
+[19:16:28.028] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:16:28.026] [PlaybackService] STATE_READY
+[19:16:27.714] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:16:27.704] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:16:27.703] [PlayerScreen] PositionDiscontinuity from 399379ms to 415091ms (reason: 1)
+[19:16:27.615] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:16:27.614] [PlaybackService] STATE_BUFFERING
+[19:16:27.613] [PlayerScreen] PositionDiscontinuity from 428098ms to 399379ms (reason: 1)
+[19:16:27.611] [PlayerScreen] onIsPlayingChanged = false
+[19:16:27.609] [PlaybackService] onIsPlayingChanged = false
+[19:16:27.609] [PlayerManager] Flushed progress to storage (428098 ms)
+[19:16:27.608] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:16:27.605] [PlaybackService] Starting 5-minute pause grace timer
+[19:16:27.605] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:15:55.027] [PlayerScreen] onIsPlayingChanged = true
+[19:15:55.017] [PlaybackService] onIsPlayingChanged = true
+[19:15:55.016] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:15:55.013] [PlaybackService] STATE_READY
+[19:15:54.942] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:15:54.931] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:15:54.930] [PlayerScreen] PositionDiscontinuity from 383427ms to 395697ms (reason: 1)
+[19:15:54.827] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:15:54.826] [PlaybackService] STATE_BUFFERING
+[19:15:54.825] [PlayerScreen] PositionDiscontinuity from 382830ms to 383427ms (reason: 1)
+[19:15:54.823] [PlayerScreen] onIsPlayingChanged = false
+[19:15:54.821] [PlaybackService] onIsPlayingChanged = false
+[19:15:54.821] [PlayerManager] Flushed progress to storage (382830 ms)
+[19:15:54.819] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:15:54.817] [PlaybackService] Starting 5-minute pause grace timer
+[19:15:54.816] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:15:53.567] [PlayerScreen] onIsPlayingChanged = true
+[19:15:53.557] [PlaybackService] onIsPlayingChanged = true
+[19:15:53.556] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:15:53.553] [PlaybackService] STATE_READY
+[19:15:53.475] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:15:53.464] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:15:53.463] [PlayerScreen] PositionDiscontinuity from 377949ms to 381937ms (reason: 1)
+[19:15:53.413] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:15:53.411] [PlaybackService] STATE_BUFFERING
+[19:15:53.410] [PlayerScreen] PositionDiscontinuity from 387146ms to 377949ms (reason: 1)
+[19:15:53.408] [PlayerScreen] onIsPlayingChanged = false
+[19:15:53.406] [PlaybackService] onIsPlayingChanged = false
+[19:15:53.404] [PlayerManager] Flushed progress to storage (387146 ms)
+[19:15:53.403] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:15:53.400] [PlaybackService] Starting 5-minute pause grace timer
+[19:15:53.399] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:14:39.792] [PlayerScreen] onIsPlayingChanged = true
+[19:14:39.781] [PlaybackService] onIsPlayingChanged = true
+[19:14:39.780] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:14:39.777] [PlaybackService] STATE_READY
+[19:14:39.753] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:14:39.742] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:14:39.740] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:14:39.738] [PlaybackService] STATE_BUFFERING
+[19:14:39.737] [PlayerScreen] PositionDiscontinuity from 274386ms to 313753ms (reason: 1)
+[19:14:39.693] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:14:39.691] [PlaybackService] STATE_READY
+[19:14:39.633] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:14:39.631] [PlaybackService] STATE_BUFFERING
+[19:14:39.631] [PlayerScreen] PositionDiscontinuity from 270997ms to 274386ms (reason: 1)
+[19:14:39.628] [PlayerScreen] onIsPlayingChanged = false
+[19:14:39.626] [PlaybackService] onIsPlayingChanged = false
+[19:14:39.626] [PlayerManager] Flushed progress to storage (270997 ms)
+[19:14:39.625] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:14:39.622] [PlaybackService] Starting 5-minute pause grace timer
+[19:14:39.621] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:14:38.267] [PlayerScreen] onIsPlayingChanged = true
+[19:14:38.255] [PlaybackService] onIsPlayingChanged = true
+[19:14:38.254] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:14:38.252] [PlaybackService] STATE_READY
+[19:14:38.054] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:14:38.039] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:14:38.037] [PlayerScreen] PositionDiscontinuity from 245250ms to 270043ms (reason: 1)
+[19:14:37.966] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:14:37.965] [PlaybackService] STATE_BUFFERING
+[19:14:37.964] [PlayerScreen] PositionDiscontinuity from 243662ms to 245250ms (reason: 1)
+[19:14:37.962] [PlayerScreen] onIsPlayingChanged = false
+[19:14:37.959] [PlaybackService] onIsPlayingChanged = false
+[19:14:37.959] [PlayerManager] Flushed progress to storage (243662 ms)
+[19:14:37.958] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:14:37.955] [PlaybackService] Starting 5-minute pause grace timer
+[19:14:37.954] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:14:35.681] [PlayerScreen] onIsPlayingChanged = true
+[19:14:35.670] [PlaybackService] onIsPlayingChanged = true
+[19:14:35.670] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:14:35.666] [PlaybackService] STATE_READY
+[19:14:35.598] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:14:35.586] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:14:35.584] [PlayerScreen] PositionDiscontinuity from 213064ms to 241549ms (reason: 1)
+[19:14:35.501] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:14:35.499] [PlaybackService] STATE_BUFFERING
+[19:14:35.498] [PlayerScreen] PositionDiscontinuity from 210815ms to 213064ms (reason: 1)
+[19:14:35.496] [PlayerScreen] onIsPlayingChanged = false
+[19:14:35.494] [PlaybackService] onIsPlayingChanged = false
+[19:14:35.493] [PlayerManager] Flushed progress to storage (210815 ms)
+[19:14:35.492] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:14:35.489] [PlaybackService] Starting 5-minute pause grace timer
+[19:14:35.488] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:14:33.989] [PlayerScreen] onIsPlayingChanged = true
+[19:14:33.977] [PlaybackService] onIsPlayingChanged = true
+[19:14:33.975] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:14:33.972] [PlaybackService] STATE_READY
+[19:14:33.789] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:14:33.773] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:14:33.772] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:14:33.770] [PlaybackService] STATE_BUFFERING
+[19:14:33.770] [PlayerScreen] PositionDiscontinuity from 178598ms to 209486ms (reason: 1)
+[19:14:33.742] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:14:33.740] [PlaybackService] STATE_READY
+[19:14:33.649] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:14:33.647] [PlaybackService] STATE_BUFFERING
+[19:14:33.646] [PlayerScreen] PositionDiscontinuity from 179344ms to 178598ms (reason: 1)
+[19:14:33.644] [PlayerScreen] onIsPlayingChanged = false
+[19:14:33.642] [PlaybackService] onIsPlayingChanged = false
+[19:14:33.642] [PlayerManager] Flushed progress to storage (179344 ms)
+[19:14:33.641] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:14:33.638] [PlaybackService] Starting 5-minute pause grace timer
+[19:14:33.637] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:14:30.228] [PlayerScreen] onIsPlayingChanged = true
+[19:14:30.218] [PlaybackService] onIsPlayingChanged = true
+[19:14:30.217] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:14:30.213] [PlaybackService] STATE_READY
+[19:14:29.962] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:14:29.953] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:14:29.951] [PlayerScreen] PositionDiscontinuity from 145395ms to 176110ms (reason: 1)
+[19:14:29.830] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:14:29.828] [PlaybackService] STATE_BUFFERING
+[19:14:29.828] [PlayerScreen] PositionDiscontinuity from 146728ms to 145395ms (reason: 1)
+[19:14:29.825] [PlayerScreen] onIsPlayingChanged = false
+[19:14:29.823] [PlaybackService] onIsPlayingChanged = false
+[19:14:29.823] [PlayerManager] Flushed progress to storage (146728 ms)
+[19:14:29.822] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:14:29.820] [PlaybackService] Starting 5-minute pause grace timer
+[19:14:29.819] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:14:24.266] [PlayerScreen] onIsPlayingChanged = true
+[19:14:24.255] [PlaybackService] onIsPlayingChanged = true
+[19:14:24.255] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:14:24.252] [PlaybackService] STATE_READY
+[19:14:23.836] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:14:23.824] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:14:23.823] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:14:23.820] [PlaybackService] STATE_BUFFERING
+[19:14:23.818] [PlayerScreen] PositionDiscontinuity from 113336ms to 141304ms (reason: 1)
+[19:14:23.770] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:14:23.768] [PlaybackService] STATE_READY
+[19:14:23.732] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:14:23.731] [PlaybackService] STATE_BUFFERING
+[19:14:23.730] [PlayerScreen] PositionDiscontinuity from 111367ms to 113336ms (reason: 1)
+[19:14:23.727] [PlayerScreen] onIsPlayingChanged = false
+[19:14:23.724] [PlaybackService] onIsPlayingChanged = false
+[19:14:23.724] [PlayerManager] Flushed progress to storage (111367 ms)
+[19:14:23.722] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:14:23.720] [PlaybackService] Starting 5-minute pause grace timer
+[19:14:23.719] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:14:22.228] [PlayerScreen] onIsPlayingChanged = true
+[19:14:22.217] [PlaybackService] onIsPlayingChanged = true
+[19:14:22.215] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:14:22.213] [PlaybackService] STATE_READY
+[19:14:21.878] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:14:21.866] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:14:21.865] [PlayerScreen] PositionDiscontinuity from 80522ms to 110061ms (reason: 1)
+[19:14:21.782] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:14:21.780] [PlaybackService] STATE_BUFFERING
+[19:14:21.779] [PlayerScreen] PositionDiscontinuity from 78280ms to 80522ms (reason: 1)
+[19:14:21.776] [PlayerScreen] onIsPlayingChanged = false
+[19:14:21.774] [PlaybackService] onIsPlayingChanged = false
+[19:14:21.774] [PlayerManager] Flushed progress to storage (78280 ms)
+[19:14:21.773] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:14:21.770] [PlaybackService] Starting 5-minute pause grace timer
+[19:14:21.769] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:14:19.841] [PlayerScreen] onIsPlayingChanged = true
+[19:14:19.829] [PlaybackService] onIsPlayingChanged = true
+[19:14:19.828] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:14:19.825] [PlaybackService] STATE_READY
+[19:14:19.583] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:14:19.570] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:14:19.568] [PlayerScreen] PositionDiscontinuity from 57088ms to 76800ms (reason: 1)
+[19:14:19.506] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:14:19.502] [PlaybackService] STATE_BUFFERING
+[19:14:19.501] [PlayerScreen] PositionDiscontinuity from 58092ms to 57088ms (reason: 1)
+[19:14:19.496] [PlayerScreen] onIsPlayingChanged = false
+[19:14:19.493] [PlaybackService] onIsPlayingChanged = false
+[19:14:19.493] [PlayerManager] Flushed progress to storage (58092 ms)
+[19:14:19.491] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:14:19.487] [PlaybackService] Starting 5-minute pause grace timer
+[19:14:19.486] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:13:39.514] [PlayerScreen] onIsPlayingChanged = true
+[19:13:39.503] [PlaybackService] onIsPlayingChanged = true
+[19:13:39.501] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:13:39.499] [PlaybackService] STATE_READY
+[19:13:39.248] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:13:39.231] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:13:39.228] [PlayerScreen] PositionDiscontinuity from 3424ms to 18283ms (reason: 1)
+[19:13:39.125] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:13:39.124] [PlaybackService] STATE_BUFFERING
+[19:13:39.122] [PlayerScreen] PositionDiscontinuity from 1941ms to 3424ms (reason: 1)
+[19:13:39.119] [PlayerScreen] onIsPlayingChanged = false
+[19:13:39.117] [PlaybackService] onIsPlayingChanged = false
+[19:13:39.117] [PlayerManager] Flushed progress to storage (1941 ms)
+[19:13:39.115] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:13:39.113] [PlaybackService] Starting 5-minute pause grace timer
+[19:13:39.112] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:13:37.018] [PlayerScreen] onIsPlayingChanged = true
+[19:13:37.001] [PlaybackService] onIsPlayingChanged = true
+[19:13:37.000] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:13:36.992] [PlaybackService] STATE_READY
+[19:13:36.862] [PlayerScreen] 256x128 rot=0. isPortrait=false
+[19:13:36.718] [PlayerScreen] onTracksChanged
+[19:13:36.718] [PlaybackService] onTimelineChanged (itemCount=1) (repeated 1x more)
+[19:13:36.670] [PlaybackService] onTimelineChanged (itemCount=1)
+[19:13:36.635] [PlayerScreen] ON_RESUME
+[19:13:36.635] [PlayerScreen] ON_START
+[19:13:36.635] [PlayerScreen] ON_CREATE
+[19:13:36.634] [PlayerScreen] [PlayerScreen] Attaching PlayerScreen listeners to PlaybackService player
+[19:13:36.615] [PlaybackService] ACTION_APPLY_STAGED
+[19:13:36.610] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:13:36.607] [PlaybackService] STATE_BUFFERING
+[19:13:36.602] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[19:13:36.594] [PlaybackService] onTimelineChanged (itemCount=1)
+[19:13:36.546] [PlayerManager] [PlayerManager] PlaybackService creating single owned ExoPlayer
+[19:13:36.458] [PlayerScreen] ON_RESUME
+[19:13:36.458] [PlayerScreen] ON_START
+[19:13:36.458] [PlayerScreen] ON_CREATE
+[19:13:36.344] [PlayerManager] Staged playback request (1 items, idx=0, append=false)
+[19:13:36.263] [System] [System] LogCatcher initialized. Storage ready.
+[19:13:24.101] [PlaybackService] cleaning up notification, session, and owned player
+[19:13:24.069] [PlayerScreen] ON_DESTROY
+[19:13:24.059] [PlayerScreen] ON_STOP
+[19:13:23.606] [PlayerScreen] [PlayerScreen] Playback ended with repeatMode OFF -> closing PlayerScreen
+[19:13:23.595] [PlayerScreen] ON_PAUSE
+[19:13:23.590] [PlayerScreen] onTracksChanged
+[19:13:23.590] [PlayerScreen] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[19:13:23.588] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[19:13:23.587] [PlayerScreen] PositionDiscontinuity from 1329355ms to 0ms (reason: 4)
+[19:13:23.583] [PlaybackService] onTimelineChanged (itemCount=0)
+[19:13:23.582] [PlayerScreen] PlaybackState changed to: STATE_IDLE
+[19:13:23.581] [PlaybackService] STATE_IDLE
+[19:13:23.580] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:13:23.578] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:13:23.577] [PlayerScreen] onIsPlayingChanged = false
+[19:13:23.575] [PlaybackService] onIsPlayingChanged = false
+[19:13:23.574] [PlayerScreen] [PlayerScreen] End of media item reached with repeatMode OFF -> closing player
+[19:13:23.574] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 5
+[19:13:23.572] [PlaybackService] onPlayWhenReadyChanged = false, reason = 5
+[19:13:23.571] [PlayerScreen] [PlayerScreen] Player reached STATE_ENDED with repeatMode OFF -> closing player
+[19:13:23.569] [PlayerScreen] PlaybackState changed to: STATE_ENDED
+[19:13:23.537] [PlaybackService] [PlaybackService] Playback ended with repeatMode OFF -> closing overlay/service & resetting widget
+[19:13:23.536] [PlaybackService] [PlaybackService] Playback ended with repeatMode OFF -> closing player/overlay/service
+[19:13:23.536] [PlaybackService] STATE_ENDED
+[19:13:23.098] [PlayerScreen] onIsPlayingChanged = true
+[19:13:23.091] [PlaybackService] onIsPlayingChanged = true
+[19:13:23.090] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:13:23.089] [PlaybackService] STATE_READY
+[19:13:22.650] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:13:22.641] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:13:22.640] [PlayerScreen] PositionDiscontinuity from 1301581ms to 1329341ms (reason: 1)
+[19:13:22.538] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:13:22.537] [PlaybackService] STATE_BUFFERING
+[19:13:22.536] [PlayerScreen] PositionDiscontinuity from 1299306ms to 1301581ms (reason: 1)
+[19:13:22.533] [PlayerScreen] onIsPlayingChanged = false
+[19:13:22.530] [PlaybackService] onIsPlayingChanged = false
+[19:13:22.530] [PlayerManager] Flushed progress to storage (1299306 ms)
+[19:13:22.528] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:13:22.526] [PlaybackService] Starting 5-minute pause grace timer
+[19:13:22.526] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:13:21.797] [PlayerScreen] onIsPlayingChanged = true
+[19:13:21.787] [PlaybackService] onIsPlayingChanged = true
+[19:13:21.785] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:13:21.782] [PlaybackService] STATE_READY
+[19:13:21.616] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:13:21.607] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:13:21.606] [PlayerScreen] PositionDiscontinuity from 1259701ms to 1298603ms (reason: 1)
+[19:13:21.482] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:13:21.481] [PlaybackService] STATE_BUFFERING
+[19:13:21.480] [PlayerScreen] PositionDiscontinuity from 1257111ms to 1259701ms (reason: 1)
+[19:13:21.479] [PlayerScreen] onIsPlayingChanged = false
+[19:13:21.477] [PlaybackService] onIsPlayingChanged = false
+[19:13:21.477] [PlayerManager] Flushed progress to storage (1257111 ms)
+[19:13:21.476] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:13:21.475] [PlaybackService] Starting 5-minute pause grace timer
+[19:13:21.474] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:13:20.754] [PlayerScreen] onIsPlayingChanged = true
+[19:13:20.744] [PlaybackService] onIsPlayingChanged = true
+[19:13:20.744] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:13:20.741] [PlaybackService] STATE_READY
+[19:13:20.467] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:13:20.457] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:13:20.456] [PlayerScreen] PositionDiscontinuity from 1224068ms to 1256429ms (reason: 1)
+[19:13:20.356] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:13:20.354] [PlaybackService] STATE_BUFFERING
+[19:13:20.353] [PlayerScreen] PositionDiscontinuity from 1222380ms to 1224068ms (reason: 1)
+[19:13:20.350] [PlayerScreen] onIsPlayingChanged = false
+[19:13:20.348] [PlaybackService] onIsPlayingChanged = false
+[19:13:20.348] [PlayerManager] Flushed progress to storage (1222380 ms)
+[19:13:20.346] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:13:20.344] [PlaybackService] Starting 5-minute pause grace timer
+[19:13:20.343] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:13:19.171] [PlayerScreen] onIsPlayingChanged = true
+[19:13:19.163] [PlaybackService] onIsPlayingChanged = true
+[19:13:19.162] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:13:19.161] [PlaybackService] STATE_READY
+[19:13:18.766] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:13:18.755] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:13:18.754] [PlayerScreen] PositionDiscontinuity from 1186569ms to 1221721ms (reason: 1)
+[19:13:18.668] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:13:18.667] [PlaybackService] STATE_BUFFERING
+[19:13:18.666] [PlayerScreen] PositionDiscontinuity from 1182487ms to 1186569ms (reason: 1)
+[19:13:18.664] [PlayerScreen] onIsPlayingChanged = false
+[19:13:18.663] [PlaybackService] onIsPlayingChanged = false
+[19:13:18.663] [PlayerManager] Flushed progress to storage (1182487 ms)
+[19:13:18.661] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:13:18.659] [PlaybackService] Starting 5-minute pause grace timer
+[19:13:18.659] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:13:17.505] [PlayerScreen] onIsPlayingChanged = true
+[19:13:17.494] [PlaybackService] onIsPlayingChanged = true
+[19:13:17.493] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:13:17.491] [PlaybackService] STATE_READY
+[19:13:17.243] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:13:17.227] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:13:17.225] [PlayerScreen] PositionDiscontinuity from 1156539ms to 1181306ms (reason: 1)
+[19:13:17.119] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:13:17.117] [PlaybackService] STATE_BUFFERING
+[19:13:17.116] [PlayerScreen] PositionDiscontinuity from 1155599ms to 1156539ms (reason: 1)
+[19:13:17.114] [PlayerScreen] onIsPlayingChanged = false
+[19:13:17.113] [PlaybackService] onIsPlayingChanged = false
+[19:13:17.112] [PlayerManager] Flushed progress to storage (1155599 ms)
+[19:13:17.111] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:13:17.109] [PlaybackService] Starting 5-minute pause grace timer
+[19:13:17.108] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:13:15.683] [PlayerScreen] onIsPlayingChanged = true
+[19:13:15.671] [PlaybackService] onIsPlayingChanged = true
+[19:13:15.670] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:13:15.666] [PlaybackService] STATE_READY
+[19:13:15.168] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:13:15.156] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:13:15.155] [PlayerScreen] PositionDiscontinuity from 1137382ms to 1154081ms (reason: 1)
+[19:13:15.051] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:13:15.049] [PlaybackService] STATE_BUFFERING
+[19:13:15.048] [PlayerScreen] PositionDiscontinuity from 1140216ms to 1137382ms (reason: 1)
+[19:13:15.046] [PlayerScreen] onIsPlayingChanged = false
+[19:13:15.044] [PlaybackService] onIsPlayingChanged = false
+[19:13:15.044] [PlayerManager] Flushed progress to storage (1140216 ms)
+[19:13:15.043] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:13:15.041] [PlaybackService] Starting 5-minute pause grace timer
+[19:13:15.040] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:13:11.422] [PlayerScreen] onIsPlayingChanged = true
+[19:13:11.411] [PlaybackService] onIsPlayingChanged = true
+[19:13:11.409] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:13:11.407] [PlaybackService] STATE_READY
+[19:13:11.349] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:13:11.338] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:13:11.337] [PlayerScreen] PositionDiscontinuity from 1125694ms to 1136067ms (reason: 1)
+[19:13:11.268] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:13:11.266] [PlaybackService] STATE_BUFFERING
+[19:13:11.265] [PlayerScreen] PositionDiscontinuity from 1143802ms to 1125694ms (reason: 1)
+[19:13:11.263] [PlayerScreen] onIsPlayingChanged = false
+[19:13:11.262] [PlaybackService] onIsPlayingChanged = false
+[19:13:11.261] [PlayerManager] Flushed progress to storage (1143802 ms)
+[19:13:11.260] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:13:11.258] [PlaybackService] Starting 5-minute pause grace timer
+[19:13:11.257] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:11:37.421] [PlayerScreen] onIsPlayingChanged = true
+[19:11:37.410] [PlaybackService] onIsPlayingChanged = true
+[19:11:37.409] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:11:37.406] [PlaybackService] STATE_READY
+[19:11:37.164] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:11:37.142] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:11:37.140] [PlayerScreen] PositionDiscontinuity from 1012538ms to 1031414ms (reason: 1)
+[19:11:37.053] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:11:37.051] [PlaybackService] STATE_BUFFERING
+[19:11:37.051] [PlayerScreen] PositionDiscontinuity from 1023570ms to 1012538ms (reason: 1)
+[19:11:37.048] [PlayerScreen] onIsPlayingChanged = false
+[19:11:37.047] [PlaybackService] onIsPlayingChanged = false
+[19:11:37.046] [PlayerManager] Flushed progress to storage (1023570 ms)
+[19:11:37.045] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:11:37.043] [PlaybackService] Starting 5-minute pause grace timer
+[19:11:37.042] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:11:26.060] [PlayerScreen] onIsPlayingChanged = true
+[19:11:26.050] [PlaybackService] onIsPlayingChanged = true
+[19:11:26.049] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:11:26.047] [PlaybackService] STATE_READY
+[19:11:25.530] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:11:25.521] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:11:25.520] [PlayerScreen] PositionDiscontinuity from 989698ms to 1010552ms (reason: 1)
+[19:11:25.435] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:11:25.433] [PlaybackService] STATE_BUFFERING
+[19:11:25.432] [PlayerScreen] PositionDiscontinuity from 996789ms to 989698ms (reason: 1)
+[19:11:25.430] [PlayerScreen] onIsPlayingChanged = false
+[19:11:25.428] [PlaybackService] onIsPlayingChanged = false
+[19:11:25.427] [PlayerManager] Flushed progress to storage (996789 ms)
+[19:11:25.426] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:11:25.424] [PlaybackService] Starting 5-minute pause grace timer
+[19:11:25.423] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:11:13.000] [PlayerScreen] onIsPlayingChanged = true
+[19:11:12.989] [PlaybackService] onIsPlayingChanged = true
+[19:11:12.987] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:11:12.984] [PlaybackService] STATE_READY
+[19:11:12.713] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:11:12.703] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:11:12.701] [PlayerScreen] PositionDiscontinuity from 952269ms to 982062ms (reason: 1)
+[19:11:12.603] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:11:12.599] [PlaybackService] STATE_BUFFERING
+[19:11:12.599] [PlayerScreen] PositionDiscontinuity from 953986ms to 952269ms (reason: 1)
+[19:11:12.595] [PlayerScreen] onIsPlayingChanged = false
+[19:11:12.593] [PlaybackService] onIsPlayingChanged = false
+[19:11:12.593] [PlayerManager] Flushed progress to storage (953986 ms)
+[19:11:12.592] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:11:12.589] [PlaybackService] Starting 5-minute pause grace timer
+[19:11:12.588] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:11:08.996] [PlayerScreen] onIsPlayingChanged = true
+[19:11:08.986] [PlaybackService] onIsPlayingChanged = true
+[19:11:08.985] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:11:08.984] [PlaybackService] STATE_READY
+[19:11:08.830] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:11:08.819] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:11:08.818] [PlayerScreen] PositionDiscontinuity from 944090ms to 950160ms (reason: 1)
+[19:11:08.783] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:11:08.781] [PlaybackService] STATE_BUFFERING
+[19:11:08.781] [PlayerScreen] PositionDiscontinuity from 958796ms to 944090ms (reason: 1)
+[19:11:08.778] [PlayerScreen] onIsPlayingChanged = false
+[19:11:08.776] [PlaybackService] onIsPlayingChanged = false
+[19:11:08.776] [PlayerManager] Flushed progress to storage (958796 ms)
+[19:11:08.774] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:11:08.772] [PlaybackService] Starting 5-minute pause grace timer
+[19:11:08.771] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:09:54.503] [PlayerScreen] onIsPlayingChanged = true
+[19:09:54.493] [PlaybackService] onIsPlayingChanged = true
+[19:09:54.492] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:09:54.488] [PlaybackService] STATE_READY
+[19:09:54.200] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:09:54.190] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:09:54.189] [PlayerScreen] PositionDiscontinuity from 841550ms to 869828ms (reason: 1)
+[19:09:54.086] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:09:54.084] [PlaybackService] STATE_BUFFERING
+[19:09:54.084] [PlayerScreen] PositionDiscontinuity from 842430ms to 841550ms (reason: 1)
+[19:09:54.081] [PlayerScreen] onIsPlayingChanged = false
+[19:09:54.080] [PlaybackService] onIsPlayingChanged = false
+[19:09:54.079] [PlayerManager] Flushed progress to storage (842430 ms)
+[19:09:54.078] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:09:54.076] [PlaybackService] Starting 5-minute pause grace timer
+[19:09:54.075] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:09:47.983] [PlayerScreen] onIsPlayingChanged = true
+[19:09:47.973] [PlaybackService] onIsPlayingChanged = true
+[19:09:47.972] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:09:47.969] [PlaybackService] STATE_READY
+[19:09:47.518] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:09:47.505] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:09:47.504] [PlayerScreen] PositionDiscontinuity from 814631ms to 835325ms (reason: 1)
+[19:09:47.418] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:09:47.417] [PlaybackService] STATE_BUFFERING
+[19:09:47.416] [PlayerScreen] PositionDiscontinuity from 845547ms to 814631ms (reason: 1)
+[19:09:47.414] [PlayerScreen] onIsPlayingChanged = false
+[19:09:47.413] [PlaybackService] onIsPlayingChanged = false
+[19:09:47.412] [PlayerManager] Flushed progress to storage (845547 ms)
+[19:09:47.411] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:09:47.409] [PlaybackService] Starting 5-minute pause grace timer
+[19:09:47.409] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:09:12.948] [PlayerScreen] onIsPlayingChanged = true
+[19:09:12.938] [PlaybackService] onIsPlayingChanged = true
+[19:09:12.937] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:09:12.936] [PlaybackService] STATE_READY
+[19:09:12.463] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:09:12.452] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:09:12.451] [PlayerScreen] PositionDiscontinuity from 777407ms to 804398ms (reason: 1)
+[19:09:12.364] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:09:12.362] [PlaybackService] STATE_BUFFERING
+[19:09:12.361] [PlayerScreen] PositionDiscontinuity from 772948ms to 777407ms (reason: 1)
+[19:09:12.359] [PlayerScreen] onIsPlayingChanged = false
+[19:09:12.357] [PlaybackService] onIsPlayingChanged = false
+[19:09:12.357] [PlayerManager] Flushed progress to storage (772948 ms)
+[19:09:12.356] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:09:12.354] [PlaybackService] Starting 5-minute pause grace timer
+[19:09:12.353] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:09:11.474] [PlayerScreen] onIsPlayingChanged = true
+[19:09:11.463] [PlaybackService] onIsPlayingChanged = true
+[19:09:11.462] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:09:11.460] [PlaybackService] STATE_READY
+[19:09:11.061] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:09:11.050] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:09:11.049] [PlayerScreen] PositionDiscontinuity from 742168ms to 772597ms (reason: 1)
+[19:09:10.964] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:09:10.963] [PlaybackService] STATE_BUFFERING
+[19:09:10.962] [PlayerScreen] PositionDiscontinuity from 742761ms to 742168ms (reason: 1)
+[19:09:10.959] [PlayerScreen] onIsPlayingChanged = false
+[19:09:10.957] [PlaybackService] onIsPlayingChanged = false
+[19:09:10.957] [PlayerManager] Flushed progress to storage (742761 ms)
+[19:09:10.956] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:09:10.953] [PlaybackService] Starting 5-minute pause grace timer
+[19:09:10.952] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:09:06.887] [PlayerScreen] onIsPlayingChanged = true
+[19:09:06.877] [PlaybackService] onIsPlayingChanged = true
+[19:09:06.876] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:09:06.874] [PlaybackService] STATE_READY
+[19:09:06.695] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:09:06.684] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:09:06.683] [PlayerScreen] PositionDiscontinuity from 730898ms to 738354ms (reason: 1)
+[19:09:06.646] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:09:06.645] [PlaybackService] STATE_BUFFERING
+[19:09:06.644] [PlayerScreen] PositionDiscontinuity from 782959ms to 730898ms (reason: 1)
+[19:09:06.642] [PlayerScreen] onIsPlayingChanged = false
+[19:09:06.640] [PlaybackService] onIsPlayingChanged = false
+[19:09:06.640] [PlayerManager] Flushed progress to storage (782959 ms)
+[19:09:06.639] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:09:06.636] [PlaybackService] Starting 5-minute pause grace timer
+[19:09:06.635] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:07:08.096] [PlayerScreen] onIsPlayingChanged = true
+[19:07:08.084] [PlaybackService] onIsPlayingChanged = true
+[19:07:08.082] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:07:08.079] [PlaybackService] STATE_READY
+[19:07:07.695] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:07:07.682] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:07:07.681] [PlayerScreen] PositionDiscontinuity from 617499ms to 641414ms (reason: 1)
+[19:07:07.626] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:07:07.624] [PlaybackService] STATE_BUFFERING
+[19:07:07.624] [PlayerScreen] PositionDiscontinuity from 612037ms to 617499ms (reason: 1)
+[19:07:07.622] [PlayerScreen] onIsPlayingChanged = false
+[19:07:07.620] [PlaybackService] onIsPlayingChanged = false
+[19:07:07.620] [PlayerManager] Flushed progress to storage (612037 ms)
+[19:07:07.619] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:07:07.617] [PlaybackService] Starting 5-minute pause grace timer
+[19:07:07.616] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:03:13.985] [PlayerScreen] onIsPlayingChanged = true
+[19:03:13.972] [PlaybackService] onIsPlayingChanged = true
+[19:03:13.971] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:03:13.962] [PlaybackService] STATE_READY
+[19:03:13.820] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:03:13.811] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:03:13.810] [PlayerScreen] PositionDiscontinuity from 315198ms to 332141ms (reason: 1)
+[19:03:13.758] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:03:13.756] [PlaybackService] STATE_BUFFERING
+[19:03:13.755] [PlayerScreen] PositionDiscontinuity from 312614ms to 315198ms (reason: 1)
+[19:03:13.753] [PlayerScreen] onIsPlayingChanged = false
+[19:03:13.751] [PlaybackService] onIsPlayingChanged = false
+[19:03:13.750] [PlayerManager] Flushed progress to storage (312614 ms)
+[19:03:13.749] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:03:13.747] [PlaybackService] Starting 5-minute pause grace timer
+[19:03:13.746] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:03:12.750] [PlayerScreen] onIsPlayingChanged = true
+[19:03:12.736] [PlaybackService] onIsPlayingChanged = true
+[19:03:12.735] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:03:12.729] [PlaybackService] STATE_READY
+[19:03:12.206] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:03:12.195] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:03:12.195] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:03:12.193] [PlaybackService] STATE_BUFFERING
+[19:03:12.192] [PlayerScreen] PositionDiscontinuity from 281534ms to 311564ms (reason: 1)
+[19:03:12.187] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:03:12.184] [PlaybackService] STATE_READY
+[19:03:12.076] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:03:12.074] [PlaybackService] STATE_BUFFERING
+[19:03:12.074] [PlayerScreen] PositionDiscontinuity from 278006ms to 281534ms (reason: 1)
+[19:03:12.070] [PlayerScreen] onIsPlayingChanged = false
+[19:03:12.067] [PlaybackService] onIsPlayingChanged = false
+[19:03:12.066] [PlayerManager] Flushed progress to storage (278006 ms)
+[19:03:12.065] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:03:12.062] [PlaybackService] Starting 5-minute pause grace timer
+[19:03:12.062] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:03:11.058] [PlayerScreen] onIsPlayingChanged = true
+[19:03:11.047] [PlaybackService] onIsPlayingChanged = true
+[19:03:11.046] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:03:11.042] [PlaybackService] STATE_READY
+[19:03:10.819] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:03:10.809] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:03:10.808] [PlayerScreen] PositionDiscontinuity from 247377ms to 277394ms (reason: 1)
+[19:03:10.707] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:03:10.705] [PlaybackService] STATE_BUFFERING
+[19:03:10.704] [PlayerScreen] PositionDiscontinuity from 248673ms to 247377ms (reason: 1)
+[19:03:10.702] [PlayerScreen] onIsPlayingChanged = false
+[19:03:10.701] [PlaybackService] onIsPlayingChanged = false
+[19:03:10.700] [PlayerManager] Flushed progress to storage (248673 ms)
+[19:03:10.699] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:03:10.697] [PlaybackService] Starting 5-minute pause grace timer
+[19:03:10.696] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:03:02.992] [PlayerScreen] onIsPlayingChanged = true
+[19:03:02.978] [PlaybackService] onIsPlayingChanged = true
+[19:03:02.977] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:03:02.973] [PlaybackService] STATE_READY
+[19:03:02.652] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:03:02.639] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:03:02.637] [PlayerScreen] PositionDiscontinuity from 231708ms to 239571ms (reason: 1)
+[19:03:02.590] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:03:02.588] [PlaybackService] STATE_BUFFERING
+[19:03:02.587] [PlayerScreen] PositionDiscontinuity from 229292ms to 231708ms (reason: 1)
+[19:03:02.585] [PlayerScreen] onIsPlayingChanged = false
+[19:03:02.583] [PlaybackService] onIsPlayingChanged = false
+[19:03:02.583] [PlayerManager] Flushed progress to storage (229292 ms)
+[19:03:02.581] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:03:02.579] [PlaybackService] Starting 5-minute pause grace timer
+[19:03:02.578] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:03:01.193] [PlayerScreen] onIsPlayingChanged = true
+[19:03:01.180] [PlaybackService] onIsPlayingChanged = true
+[19:03:01.179] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:03:01.175] [PlaybackService] STATE_READY
+[19:03:00.855] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:03:00.843] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:03:00.841] [PlayerScreen] PositionDiscontinuity from 208798ms to 227828ms (reason: 1)
+[19:03:00.739] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:03:00.737] [PlaybackService] STATE_BUFFERING
+[19:03:00.736] [PlayerScreen] PositionDiscontinuity from 208221ms to 208798ms (reason: 1)
+[19:03:00.734] [PlayerScreen] onIsPlayingChanged = false
+[19:03:00.732] [PlaybackService] onIsPlayingChanged = false
+[19:03:00.732] [PlayerManager] Flushed progress to storage (208221 ms)
+[19:03:00.730] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:03:00.728] [PlaybackService] Starting 5-minute pause grace timer
+[19:03:00.727] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:02:59.861] [PlayerScreen] onIsPlayingChanged = true
+[19:02:59.851] [PlaybackService] onIsPlayingChanged = true
+[19:02:59.850] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:02:59.847] [PlaybackService] STATE_READY
+[19:02:59.707] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:02:59.696] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:02:59.694] [PlayerScreen] PositionDiscontinuity from 199890ms to 207335ms (reason: 1)
+[19:02:59.665] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:02:59.662] [PlaybackService] STATE_BUFFERING
+[19:02:59.661] [PlayerScreen] PositionDiscontinuity from 197641ms to 199890ms (reason: 1)
+[19:02:59.656] [PlayerScreen] onIsPlayingChanged = false
+[19:02:59.653] [PlaybackService] onIsPlayingChanged = false
+[19:02:59.652] [PlayerManager] Flushed progress to storage (197641 ms)
+[19:02:59.649] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:02:59.646] [PlaybackService] Starting 5-minute pause grace timer
+[19:02:59.645] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:02:57.908] [PlayerScreen] onIsPlayingChanged = true
+[19:02:57.896] [PlaybackService] onIsPlayingChanged = true
+[19:02:57.895] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:02:57.892] [PlaybackService] STATE_READY
+[19:02:57.686] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:02:57.676] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:02:57.675] [PlayerScreen] PositionDiscontinuity from 167941ms to 196095ms (reason: 1)
+[19:02:57.573] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:02:57.571] [PlaybackService] STATE_BUFFERING
+[19:02:57.570] [PlayerScreen] PositionDiscontinuity from 170455ms to 167941ms (reason: 1)
+[19:02:57.567] [PlayerScreen] onIsPlayingChanged = false
+[19:02:57.565] [PlaybackService] onIsPlayingChanged = false
+[19:02:57.565] [PlayerManager] Flushed progress to storage (170455 ms)
+[19:02:57.564] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:02:57.561] [PlaybackService] Starting 5-minute pause grace timer
+[19:02:57.561] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:02:30.962] [PlayerScreen] onIsPlayingChanged = true
+[19:02:30.951] [PlaybackService] onIsPlayingChanged = true
+[19:02:30.950] [PlayerScreen] PlaybackState changed to: STATE_READY
+[19:02:30.947] [PlaybackService] STATE_READY
+[19:02:30.782] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[19:02:30.772] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:02:30.771] [PlayerScreen] PositionDiscontinuity from 117847ms to 139004ms (reason: 1)
+[19:02:30.669] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[19:02:30.667] [PlaybackService] STATE_BUFFERING
+[19:02:30.666] [PlayerScreen] PositionDiscontinuity from 117749ms to 117847ms (reason: 1)
+[19:02:30.663] [PlayerScreen] onIsPlayingChanged = false
+[19:02:30.661] [PlaybackService] onIsPlayingChanged = false
+[19:02:30.660] [PlayerManager] Flushed progress to storage (117749 ms)
+[19:02:30.659] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[19:02:30.657] [PlaybackService] Starting 5-minute pause grace timer
+[19:02:30.656] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[19:02:27.740] [PlayerManager] Flushed progress to storage (114259 ms)
+[19:02:27.684] [PlayerManager] Flushed progress to storage (114147 ms)
+[19:02:27.573] [PlayerManager] Flushed progress to storage (114049 ms)
+[19:02:27.572] [PlayerScreen] ON_RESUME
+[19:02:27.572] [PlayerScreen] ON_START
+[19:02:27.571] [PlayerScreen] ON_CREATE
+[19:02:27.440] [PlayerScreen] [PlayerScreen] Attaching PlayerScreen listeners to PlaybackService player
+[19:02:27.172] [PlayerManager] Flushed progress to storage (113571 ms)
+[19:00:51.568] [PlaybackService] onIsPlayingChanged = true
+[19:00:51.566] [PlaybackService] STATE_READY
+[19:00:51.566] [PlaybackService] onTimelineChanged (itemCount=1) (repeated 1x more)
+[19:00:51.407] [PlaybackService] onTimelineChanged (itemCount=1)
+[19:00:51.120] [PlaybackService] ACTION_VIDEO_OVERLAY
+[19:00:51.113] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[19:00:51.108] [PlaybackService] STATE_BUFFERING
+[19:00:51.102] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[19:00:51.094] [PlaybackService] onTimelineChanged (itemCount=1)
+[19:00:51.003] [PlayerManager] [PlayerManager] PlaybackService creating single owned ExoPlayer
+[19:00:50.981] [PlayerManager] Staged playback request (1 items, idx=0, append=false)
+[19:00:50.954] [MainActivity] isMini=false, isPip=true, urisCount=1
+[19:00:50.856] [System] [System] LogCatcher initialized. Storage ready.
+[18:57:40.972] [PlaybackService] cleaning up notification, session, and owned player
+[18:57:40.969] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[18:57:40.947] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[18:57:40.941] [PlaybackService] onTimelineChanged (itemCount=0)
+[18:57:40.937] [PlaybackService] STATE_IDLE
+[18:57:40.931] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:57:40.929] [PlaybackService] [PlaybackService] Playback ended with repeatMode OFF -> closing overlay/service & resetting widget
+[18:57:40.899] [PlayerScreen] ON_DESTROY
+[18:57:40.896] [PlayerScreen] onIsPlayingChanged = false
+[18:57:40.892] [PlaybackService] onIsPlayingChanged = false
+[18:57:40.891] [PlayerScreen] [PlayerScreen] End of media item reached with repeatMode OFF -> closing player
+[18:57:40.888] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 5
+[18:57:40.884] [PlaybackService] Starting 5-minute pause grace timer
+[18:57:40.882] [PlaybackService] onPlayWhenReadyChanged = false, reason = 5
+[18:57:40.882] [PlaybackService] onTimelineChanged (itemCount=9) (repeated 1x more)
+[18:55:47.973] [PlaybackService] onTimelineChanged (itemCount=9)
+[18:53:10.117] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[18:53:10.117] [PlayerManager] Flushed progress to storage (2129 ms) (repeated 1x more)
+[18:53:10.111] [PlayerManager] Flushed progress to storage (2129 ms)
+[18:53:10.111] [PlayerScreen] Detaching video surface and halting video codec for background audio playback
+[18:53:10.110] [PlayerScreen] ON_STOP
+[18:53:09.972] [PlayerManager] Flushed progress to storage (1982 ms)
+[18:53:09.968] [PlayerScreen] ON_PAUSE
+[18:53:07.677] [PlayerScreen] onIsPlayingChanged = true
+[18:53:07.665] [PlaybackService] onIsPlayingChanged = true
+[18:53:07.664] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:53:07.662] [PlaybackService] STATE_READY
+[18:53:07.662] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation (repeated 2x more)
+[18:53:07.536] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[18:53:07.524] [PlayerScreen] onTracksChanged
+[18:53:07.490] [PlaybackService] onTimelineChanged (itemCount=9)
+[18:53:07.478] [PlayerManager] setVideoTrackEnabled(false) - video track disabled: true
+[18:53:07.476] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[18:53:07.470] [PlaybackService] onTimelineChanged (itemCount=9)
+[18:53:07.406] [PlayerScreen] ON_RESUME
+[18:53:07.406] [PlayerScreen] ON_START
+[18:53:07.405] [PlayerScreen] ON_CREATE
+[18:53:07.404] [PlayerScreen] [PlayerScreen] Attaching PlayerScreen listeners to PlaybackService player
+[18:53:07.380] [PlaybackService] ACTION_APPLY_STAGED
+[18:53:07.371] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:53:07.365] [PlaybackService] STATE_BUFFERING
+[18:53:07.359] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[18:53:07.329] [PlaybackService] onTimelineChanged (itemCount=9)
+[18:53:07.259] [PlayerManager] [PlayerManager] PlaybackService creating single owned ExoPlayer
+[18:53:07.208] [PlayerScreen] ON_RESUME
+[18:53:07.207] [PlayerScreen] ON_START
+[18:53:07.207] [PlayerScreen] ON_CREATE
+[18:53:07.141] [PlayerManager] Staged playback request (9 items, idx=1, append=false)
+[18:53:07.140] [PlayerManager] initSessionBackgroundPlayForNewMedia(isAudio=true) -> true
+[18:53:07.008] [PlayerManager] setPendingQueue with 9 items at index 1 (implicit=true)
+[18:52:56.553] [Navigation] main
+[18:52:56.395] [System] [System] LogCatcher initialized. Storage ready.
+[18:47:34.236] [PlaybackService] cleaning up notification, session, and owned player
+[18:47:34.213] [PlayerScreen] ON_DESTROY
+[18:47:34.207] [PlayerScreen] ON_STOP
+[18:47:33.832] [PlayerScreen] [PlayerScreen] Playback ended with repeatMode OFF -> closing PlayerScreen
+[18:47:33.808] [PlayerScreen] ON_PAUSE
+[18:47:33.800] [PlayerScreen] onTracksChanged
+[18:47:33.799] [PlayerScreen] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[18:47:33.796] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[18:47:33.795] [PlayerScreen] PositionDiscontinuity from 575072ms to 0ms (reason: 4)
+[18:47:33.791] [PlaybackService] onTimelineChanged (itemCount=0)
+[18:47:33.789] [PlayerScreen] PlaybackState changed to: STATE_IDLE
+[18:47:33.787] [PlaybackService] STATE_IDLE
+[18:47:33.786] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:47:33.784] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:47:33.784] [PlayerScreen] onIsPlayingChanged = false
+[18:47:33.782] [PlaybackService] onIsPlayingChanged = false
+[18:47:33.782] [PlayerScreen] [PlayerScreen] End of media item reached with repeatMode OFF -> closing player
+[18:47:33.781] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 5
+[18:47:33.780] [PlaybackService] onPlayWhenReadyChanged = false, reason = 5
+[18:47:33.780] [PlayerScreen] [PlayerScreen] Player reached STATE_ENDED with repeatMode OFF -> closing player
+[18:47:33.779] [PlayerScreen] PlaybackState changed to: STATE_ENDED
+[18:47:33.740] [PlaybackService] [PlaybackService] Playback ended with repeatMode OFF -> closing overlay/service & resetting widget
+[18:47:33.739] [PlaybackService] [PlaybackService] Playback ended with repeatMode OFF -> closing player/overlay/service
+[18:47:33.738] [PlaybackService] STATE_ENDED
+[18:47:33.422] [PlayerScreen] onIsPlayingChanged = true
+[18:47:33.411] [PlaybackService] onIsPlayingChanged = true
+[18:47:33.410] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:47:33.407] [PlaybackService] STATE_READY
+[18:47:33.079] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:47:33.065] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:47:33.064] [PlayerScreen] PositionDiscontinuity from 525693ms to 575061ms (reason: 1)
+[18:47:32.956] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:47:32.954] [PlaybackService] STATE_BUFFERING
+[18:47:32.954] [PlayerScreen] PositionDiscontinuity from 523488ms to 525693ms (reason: 1)
+[18:47:32.952] [PlayerScreen] onIsPlayingChanged = false
+[18:47:32.950] [PlaybackService] onIsPlayingChanged = false
+[18:47:32.950] [PlayerManager] Flushed progress to storage (523488 ms)
+[18:47:32.949] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:47:32.947] [PlaybackService] Starting 5-minute pause grace timer
+[18:47:32.946] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:47:32.000] [PlayerScreen] onIsPlayingChanged = true
+[18:47:31.987] [PlaybackService] onIsPlayingChanged = true
+[18:47:31.985] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:47:31.982] [PlaybackService] STATE_READY
+[18:47:31.606] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:47:31.596] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:47:31.595] [PlayerScreen] PositionDiscontinuity from 494954ms to 522653ms (reason: 1)
+[18:47:31.507] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:47:31.505] [PlaybackService] STATE_BUFFERING
+[18:47:31.504] [PlayerScreen] PositionDiscontinuity from 491149ms to 494954ms (reason: 1)
+[18:47:31.502] [PlayerScreen] onIsPlayingChanged = false
+[18:47:31.500] [PlaybackService] onIsPlayingChanged = false
+[18:47:31.500] [PlayerManager] Flushed progress to storage (491149 ms)
+[18:47:31.499] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:47:31.497] [PlaybackService] Starting 5-minute pause grace timer
+[18:47:31.496] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:47:27.017] [PlayerScreen] onIsPlayingChanged = true
+[18:47:27.006] [PlaybackService] onIsPlayingChanged = true
+[18:47:27.004] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:47:27.001] [PlaybackService] STATE_READY
+[18:47:26.630] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:47:26.616] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:47:26.615] [PlayerScreen] PositionDiscontinuity from 478209ms to 487211ms (reason: 1)
+[18:47:26.557] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:47:26.555] [PlaybackService] STATE_BUFFERING
+[18:47:26.555] [PlayerScreen] PositionDiscontinuity from 482123ms to 478209ms (reason: 1)
+[18:47:26.552] [PlayerScreen] onIsPlayingChanged = false
+[18:47:26.550] [PlaybackService] onIsPlayingChanged = false
+[18:47:26.549] [PlayerManager] Flushed progress to storage (482123 ms)
+[18:47:26.548] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:47:26.546] [PlaybackService] Starting 5-minute pause grace timer
+[18:47:26.545] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:47:15.007] [PlayerScreen] onIsPlayingChanged = true
+[18:47:14.996] [PlaybackService] onIsPlayingChanged = true
+[18:47:14.996] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:47:14.993] [PlaybackService] STATE_READY
+[18:47:14.919] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:47:14.907] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:47:14.906] [PlayerScreen] PositionDiscontinuity from 444098ms to 470820ms (reason: 1)
+[18:47:14.828] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:47:14.823] [PlaybackService] STATE_BUFFERING
+[18:47:14.822] [PlayerScreen] PositionDiscontinuity from 447766ms to 444098ms (reason: 1)
+[18:47:14.819] [PlayerScreen] onIsPlayingChanged = false
+[18:47:14.817] [PlaybackService] onIsPlayingChanged = false
+[18:47:14.816] [PlayerManager] Flushed progress to storage (447766 ms)
+[18:47:14.815] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:47:14.813] [PlaybackService] Starting 5-minute pause grace timer
+[18:47:14.811] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:47:08.449] [PlayerScreen] onIsPlayingChanged = true
+[18:47:08.437] [PlaybackService] onIsPlayingChanged = true
+[18:47:08.436] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:47:08.433] [PlaybackService] STATE_READY
+[18:47:08.352] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:47:08.341] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:47:08.340] [PlayerScreen] PositionDiscontinuity from 454242ms to 441634ms (reason: 1)
+[18:47:08.254] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:47:08.252] [PlaybackService] STATE_BUFFERING
+[18:47:08.251] [PlayerScreen] PositionDiscontinuity from 458312ms to 454242ms (reason: 1)
+[18:47:08.248] [PlayerScreen] onIsPlayingChanged = false
+[18:47:08.247] [PlaybackService] onIsPlayingChanged = false
+[18:47:08.246] [PlayerManager] Flushed progress to storage (458312 ms)
+[18:47:08.245] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:47:08.243] [PlaybackService] Starting 5-minute pause grace timer
+[18:47:08.242] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:47:07.134] [PlayerScreen] onIsPlayingChanged = true
+[18:47:07.117] [PlaybackService] onIsPlayingChanged = true
+[18:47:07.115] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:47:07.112] [PlaybackService] STATE_READY
+[18:47:06.784] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:47:06.773] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:47:06.772] [PlayerScreen] PositionDiscontinuity from 426012ms to 457349ms (reason: 1)
+[18:47:06.669] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:47:06.668] [PlaybackService] STATE_BUFFERING
+[18:47:06.667] [PlayerScreen] PositionDiscontinuity from 421315ms to 426012ms (reason: 1)
+[18:47:06.665] [PlayerScreen] onIsPlayingChanged = false
+[18:47:06.663] [PlaybackService] onIsPlayingChanged = false
+[18:47:06.663] [PlayerManager] Flushed progress to storage (421315 ms)
+[18:47:06.662] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:47:06.659] [PlaybackService] Starting 5-minute pause grace timer
+[18:47:06.658] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:47:05.558] [PlayerScreen] onIsPlayingChanged = true
+[18:47:05.547] [PlaybackService] onIsPlayingChanged = true
+[18:47:05.547] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:47:05.544] [PlaybackService] STATE_READY
+[18:47:05.300] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:47:05.289] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:47:05.288] [PlayerScreen] PositionDiscontinuity from 393672ms to 420618ms (reason: 1)
+[18:47:05.219] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:47:05.218] [PlaybackService] STATE_BUFFERING
+[18:47:05.217] [PlayerScreen] PositionDiscontinuity from 396069ms to 393672ms (reason: 1)
+[18:47:05.215] [PlayerScreen] onIsPlayingChanged = false
+[18:47:05.213] [PlaybackService] onIsPlayingChanged = false
+[18:47:05.212] [PlayerManager] Flushed progress to storage (396069 ms)
+[18:47:05.211] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:47:05.209] [PlaybackService] Starting 5-minute pause grace timer
+[18:47:05.208] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:46:58.570] [PlayerScreen] onIsPlayingChanged = true
+[18:46:58.560] [PlaybackService] onIsPlayingChanged = true
+[18:46:58.559] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:46:58.557] [PlaybackService] STATE_READY
+[18:46:58.384] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:46:58.373] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:46:58.372] [PlayerScreen] PositionDiscontinuity from 382125ms to 389740ms (reason: 1)
+[18:46:58.318] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:46:58.317] [PlaybackService] STATE_BUFFERING
+[18:46:58.316] [PlayerScreen] PositionDiscontinuity from 383768ms to 382125ms (reason: 1)
+[18:46:58.314] [PlayerScreen] onIsPlayingChanged = false
+[18:46:58.312] [PlaybackService] onIsPlayingChanged = false
+[18:46:58.312] [PlayerManager] Flushed progress to storage (383768 ms)
+[18:46:58.311] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:46:58.308] [PlaybackService] Starting 5-minute pause grace timer
+[18:46:58.308] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:46:51.636] [PlayerScreen] onIsPlayingChanged = true
+[18:46:51.620] [PlaybackService] onIsPlayingChanged = true
+[18:46:51.619] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:46:51.615] [PlaybackService] STATE_READY
+[18:46:51.501] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:46:51.491] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:46:51.490] [PlayerScreen] PositionDiscontinuity from 368360ms to 377374ms (reason: 1)
+[18:46:51.443] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:46:51.441] [PlaybackService] STATE_BUFFERING
+[18:46:51.439] [PlayerScreen] PositionDiscontinuity from 365654ms to 368360ms (reason: 1)
+[18:46:51.435] [PlayerScreen] onIsPlayingChanged = false
+[18:46:51.432] [PlaybackService] onIsPlayingChanged = false
+[18:46:51.430] [PlayerManager] Flushed progress to storage (365654 ms)
+[18:46:51.428] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:46:51.425] [PlaybackService] Starting 5-minute pause grace timer
+[18:46:51.423] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:46:49.531] [PlayerScreen] onIsPlayingChanged = true
+[18:46:49.519] [PlaybackService] onIsPlayingChanged = true
+[18:46:49.518] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:46:49.516] [PlaybackService] STATE_READY
+[18:46:49.082] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:46:49.070] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:46:49.070] [PlayerScreen] PositionDiscontinuity from 351286ms to 364355ms (reason: 1)
+[18:46:49.006] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:46:49.005] [PlaybackService] STATE_BUFFERING
+[18:46:49.004] [PlayerScreen] PositionDiscontinuity from 349193ms to 351286ms (reason: 1)
+[18:46:49.000] [PlayerScreen] onIsPlayingChanged = false
+[18:46:48.997] [PlaybackService] onIsPlayingChanged = false
+[18:46:48.996] [PlayerManager] Flushed progress to storage (349193 ms)
+[18:46:48.994] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:46:48.991] [PlaybackService] Starting 5-minute pause grace timer
+[18:46:48.990] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:46:48.061] [PlayerScreen] onIsPlayingChanged = true
+[18:46:48.048] [PlaybackService] onIsPlayingChanged = true
+[18:46:48.047] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:46:48.043] [PlaybackService] STATE_READY
+[18:46:47.899] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:46:47.888] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:46:47.887] [PlayerScreen] PositionDiscontinuity from 342347ms to 348401ms (reason: 1)
+[18:46:47.850] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:46:47.849] [PlaybackService] STATE_BUFFERING
+[18:46:47.848] [PlayerScreen] PositionDiscontinuity from 340752ms to 342347ms (reason: 1)
+[18:46:47.846] [PlayerScreen] onIsPlayingChanged = false
+[18:46:47.845] [PlaybackService] onIsPlayingChanged = false
+[18:46:47.844] [PlayerManager] Flushed progress to storage (340752 ms)
+[18:46:47.843] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:46:47.840] [PlaybackService] Starting 5-minute pause grace timer
+[18:46:47.839] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:46:46.105] [PlayerScreen] onIsPlayingChanged = true
+[18:46:46.095] [PlaybackService] onIsPlayingChanged = true
+[18:46:46.094] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:46:46.091] [PlaybackService] STATE_READY
+[18:46:45.750] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:46:45.738] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:46:45.737] [PlayerScreen] PositionDiscontinuity from 324556ms to 339466ms (reason: 1)
+[18:46:45.683] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:46:45.682] [PlaybackService] STATE_BUFFERING
+[18:46:45.681] [PlayerScreen] PositionDiscontinuity from 349264ms to 324556ms (reason: 1)
+[18:46:45.679] [PlayerScreen] onIsPlayingChanged = false
+[18:46:45.677] [PlaybackService] onIsPlayingChanged = false
+[18:46:45.676] [PlayerManager] Flushed progress to storage (349264 ms)
+[18:46:45.675] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:46:45.673] [PlaybackService] Starting 5-minute pause grace timer
+[18:46:45.672] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:46:13.684] [PlayerScreen] onIsPlayingChanged = true
+[18:46:13.672] [PlaybackService] onIsPlayingChanged = true
+[18:46:13.670] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:46:13.666] [PlaybackService] STATE_READY
+[18:46:13.259] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:46:13.249] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:46:13.248] [PlayerScreen] PositionDiscontinuity from 309463ms to 317433ms (reason: 1)
+[18:46:13.183] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:46:13.180] [PlaybackService] STATE_BUFFERING
+[18:46:13.180] [PlayerScreen] PositionDiscontinuity from 308762ms to 309463ms (reason: 1)
+[18:46:13.177] [PlayerScreen] onIsPlayingChanged = false
+[18:46:13.173] [PlaybackService] onIsPlayingChanged = false
+[18:46:13.173] [PlayerManager] Flushed progress to storage (308762 ms)
+[18:46:13.172] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:46:13.169] [PlaybackService] Starting 5-minute pause grace timer
+[18:46:13.169] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:46:10.745] [PlayerScreen] onIsPlayingChanged = true
+[18:46:10.729] [PlaybackService] onIsPlayingChanged = true
+[18:46:10.728] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:46:10.725] [PlaybackService] STATE_READY
+[18:46:10.612] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:46:10.602] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:46:10.601] [PlayerScreen] PositionDiscontinuity from 296644ms to 306514ms (reason: 1)
+[18:46:10.566] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:46:10.564] [PlaybackService] STATE_BUFFERING
+[18:46:10.563] [PlayerScreen] PositionDiscontinuity from 293488ms to 296644ms (reason: 1)
+[18:46:10.559] [PlayerScreen] onIsPlayingChanged = false
+[18:46:10.557] [PlaybackService] onIsPlayingChanged = false
+[18:46:10.556] [PlayerManager] Flushed progress to storage (293488 ms)
+[18:46:10.555] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:46:10.552] [PlaybackService] Starting 5-minute pause grace timer
+[18:46:10.551] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:46:08.915] [PlayerScreen] onIsPlayingChanged = true
+[18:46:08.902] [PlaybackService] onIsPlayingChanged = true
+[18:46:08.901] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:46:08.898] [PlaybackService] STATE_READY
+[18:46:08.609] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:46:08.597] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:46:08.597] [PlayerScreen] PositionDiscontinuity from 277710ms to 292016ms (reason: 1)
+[18:46:08.528] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:46:08.526] [PlaybackService] STATE_BUFFERING
+[18:46:08.526] [PlayerScreen] PositionDiscontinuity from 276170ms to 277710ms (reason: 1)
+[18:46:08.524] [PlayerScreen] onIsPlayingChanged = false
+[18:46:08.522] [PlaybackService] onIsPlayingChanged = false
+[18:46:08.521] [PlayerManager] Flushed progress to storage (276170 ms)
+[18:46:08.520] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:46:08.518] [PlaybackService] Starting 5-minute pause grace timer
+[18:46:08.517] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:46:06.155] [PlayerScreen] onIsPlayingChanged = true
+[18:46:06.143] [PlaybackService] onIsPlayingChanged = true
+[18:46:06.143] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:46:06.140] [PlaybackService] STATE_READY
+[18:46:05.831] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:46:05.819] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:46:05.818] [PlayerScreen] PositionDiscontinuity from 324603ms to 274250ms (reason: 1)
+[18:46:05.677] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:46:05.676] [PlaybackService] STATE_BUFFERING
+[18:46:05.675] [PlayerScreen] PositionDiscontinuity from 326233ms to 324603ms (reason: 1)
+[18:46:05.673] [PlayerScreen] onIsPlayingChanged = false
+[18:46:05.671] [PlaybackService] onIsPlayingChanged = false
+[18:46:05.671] [PlayerManager] Flushed progress to storage (326233 ms)
+[18:46:05.669] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:46:05.667] [PlaybackService] Starting 5-minute pause grace timer
+[18:46:05.666] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:46:04.957] [PlayerScreen] onIsPlayingChanged = true
+[18:46:04.946] [PlaybackService] onIsPlayingChanged = true
+[18:46:04.945] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:46:04.943] [PlaybackService] STATE_READY
+[18:46:04.729] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:46:04.716] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:46:04.713] [PlayerScreen] PositionDiscontinuity from 325836ms to 325836ms (reason: 1)
+[18:46:04.708] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:46:04.706] [PlaybackService] STATE_BUFFERING
+[18:46:04.705] [PlayerScreen] PositionDiscontinuity from 83335ms to 325836ms (reason: 1)
+[18:46:04.703] [PlayerScreen] onIsPlayingChanged = false
+[18:46:04.701] [PlaybackService] onIsPlayingChanged = false
+[18:46:04.700] [PlayerManager] Flushed progress to storage (83335 ms)
+[18:46:04.699] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:46:04.696] [PlaybackService] Starting 5-minute pause grace timer
+[18:46:04.696] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:45:32.717] [PlayerScreen] onIsPlayingChanged = true
+[18:45:32.704] [PlaybackService] onIsPlayingChanged = true
+[18:45:32.703] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:45:32.700] [PlaybackService] STATE_READY
+[18:45:32.352] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:45:32.342] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:45:32.341] [PlayerScreen] PositionDiscontinuity from 60441ms to 51879ms (reason: 1)
+[18:45:32.238] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:45:32.236] [PlaybackService] STATE_BUFFERING
+[18:45:32.236] [PlayerScreen] PositionDiscontinuity from 62517ms to 60441ms (reason: 1)
+[18:45:32.233] [PlayerScreen] onIsPlayingChanged = false
+[18:45:32.232] [PlaybackService] onIsPlayingChanged = false
+[18:45:32.232] [PlayerManager] Flushed progress to storage (62517 ms)
+[18:45:32.230] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:45:32.228] [PlaybackService] Starting 5-minute pause grace timer
+[18:45:32.227] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:45:30.854] [PlayerScreen] onIsPlayingChanged = true
+[18:45:30.844] [PlaybackService] onIsPlayingChanged = true
+[18:45:30.840] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:45:30.838] [PlaybackService] STATE_READY
+[18:45:30.619] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:45:30.608] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:45:30.607] [PlayerScreen] PositionDiscontinuity from 51933ms to 61286ms (reason: 1)
+[18:45:30.556] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:45:30.554] [PlaybackService] STATE_BUFFERING
+[18:45:30.553] [PlayerScreen] PositionDiscontinuity from 46903ms to 51933ms (reason: 1)
+[18:45:30.551] [PlayerScreen] onIsPlayingChanged = false
+[18:45:30.549] [PlaybackService] onIsPlayingChanged = false
+[18:45:30.549] [PlayerManager] Flushed progress to storage (46903 ms)
+[18:45:30.547] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:45:30.544] [PlaybackService] Starting 5-minute pause grace timer
+[18:45:30.544] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:45:29.581] [PlayerScreen] onIsPlayingChanged = true
+[18:45:29.569] [PlaybackService] onIsPlayingChanged = true
+[18:45:29.568] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:45:29.564] [PlaybackService] STATE_READY
+[18:45:29.201] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:45:29.191] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:45:29.190] [PlayerScreen] PositionDiscontinuity from 35917ms to 46075ms (reason: 1)
+[18:45:29.143] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:45:29.139] [PlaybackService] STATE_BUFFERING
+[18:45:29.136] [PlayerScreen] PositionDiscontinuity from 33939ms to 35917ms (reason: 1)
+[18:45:29.133] [PlayerScreen] onIsPlayingChanged = false
+[18:45:29.131] [PlaybackService] onIsPlayingChanged = false
+[18:45:29.130] [PlayerManager] Flushed progress to storage (33939 ms)
+[18:45:29.129] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:45:29.127] [PlaybackService] Starting 5-minute pause grace timer
+[18:45:29.126] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:45:26.887] [PlayerScreen] onIsPlayingChanged = true
+[18:45:26.875] [PlaybackService] onIsPlayingChanged = true
+[18:45:26.873] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:45:26.870] [PlaybackService] STATE_READY
+[18:45:26.685] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:45:26.674] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:45:26.673] [PlayerScreen] PositionDiscontinuity from 18676ms to 31846ms (reason: 1)
+[18:45:26.620] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:45:26.618] [PlaybackService] STATE_BUFFERING
+[18:45:26.618] [PlayerScreen] PositionDiscontinuity from 16573ms to 18676ms (reason: 1)
+[18:45:26.615] [PlayerScreen] onIsPlayingChanged = false
+[18:45:26.614] [PlaybackService] onIsPlayingChanged = false
+[18:45:26.613] [PlayerManager] Flushed progress to storage (16573 ms)
+[18:45:26.612] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:45:26.610] [PlaybackService] Starting 5-minute pause grace timer
+[18:45:26.609] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:45:25.642] [PlayerScreen] onIsPlayingChanged = true
+[18:45:25.629] [PlaybackService] onIsPlayingChanged = true
+[18:45:25.628] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:45:25.624] [PlaybackService] STATE_READY
+[18:45:25.308] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:45:25.288] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:45:25.287] [PlayerScreen] PositionDiscontinuity from 16079ms to 16079ms (reason: 1)
+[18:45:25.285] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:45:25.283] [PlaybackService] STATE_BUFFERING
+[18:45:25.283] [PlayerScreen] PositionDiscontinuity from 296992ms to 16079ms (reason: 1)
+[18:45:25.281] [PlayerScreen] onIsPlayingChanged = false
+[18:45:25.279] [PlaybackService] onIsPlayingChanged = false
+[18:45:25.278] [PlayerManager] Flushed progress to storage (296992 ms)
+[18:45:25.277] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:45:25.276] [PlaybackService] Starting 5-minute pause grace timer
+[18:45:25.275] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:45:18.042] [PlayerScreen] onIsPlayingChanged = true
+[18:45:18.031] [PlaybackService] onIsPlayingChanged = true
+[18:45:18.030] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:45:18.025] [PlaybackService] STATE_READY
+[18:45:17.849] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:45:17.839] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:45:17.838] [PlayerScreen] PositionDiscontinuity from 256449ms to 290067ms (reason: 1)
+[18:45:17.739] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:45:17.736] [PlaybackService] STATE_BUFFERING
+[18:45:17.736] [PlayerScreen] PositionDiscontinuity from 253314ms to 256449ms (reason: 1)
+[18:45:17.732] [PlayerScreen] onIsPlayingChanged = false
+[18:45:17.729] [PlaybackService] onIsPlayingChanged = false
+[18:45:17.729] [PlayerManager] Flushed progress to storage (253314 ms)
+[18:45:17.728] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:45:17.726] [PlaybackService] Starting 5-minute pause grace timer
+[18:45:17.725] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:45:04.210] [PlayerScreen] onIsPlayingChanged = true
+[18:45:04.196] [PlaybackService] onIsPlayingChanged = true
+[18:45:04.195] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:45:04.192] [PlaybackService] STATE_READY
+[18:45:03.813] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:45:03.804] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:45:03.803] [PlayerScreen] PositionDiscontinuity from 206530ms to 240321ms (reason: 1)
+[18:45:03.719] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:45:03.717] [PlaybackService] STATE_BUFFERING
+[18:45:03.717] [PlayerScreen] PositionDiscontinuity from 233978ms to 206530ms (reason: 1)
+[18:45:03.714] [PlayerScreen] onIsPlayingChanged = false
+[18:45:03.712] [PlaybackService] onIsPlayingChanged = false
+[18:45:03.712] [PlayerManager] Flushed progress to storage (233978 ms)
+[18:45:03.711] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:45:03.708] [PlaybackService] Starting 5-minute pause grace timer
+[18:45:03.707] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:44:32.408] [PlayerScreen] onIsPlayingChanged = true
+[18:44:32.395] [PlaybackService] onIsPlayingChanged = true
+[18:44:32.395] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:44:32.392] [PlaybackService] STATE_READY
+[18:44:32.143] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:44:32.132] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:44:32.131] [PlayerScreen] PositionDiscontinuity from 169701ms to 203078ms (reason: 1)
+[18:44:32.061] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:44:32.060] [PlaybackService] STATE_BUFFERING
+[18:44:32.059] [PlayerScreen] PositionDiscontinuity from 178803ms to 169701ms (reason: 1)
+[18:44:32.057] [PlayerScreen] onIsPlayingChanged = false
+[18:44:32.055] [PlaybackService] onIsPlayingChanged = false
+[18:44:32.055] [PlayerManager] Flushed progress to storage (178803 ms)
+[18:44:32.053] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:44:32.051] [PlaybackService] Starting 5-minute pause grace timer
+[18:44:32.050] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:44:18.876] [PlayerScreen] onIsPlayingChanged = true
+[18:44:18.864] [PlaybackService] onIsPlayingChanged = true
+[18:44:18.864] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:44:18.861] [PlaybackService] STATE_READY
+[18:44:18.758] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:44:18.746] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:44:18.746] [PlayerScreen] PositionDiscontinuity from 131042ms to 165750ms (reason: 1)
+[18:44:18.659] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:44:18.657] [PlaybackService] STATE_BUFFERING
+[18:44:18.656] [PlayerScreen] PositionDiscontinuity from 128554ms to 131042ms (reason: 1)
+[18:44:18.654] [PlayerScreen] onIsPlayingChanged = false
+[18:44:18.652] [PlaybackService] onIsPlayingChanged = false
+[18:44:18.652] [PlayerManager] Flushed progress to storage (128554 ms)
+[18:44:18.651] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:44:18.649] [PlaybackService] Starting 5-minute pause grace timer
+[18:44:18.648] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:44:17.824] [PlayerScreen] onIsPlayingChanged = true
+[18:44:17.813] [PlaybackService] onIsPlayingChanged = true
+[18:44:17.812] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:44:17.809] [PlaybackService] STATE_READY
+[18:44:17.457] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:44:17.446] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:44:17.445] [PlayerScreen] PositionDiscontinuity from 92779ms to 128214ms (reason: 1)
+[18:44:17.376] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:44:17.375] [PlaybackService] STATE_BUFFERING
+[18:44:17.374] [PlayerScreen] PositionDiscontinuity from 125921ms to 92779ms (reason: 1)
+[18:44:17.372] [PlayerScreen] onIsPlayingChanged = false
+[18:44:17.370] [PlaybackService] onIsPlayingChanged = false
+[18:44:17.369] [PlayerManager] Flushed progress to storage (125921 ms)
+[18:44:17.368] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:44:17.366] [PlaybackService] Starting 5-minute pause grace timer
+[18:44:17.365] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:43:28.143] [PlayerScreen] onIsPlayingChanged = true
+[18:43:28.124] [PlaybackService] onIsPlayingChanged = true
+[18:43:28.123] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:43:28.120] [PlaybackService] STATE_READY
+[18:43:28.067] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:43:28.055] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:43:28.054] [PlayerScreen] PositionDiscontinuity from 37954ms to 76828ms (reason: 1)
+[18:43:27.953] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:43:27.951] [PlaybackService] STATE_BUFFERING
+[18:43:27.950] [PlayerScreen] PositionDiscontinuity from 34364ms to 37954ms (reason: 1)
+[18:43:27.947] [PlayerScreen] onIsPlayingChanged = false
+[18:43:27.946] [PlaybackService] onIsPlayingChanged = false
+[18:43:27.945] [PlayerManager] Flushed progress to storage (34364 ms)
+[18:43:27.944] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:43:27.941] [PlaybackService] Starting 5-minute pause grace timer
+[18:43:27.940] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:43:27.300] [PlayerScreen] onIsPlayingChanged = true
+[18:43:27.289] [PlaybackService] onIsPlayingChanged = true
+[18:43:27.287] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:43:27.285] [PlaybackService] STATE_READY
+[18:43:26.899] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:43:26.888] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:43:26.888] [PlayerScreen] PositionDiscontinuity from 3646ms to 34243ms (reason: 1)
+[18:43:26.801] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:43:26.800] [PlaybackService] STATE_BUFFERING
+[18:43:26.799] [PlayerScreen] PositionDiscontinuity from 2057ms to 3646ms (reason: 1)
+[18:43:26.797] [PlayerScreen] onIsPlayingChanged = false
+[18:43:26.795] [PlaybackService] onIsPlayingChanged = false
+[18:43:26.794] [PlayerManager] Flushed progress to storage (2057 ms)
+[18:43:26.793] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:43:26.791] [PlaybackService] Starting 5-minute pause grace timer
+[18:43:26.790] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:43:24.349] [PlayerScreen] 256x128 rot=0. isPortrait=false
+[18:43:24.331] [PlayerScreen] onIsPlayingChanged = true
+[18:43:24.318] [PlaybackService] onIsPlayingChanged = true
+[18:43:24.317] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:43:24.314] [PlaybackService] STATE_READY
+[18:43:24.237] [PlayerScreen] onTracksChanged
+[18:43:24.237] [PlaybackService] onTimelineChanged (itemCount=1) (repeated 1x more)
+[18:43:24.210] [PlaybackService] onTimelineChanged (itemCount=1)
+[18:43:24.188] [PlayerScreen] ON_RESUME
+[18:43:24.188] [PlayerScreen] ON_START
+[18:43:24.187] [PlayerScreen] ON_CREATE
+[18:43:24.187] [PlayerScreen] [PlayerScreen] Attaching PlayerScreen listeners to PlaybackService player
+[18:43:24.187] [PlaybackService] ACTION_APPLY_STAGED (repeated 1x more)
+[18:43:24.162] [PlaybackService] ACTION_APPLY_STAGED
+[18:43:24.149] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:43:24.136] [PlaybackService] STATE_BUFFERING
+[18:43:24.132] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[18:43:24.128] [PlaybackService] onTimelineChanged (itemCount=1)
+[18:43:24.096] [PlayerManager] [PlayerManager] PlaybackService creating single owned ExoPlayer
+[18:43:24.033] [PlayerScreen] ON_RESUME
+[18:43:24.033] [PlayerScreen] ON_START
+[18:43:24.032] [PlayerScreen] ON_CREATE
+[18:43:23.955] [PlayerManager] Staged playback request (1 items, idx=0, append=false)
+[18:43:17.881] [PlaybackService] cleaning up notification, session, and owned player
+[18:43:17.847] [PlayerScreen] ON_DESTROY
+[18:43:17.842] [PlayerScreen] ON_STOP
+[18:43:17.474] [PlayerScreen] [PlayerScreen] Playback ended with repeatMode OFF -> closing PlayerScreen
+[18:43:17.455] [PlayerScreen] ON_PAUSE
+[18:43:17.449] [PlayerScreen] onTracksChanged
+[18:43:17.448] [PlayerScreen] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[18:43:17.446] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[18:43:17.445] [PlayerScreen] PositionDiscontinuity from 1182411ms to 0ms (reason: 4)
+[18:43:17.434] [PlaybackService] onTimelineChanged (itemCount=0)
+[18:43:17.433] [PlayerScreen] PlaybackState changed to: STATE_IDLE
+[18:43:17.430] [PlaybackService] STATE_IDLE
+[18:43:17.429] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:43:17.427] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:43:17.426] [PlayerScreen] onIsPlayingChanged = false
+[18:43:17.424] [PlaybackService] onIsPlayingChanged = false
+[18:43:17.423] [PlayerScreen] [PlayerScreen] End of media item reached with repeatMode OFF -> closing player
+[18:43:17.422] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 5
+[18:43:17.420] [PlaybackService] onPlayWhenReadyChanged = false, reason = 5
+[18:43:17.420] [PlayerScreen] [PlayerScreen] Player reached STATE_ENDED with repeatMode OFF -> closing player
+[18:43:17.418] [PlayerScreen] PlaybackState changed to: STATE_ENDED
+[18:43:17.381] [PlaybackService] [PlaybackService] Playback ended with repeatMode OFF -> closing overlay/service & resetting widget
+[18:43:17.380] [PlaybackService] [PlaybackService] Playback ended with repeatMode OFF -> closing player/overlay/service
+[18:43:17.380] [PlaybackService] STATE_ENDED
+[18:43:17.147] [PlayerScreen] onIsPlayingChanged = true
+[18:43:17.137] [PlaybackService] onIsPlayingChanged = true
+[18:43:17.136] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:43:17.133] [PlaybackService] STATE_READY
+[18:43:16.797] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:43:16.787] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:43:16.786] [PlayerScreen] PositionDiscontinuity from 1161451ms to 1182401ms (reason: 1)
+[18:43:16.703] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:43:16.701] [PlaybackService] STATE_BUFFERING
+[18:43:16.700] [PlayerScreen] PositionDiscontinuity from 1157401ms to 1161451ms (reason: 1)
+[18:43:16.697] [PlayerScreen] onIsPlayingChanged = false
+[18:43:16.695] [PlaybackService] onIsPlayingChanged = false
+[18:43:16.694] [PlayerManager] Flushed progress to storage (1157401 ms)
+[18:43:16.693] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:43:16.690] [PlaybackService] Starting 5-minute pause grace timer
+[18:43:16.689] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:43:16.439] [PlayerScreen] onIsPlayingChanged = true
+[18:43:16.429] [PlaybackService] onIsPlayingChanged = true
+[18:43:16.428] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:43:16.425] [PlaybackService] STATE_READY
+[18:43:16.188] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:43:16.175] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:43:16.172] [PlayerScreen] PositionDiscontinuity from 1091922ms to 1157400ms (reason: 1)
+[18:43:16.052] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:43:16.050] [PlaybackService] STATE_BUFFERING
+[18:43:16.049] [PlayerScreen] PositionDiscontinuity from 1088681ms to 1091922ms (reason: 1)
+[18:43:16.046] [PlayerScreen] onIsPlayingChanged = false
+[18:43:16.044] [PlaybackService] onIsPlayingChanged = false
+[18:43:16.043] [PlayerManager] Flushed progress to storage (1088681 ms)
+[18:43:16.042] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:43:16.039] [PlaybackService] Starting 5-minute pause grace timer
+[18:43:16.038] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:43:15.493] [PlayerScreen] onIsPlayingChanged = true
+[18:43:15.480] [PlaybackService] onIsPlayingChanged = true
+[18:43:15.480] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:43:15.477] [PlaybackService] STATE_READY
+[18:43:15.281] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:43:15.271] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:43:15.270] [PlayerScreen] PositionDiscontinuity from 1023774ms to 1088422ms (reason: 1)
+[18:43:15.154] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:43:15.153] [PlaybackService] STATE_BUFFERING
+[18:43:15.152] [PlayerScreen] PositionDiscontinuity from 1020111ms to 1023774ms (reason: 1)
+[18:43:15.149] [PlayerScreen] onIsPlayingChanged = false
+[18:43:15.147] [PlaybackService] onIsPlayingChanged = false
+[18:43:15.146] [PlayerManager] Flushed progress to storage (1020111 ms)
+[18:43:15.145] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:43:15.140] [PlaybackService] Starting 5-minute pause grace timer
+[18:43:15.139] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:43:12.867] [PlayerScreen] onIsPlayingChanged = true
+[18:43:12.856] [PlaybackService] onIsPlayingChanged = true
+[18:43:12.856] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:43:12.852] [PlaybackService] STATE_READY
+[18:43:12.414] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:43:12.404] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:43:12.402] [PlayerScreen] PositionDiscontinuity from 964156ms to 1017979ms (reason: 1)
+[18:43:12.300] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:43:12.298] [PlaybackService] STATE_BUFFERING
+[18:43:12.298] [PlayerScreen] PositionDiscontinuity from 961104ms to 964156ms (reason: 1)
+[18:43:12.295] [PlayerScreen] onIsPlayingChanged = false
+[18:43:12.293] [PlaybackService] onIsPlayingChanged = false
+[18:43:12.293] [PlayerManager] Flushed progress to storage (961104 ms)
+[18:43:12.292] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:43:12.289] [PlaybackService] Starting 5-minute pause grace timer
+[18:43:12.288] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:43:11.178] [PlayerScreen] onIsPlayingChanged = true
+[18:43:11.166] [PlaybackService] onIsPlayingChanged = true
+[18:43:11.165] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:43:11.162] [PlaybackService] STATE_READY
+[18:43:10.732] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:43:10.722] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:43:10.721] [PlayerScreen] PositionDiscontinuity from 896086ms to 960443ms (reason: 1)
+[18:43:10.599] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:43:10.598] [PlaybackService] STATE_BUFFERING
+[18:43:10.597] [PlayerScreen] PositionDiscontinuity from 893926ms to 896086ms (reason: 1)
+[18:43:10.594] [PlayerScreen] onIsPlayingChanged = false
+[18:43:10.593] [PlaybackService] onIsPlayingChanged = false
+[18:43:10.592] [PlayerManager] Flushed progress to storage (893926 ms)
+[18:43:10.591] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:43:10.589] [PlaybackService] Starting 5-minute pause grace timer
+[18:43:10.588] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:43:09.042] [PlayerScreen] onIsPlayingChanged = true
+[18:43:09.031] [PlaybackService] onIsPlayingChanged = true
+[18:43:09.030] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:43:09.028] [PlaybackService] STATE_READY
+[18:43:08.879] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:43:08.869] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:43:08.868] [PlayerScreen] PositionDiscontinuity from 841917ms to 892529ms (reason: 1)
+[18:43:08.748] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:43:08.746] [PlaybackService] STATE_BUFFERING
+[18:43:08.745] [PlayerScreen] PositionDiscontinuity from 838414ms to 841917ms (reason: 1)
+[18:43:08.743] [PlayerScreen] onIsPlayingChanged = false
+[18:43:08.742] [PlaybackService] onIsPlayingChanged = false
+[18:43:08.742] [PlayerManager] Flushed progress to storage (838414 ms)
+[18:43:08.741] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:43:08.739] [PlaybackService] Starting 5-minute pause grace timer
+[18:43:08.738] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:43:06.539] [PlayerScreen] onIsPlayingChanged = true
+[18:43:06.524] [PlaybackService] onIsPlayingChanged = true
+[18:43:06.523] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:43:06.519] [PlaybackService] STATE_READY
+[18:43:06.249] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:43:06.239] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:43:06.238] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:43:06.237] [PlaybackService] STATE_BUFFERING
+[18:43:06.236] [PlayerScreen] PositionDiscontinuity from 775974ms to 836544ms (reason: 1)
+[18:43:06.232] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:43:06.229] [PlaybackService] STATE_READY
+[18:43:06.136] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:43:06.133] [PlaybackService] STATE_BUFFERING
+[18:43:06.132] [PlayerScreen] PositionDiscontinuity from 773116ms to 775974ms (reason: 1)
+[18:43:06.129] [PlayerScreen] onIsPlayingChanged = false
+[18:43:06.127] [PlaybackService] onIsPlayingChanged = false
+[18:43:06.126] [PlayerManager] Flushed progress to storage (773116 ms)
+[18:43:06.125] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:43:06.123] [PlaybackService] Starting 5-minute pause grace timer
+[18:43:06.122] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:43:04.829] [PlayerScreen] onIsPlayingChanged = true
+[18:43:04.816] [PlaybackService] onIsPlayingChanged = true
+[18:43:04.815] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:43:04.813] [PlaybackService] STATE_READY
+[18:43:04.563] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:43:04.552] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:43:04.551] [PlayerScreen] PositionDiscontinuity from 702913ms to 772192ms (reason: 1)
+[18:43:04.433] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:43:04.430] [PlaybackService] STATE_BUFFERING
+[18:43:04.430] [PlayerScreen] PositionDiscontinuity from 697598ms to 702913ms (reason: 1)
+[18:43:04.427] [PlayerScreen] onIsPlayingChanged = false
+[18:43:04.426] [PlaybackService] onIsPlayingChanged = false
+[18:43:04.426] [PlayerManager] Flushed progress to storage (697598 ms)
+[18:43:04.425] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:43:04.421] [PlaybackService] Starting 5-minute pause grace timer
+[18:43:04.420] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:43:03.213] [PlayerScreen] onIsPlayingChanged = true
+[18:43:03.203] [PlaybackService] onIsPlayingChanged = true
+[18:43:03.202] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:43:03.200] [PlaybackService] STATE_READY
+[18:43:02.978] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:43:02.968] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:43:02.967] [PlayerScreen] PositionDiscontinuity from 630476ms to 696537ms (reason: 1)
+[18:43:02.850] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:43:02.848] [PlaybackService] STATE_BUFFERING
+[18:43:02.847] [PlayerScreen] PositionDiscontinuity from 624735ms to 630476ms (reason: 1)
+[18:43:02.845] [PlayerScreen] onIsPlayingChanged = false
+[18:43:02.843] [PlaybackService] onIsPlayingChanged = false
+[18:43:02.843] [PlayerManager] Flushed progress to storage (624735 ms)
+[18:43:02.841] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:43:02.837] [PlaybackService] Starting 5-minute pause grace timer
+[18:43:02.837] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:43:01.250] [PlayerScreen] onIsPlayingChanged = true
+[18:43:01.236] [PlaybackService] onIsPlayingChanged = true
+[18:43:01.235] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:43:01.232] [PlaybackService] STATE_READY
+[18:43:00.847] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:43:00.835] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:43:00.834] [PlayerScreen] PositionDiscontinuity from 566223ms to 623296ms (reason: 1)
+[18:43:00.716] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:43:00.714] [PlaybackService] STATE_BUFFERING
+[18:43:00.713] [PlayerScreen] PositionDiscontinuity from 558112ms to 566223ms (reason: 1)
+[18:43:00.710] [PlayerScreen] onIsPlayingChanged = false
+[18:43:00.709] [PlaybackService] onIsPlayingChanged = false
+[18:43:00.708] [PlayerManager] Flushed progress to storage (558112 ms)
+[18:43:00.707] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:43:00.704] [PlaybackService] Starting 5-minute pause grace timer
+[18:43:00.703] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:42:58.373] [PlayerScreen] onIsPlayingChanged = true
+[18:42:58.351] [PlaybackService] onIsPlayingChanged = true
+[18:42:58.351] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:42:58.348] [PlaybackService] STATE_READY
+[18:42:58.268] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:42:58.257] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:42:58.256] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:42:58.255] [PlaybackService] STATE_BUFFERING
+[18:42:58.254] [PlayerScreen] PositionDiscontinuity from 489505ms to 555935ms (reason: 1)
+[18:42:58.239] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:42:58.237] [PlaybackService] STATE_READY
+[18:42:58.115] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:42:58.113] [PlaybackService] STATE_BUFFERING
+[18:42:58.112] [PlayerScreen] PositionDiscontinuity from 486215ms to 489505ms (reason: 1)
+[18:42:58.109] [PlayerScreen] onIsPlayingChanged = false
+[18:42:58.107] [PlaybackService] onIsPlayingChanged = false
+[18:42:58.107] [PlayerManager] Flushed progress to storage (486215 ms)
+[18:42:58.106] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:42:58.104] [PlaybackService] Starting 5-minute pause grace timer
+[18:42:58.103] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:42:55.561] [PlayerScreen] onIsPlayingChanged = true
+[18:42:55.546] [PlaybackService] onIsPlayingChanged = true
+[18:42:55.545] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:42:55.542] [PlaybackService] STATE_READY
+[18:42:55.396] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:42:55.385] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:42:55.384] [PlayerScreen] PositionDiscontinuity from 411467ms to 483920ms (reason: 1)
+[18:42:55.249] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:42:55.247] [PlaybackService] STATE_BUFFERING
+[18:42:55.247] [PlayerScreen] PositionDiscontinuity from 422127ms to 411467ms (reason: 1)
+[18:42:55.243] [PlayerScreen] onIsPlayingChanged = false
+[18:42:55.242] [PlaybackService] onIsPlayingChanged = false
+[18:42:55.241] [PlayerManager] Flushed progress to storage (422127 ms)
+[18:42:55.240] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:42:55.237] [PlaybackService] Starting 5-minute pause grace timer
+[18:42:55.236] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:42:38.080] [PlayerScreen] onIsPlayingChanged = true
+[18:42:38.068] [PlaybackService] onIsPlayingChanged = true
+[18:42:38.067] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:42:38.063] [PlaybackService] STATE_READY
+[18:42:37.792] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:42:37.781] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:42:37.780] [PlayerScreen] PositionDiscontinuity from 351993ms to 405131ms (reason: 1)
+[18:42:37.693] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:42:37.692] [PlaybackService] STATE_BUFFERING
+[18:42:37.691] [PlayerScreen] PositionDiscontinuity from 345518ms to 351993ms (reason: 1)
+[18:42:37.689] [PlayerScreen] onIsPlayingChanged = false
+[18:42:37.688] [PlaybackService] onIsPlayingChanged = false
+[18:42:37.687] [PlayerManager] Flushed progress to storage (345518 ms)
+[18:42:37.686] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:42:37.684] [PlaybackService] Starting 5-minute pause grace timer
+[18:42:37.683] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:42:33.854] [PlayerScreen] onIsPlayingChanged = true
+[18:42:33.834] [PlaybackService] onIsPlayingChanged = true
+[18:42:33.833] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:42:33.828] [PlaybackService] STATE_READY
+[18:42:33.577] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:42:33.566] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:42:33.564] [PlayerScreen] PositionDiscontinuity from 285663ms to 341982ms (reason: 1)
+[18:42:33.444] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:42:33.442] [PlaybackService] STATE_BUFFERING
+[18:42:33.442] [PlayerScreen] PositionDiscontinuity from 285503ms to 285663ms (reason: 1)
+[18:42:33.439] [PlayerScreen] onIsPlayingChanged = false
+[18:42:33.437] [PlaybackService] onIsPlayingChanged = false
+[18:42:33.437] [PlayerManager] Flushed progress to storage (285503 ms)
+[18:42:33.436] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:42:33.433] [PlaybackService] Starting 5-minute pause grace timer
+[18:42:33.432] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:42:26.202] [PlayerScreen] onIsPlayingChanged = true
+[18:42:26.189] [PlaybackService] onIsPlayingChanged = true
+[18:42:26.189] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:42:26.186] [PlaybackService] STATE_READY
+[18:42:25.945] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:42:25.933] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:42:25.932] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:42:25.930] [PlaybackService] STATE_BUFFERING
+[18:42:25.929] [PlayerScreen] PositionDiscontinuity from 229102ms to 278601ms (reason: 1)
+[18:42:25.885] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:42:25.883] [PlaybackService] STATE_READY
+[18:42:25.826] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:42:25.824] [PlaybackService] STATE_BUFFERING
+[18:42:25.824] [PlayerScreen] PositionDiscontinuity from 229183ms to 229102ms (reason: 1)
+[18:42:25.821] [PlayerScreen] onIsPlayingChanged = false
+[18:42:25.819] [PlaybackService] onIsPlayingChanged = false
+[18:42:25.819] [PlayerManager] Flushed progress to storage (229183 ms)
+[18:42:25.818] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:42:25.815] [PlaybackService] Starting 5-minute pause grace timer
+[18:42:25.814] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:41:18.532] [PlayerScreen] onIsPlayingChanged = true
+[18:41:18.516] [PlaybackService] onIsPlayingChanged = true
+[18:41:18.515] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:41:18.513] [PlaybackService] STATE_READY
+[18:41:18.362] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:41:18.352] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:41:18.351] [PlayerScreen] PositionDiscontinuity from 118077ms to 162054ms (reason: 1)
+[18:41:18.232] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:41:18.230] [PlaybackService] STATE_BUFFERING
+[18:41:18.229] [PlayerScreen] PositionDiscontinuity from 113594ms to 118077ms (reason: 1)
+[18:41:18.227] [PlayerScreen] onIsPlayingChanged = false
+[18:41:18.225] [PlaybackService] onIsPlayingChanged = false
+[18:41:18.225] [PlayerManager] Flushed progress to storage (113594 ms)
+[18:41:18.223] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:41:18.221] [PlaybackService] Starting 5-minute pause grace timer
+[18:41:18.221] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:41:16.837] [PlayerScreen] onIsPlayingChanged = true
+[18:41:16.825] [PlaybackService] onIsPlayingChanged = true
+[18:41:16.825] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:41:16.821] [PlaybackService] STATE_READY
+[18:41:16.448] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:41:16.436] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:41:16.435] [PlayerScreen] PositionDiscontinuity from 60868ms to 112647ms (reason: 1)
+[18:41:16.335] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:41:16.331] [PlaybackService] STATE_BUFFERING
+[18:41:16.330] [PlayerScreen] PositionDiscontinuity from 58055ms to 60868ms (reason: 1)
+[18:41:16.328] [PlayerScreen] onIsPlayingChanged = false
+[18:41:16.325] [PlaybackService] onIsPlayingChanged = false
+[18:41:16.325] [PlayerManager] Flushed progress to storage (58055 ms)
+[18:41:16.324] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:41:16.321] [PlaybackService] Starting 5-minute pause grace timer
+[18:41:16.321] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:41:07.522] [PlayerScreen] onIsPlayingChanged = true
+[18:41:07.506] [PlaybackService] onIsPlayingChanged = true
+[18:41:07.505] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:41:07.502] [PlaybackService] STATE_READY
+[18:41:07.096] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:41:07.085] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:41:07.083] [PlayerScreen] PositionDiscontinuity from 4475ms to 49682ms (reason: 1)
+[18:41:06.983] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:41:06.980] [PlaybackService] STATE_BUFFERING
+[18:41:06.979] [PlayerScreen] PositionDiscontinuity from 21123ms to 4475ms (reason: 1)
+[18:41:06.976] [PlayerScreen] onIsPlayingChanged = false
+[18:41:06.974] [PlaybackService] onIsPlayingChanged = false
+[18:41:06.973] [PlayerManager] Flushed progress to storage (21123 ms)
+[18:41:06.972] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:41:06.969] [PlaybackService] Starting 5-minute pause grace timer
+[18:41:06.968] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:40:45.547] [PlayerScreen] onIsPlayingChanged = true
+[18:40:45.525] [PlaybackService] onIsPlayingChanged = true
+[18:40:45.524] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:40:45.522] [PlaybackService] STATE_READY
+[18:40:45.450] [PlayerScreen] 256x144 rot=0. isPortrait=false
+[18:40:45.334] [PlayerScreen] onTracksChanged
+[18:40:45.334] [PlaybackService] onTimelineChanged (itemCount=1) (repeated 1x more)
+[18:40:45.318] [PlaybackService] onTimelineChanged (itemCount=1)
+[18:40:45.294] [PlayerScreen] ON_RESUME
+[18:40:45.293] [PlayerScreen] ON_START
+[18:40:45.293] [PlayerScreen] ON_CREATE
+[18:40:45.292] [PlayerScreen] [PlayerScreen] Attaching PlayerScreen listeners to PlaybackService player
+[18:40:45.292] [PlaybackService] ACTION_APPLY_STAGED (repeated 1x more)
+[18:40:45.265] [PlaybackService] ACTION_APPLY_STAGED
+[18:40:45.258] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:40:45.252] [PlaybackService] STATE_BUFFERING
+[18:40:45.243] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[18:40:45.238] [PlaybackService] onTimelineChanged (itemCount=1)
+[18:40:45.200] [PlayerManager] [PlayerManager] PlaybackService creating single owned ExoPlayer
+[18:40:45.137] [PlayerScreen] ON_RESUME
+[18:40:45.136] [PlayerScreen] ON_START
+[18:40:45.136] [PlayerScreen] ON_CREATE
+[18:40:45.057] [PlayerManager] Staged playback request (1 items, idx=0, append=false)
+[18:40:35.056] [PlaybackService] cleaning up notification, session, and owned player
+[18:40:35.005] [PlayerScreen] ON_DESTROY
+[18:40:34.985] [PlayerScreen] ON_STOP
+[18:40:34.604] [PlayerScreen] [PlayerScreen] Playback ended with repeatMode OFF -> closing PlayerScreen
+[18:40:34.582] [PlayerScreen] ON_PAUSE
+[18:40:34.576] [PlayerScreen] onTracksChanged
+[18:40:34.575] [PlayerScreen] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[18:40:34.572] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[18:40:34.571] [PlayerScreen] PositionDiscontinuity from 1040013ms to 0ms (reason: 4)
+[18:40:34.566] [PlaybackService] onTimelineChanged (itemCount=0)
+[18:40:34.565] [PlayerScreen] PlaybackState changed to: STATE_IDLE
+[18:40:34.563] [PlaybackService] STATE_IDLE
+[18:40:34.562] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:40:34.561] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:40:34.560] [PlayerScreen] onIsPlayingChanged = false
+[18:40:34.558] [PlaybackService] onIsPlayingChanged = false
+[18:40:34.558] [PlayerScreen] [PlayerScreen] End of media item reached with repeatMode OFF -> closing player
+[18:40:34.557] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 5
+[18:40:34.556] [PlaybackService] onPlayWhenReadyChanged = false, reason = 5
+[18:40:34.555] [PlayerScreen] [PlayerScreen] Player reached STATE_ENDED with repeatMode OFF -> closing player
+[18:40:34.554] [PlayerScreen] PlaybackState changed to: STATE_ENDED
+[18:40:34.520] [PlaybackService] [PlaybackService] Playback ended with repeatMode OFF -> closing overlay/service & resetting widget
+[18:40:34.520] [PlaybackService] [PlaybackService] Playback ended with repeatMode OFF -> closing player/overlay/service
+[18:40:34.519] [PlaybackService] STATE_ENDED
+[18:40:34.446] [PlayerScreen] onIsPlayingChanged = true
+[18:40:34.435] [PlaybackService] onIsPlayingChanged = true
+[18:40:34.434] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:40:34.432] [PlaybackService] STATE_READY
+[18:40:34.364] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:40:34.349] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:40:34.348] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:40:34.347] [PlaybackService] STATE_BUFFERING
+[18:40:34.346] [PlayerScreen] PositionDiscontinuity from 1031500ms to 1040001ms (reason: 1)
+[18:40:34.300] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:40:34.298] [PlaybackService] STATE_READY
+[18:40:34.242] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:40:34.240] [PlaybackService] STATE_BUFFERING
+[18:40:34.240] [PlayerScreen] PositionDiscontinuity from 1028724ms to 1031500ms (reason: 1)
+[18:40:34.237] [PlayerScreen] onIsPlayingChanged = false
+[18:40:34.235] [PlaybackService] onIsPlayingChanged = false
+[18:40:34.235] [PlayerManager] Flushed progress to storage (1028724 ms)
+[18:40:34.234] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:40:34.231] [PlaybackService] Starting 5-minute pause grace timer
+[18:40:34.230] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:40:33.768] [PlayerScreen] onIsPlayingChanged = true
+[18:40:33.745] [PlaybackService] onIsPlayingChanged = true
+[18:40:33.744] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:40:33.741] [PlaybackService] STATE_READY
+[18:40:33.523] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:40:33.512] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:40:33.511] [PlayerScreen] PositionDiscontinuity from 984765ms to 1028289ms (reason: 1)
+[18:40:33.444] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:40:33.443] [PlaybackService] STATE_BUFFERING
+[18:40:33.442] [PlayerScreen] PositionDiscontinuity from 981241ms to 984765ms (reason: 1)
+[18:40:33.438] [PlayerScreen] onIsPlayingChanged = false
+[18:40:33.436] [PlaybackService] onIsPlayingChanged = false
+[18:40:33.435] [PlayerManager] Flushed progress to storage (981241 ms)
+[18:40:33.434] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:40:33.431] [PlaybackService] Starting 5-minute pause grace timer
+[18:40:33.430] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:40:33.154] [PlayerScreen] onIsPlayingChanged = true
+[18:40:33.140] [PlaybackService] onIsPlayingChanged = true
+[18:40:33.139] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:40:33.137] [PlaybackService] STATE_READY
+[18:40:32.842] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:40:32.830] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:40:32.829] [PlayerScreen] PositionDiscontinuity from 916432ms to 981241ms (reason: 1)
+[18:40:32.697] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:40:32.695] [PlaybackService] STATE_BUFFERING
+[18:40:32.694] [PlayerScreen] PositionDiscontinuity from 914108ms to 916432ms (reason: 1)
+[18:40:32.691] [PlayerScreen] onIsPlayingChanged = false
+[18:40:32.688] [PlaybackService] onIsPlayingChanged = false
+[18:40:32.688] [PlayerManager] Flushed progress to storage (914108 ms)
+[18:40:32.687] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:40:32.683] [PlaybackService] Starting 5-minute pause grace timer
+[18:40:32.679] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:40:32.218] [PlayerScreen] onIsPlayingChanged = true
+[18:40:32.205] [PlaybackService] onIsPlayingChanged = true
+[18:40:32.205] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:40:32.203] [PlaybackService] STATE_READY
+[18:40:31.989] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:40:31.978] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:40:31.977] [PlayerScreen] PositionDiscontinuity from 849353ms to 913991ms (reason: 1)
+[18:40:31.847] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:40:31.845] [PlaybackService] STATE_BUFFERING
+[18:40:31.844] [PlayerScreen] PositionDiscontinuity from 847929ms to 849353ms (reason: 1)
+[18:40:31.841] [PlayerScreen] onIsPlayingChanged = false
+[18:40:31.838] [PlaybackService] onIsPlayingChanged = false
+[18:40:31.837] [PlayerManager] Flushed progress to storage (847929 ms)
+[18:40:31.835] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:40:31.832] [PlaybackService] Starting 5-minute pause grace timer
+[18:40:31.831] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:40:31.249] [PlayerScreen] onIsPlayingChanged = true
+[18:40:31.235] [PlaybackService] onIsPlayingChanged = true
+[18:40:31.233] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:40:31.230] [PlaybackService] STATE_READY
+[18:40:31.023] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:40:31.011] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:40:31.010] [PlayerScreen] PositionDiscontinuity from 790144ms to 847633ms (reason: 1)
+[18:40:30.875] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:40:30.874] [PlaybackService] STATE_BUFFERING
+[18:40:30.873] [PlayerScreen] PositionDiscontinuity from 787084ms to 790144ms (reason: 1)
+[18:40:30.870] [PlayerScreen] onIsPlayingChanged = false
+[18:40:30.868] [PlaybackService] onIsPlayingChanged = false
+[18:40:30.867] [PlayerManager] Flushed progress to storage (787084 ms)
+[18:40:30.866] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:40:30.863] [PlaybackService] Starting 5-minute pause grace timer
+[18:40:30.863] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:40:30.086] [PlayerScreen] onIsPlayingChanged = true
+[18:40:30.071] [PlaybackService] onIsPlayingChanged = true
+[18:40:30.070] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:40:30.067] [PlaybackService] STATE_READY
+[18:40:29.928] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:40:29.916] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:40:29.914] [PlayerScreen] PositionDiscontinuity from 728394ms to 786479ms (reason: 1)
+[18:40:29.810] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:40:29.808] [PlaybackService] STATE_BUFFERING
+[18:40:29.807] [PlayerScreen] PositionDiscontinuity from 727223ms to 728394ms (reason: 1)
+[18:40:29.805] [PlayerScreen] onIsPlayingChanged = false
+[18:40:29.804] [PlaybackService] onIsPlayingChanged = false
+[18:40:29.803] [PlayerManager] Flushed progress to storage (727223 ms)
+[18:40:29.802] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:40:29.797] [PlaybackService] Starting 5-minute pause grace timer
+[18:40:29.796] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:40:29.110] [PlayerScreen] onIsPlayingChanged = true
+[18:40:29.097] [PlaybackService] onIsPlayingChanged = true
+[18:40:29.096] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:40:29.093] [PlaybackService] STATE_READY
+[18:40:28.972] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:40:28.961] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:40:28.960] [PlayerScreen] PositionDiscontinuity from 678824ms to 726586ms (reason: 1)
+[18:40:28.875] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:40:28.873] [PlaybackService] STATE_BUFFERING
+[18:40:28.872] [PlayerScreen] PositionDiscontinuity from 674104ms to 678824ms (reason: 1)
+[18:40:28.870] [PlayerScreen] onIsPlayingChanged = false
+[18:40:28.868] [PlaybackService] onIsPlayingChanged = false
+[18:40:28.867] [PlayerManager] Flushed progress to storage (674104 ms)
+[18:40:28.866] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:40:28.864] [PlaybackService] Starting 5-minute pause grace timer
+[18:40:28.863] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:40:27.181] [PlayerScreen] onIsPlayingChanged = true
+[18:40:27.168] [PlaybackService] onIsPlayingChanged = true
+[18:40:27.167] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:40:27.165] [PlaybackService] STATE_READY
+[18:40:27.040] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:40:27.027] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:40:27.026] [PlayerScreen] PositionDiscontinuity from 637001ms to 672397ms (reason: 1)
+[18:40:26.941] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:40:26.939] [PlaybackService] STATE_BUFFERING
+[18:40:26.939] [PlayerScreen] PositionDiscontinuity from 642249ms to 637001ms (reason: 1)
+[18:40:26.937] [PlayerScreen] onIsPlayingChanged = false
+[18:40:26.934] [PlaybackService] onIsPlayingChanged = false
+[18:40:26.934] [PlayerManager] Flushed progress to storage (642249 ms)
+[18:40:26.933] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:40:26.930] [PlaybackService] Starting 5-minute pause grace timer
+[18:40:26.929] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:40:13.951] [PlayerScreen] onIsPlayingChanged = true
+[18:40:13.940] [PlaybackService] onIsPlayingChanged = true
+[18:40:13.939] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:40:13.935] [PlaybackService] STATE_READY
+[18:40:13.736] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:40:13.725] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:40:13.724] [PlayerScreen] PositionDiscontinuity from 584793ms to 626830ms (reason: 1)
+[18:40:13.605] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:40:13.603] [PlaybackService] STATE_BUFFERING
+[18:40:13.603] [PlayerScreen] PositionDiscontinuity from 625915ms to 584793ms (reason: 1)
+[18:40:13.601] [PlayerScreen] onIsPlayingChanged = false
+[18:40:13.599] [PlaybackService] onIsPlayingChanged = false
+[18:40:13.598] [PlayerManager] Flushed progress to storage (625915 ms)
+[18:40:13.597] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:40:13.594] [PlaybackService] Starting 5-minute pause grace timer
+[18:40:13.594] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:39:34.234] [PlayerScreen] onIsPlayingChanged = true
+[18:39:34.222] [PlaybackService] onIsPlayingChanged = true
+[18:39:34.219] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:39:34.216] [PlaybackService] STATE_READY
+[18:39:34.049] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:39:34.037] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:39:34.036] [PlayerScreen] PositionDiscontinuity from 535746ms to 579067ms (reason: 1)
+[18:39:33.950] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:39:33.947] [PlaybackService] STATE_BUFFERING
+[18:39:33.947] [PlayerScreen] PositionDiscontinuity from 531006ms to 535746ms (reason: 1)
+[18:39:33.944] [PlayerScreen] onIsPlayingChanged = false
+[18:39:33.942] [PlaybackService] onIsPlayingChanged = false
+[18:39:33.941] [PlayerManager] Flushed progress to storage (531006 ms)
+[18:39:33.940] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:39:33.938] [PlaybackService] Starting 5-minute pause grace timer
+[18:39:33.937] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:39:32.472] [PlayerScreen] onIsPlayingChanged = true
+[18:39:32.456] [PlaybackService] onIsPlayingChanged = true
+[18:39:32.454] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:39:32.451] [PlaybackService] STATE_READY
+[18:39:32.079] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:39:32.068] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:39:32.067] [PlayerScreen] PositionDiscontinuity from 490047ms to 529444ms (reason: 1)
+[18:39:31.971] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:39:31.969] [PlaybackService] STATE_BUFFERING
+[18:39:31.968] [PlayerScreen] PositionDiscontinuity from 484016ms to 490047ms (reason: 1)
+[18:39:31.965] [PlayerScreen] onIsPlayingChanged = false
+[18:39:31.962] [PlaybackService] onIsPlayingChanged = false
+[18:39:31.961] [PlayerManager] Flushed progress to storage (484016 ms)
+[18:39:31.959] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:39:31.956] [PlaybackService] Starting 5-minute pause grace timer
+[18:39:31.955] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:39:28.708] [PlayerScreen] onIsPlayingChanged = true
+[18:39:28.697] [PlaybackService] onIsPlayingChanged = true
+[18:39:28.696] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:39:28.692] [PlaybackService] STATE_READY
+[18:39:28.431] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:39:28.419] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:39:28.418] [PlayerScreen] PositionDiscontinuity from 444501ms to 480608ms (reason: 1)
+[18:39:28.336] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:39:28.334] [PlaybackService] STATE_BUFFERING
+[18:39:28.333] [PlayerScreen] PositionDiscontinuity from 444809ms to 444501ms (reason: 1)
+[18:39:28.328] [PlayerScreen] onIsPlayingChanged = false
+[18:39:28.325] [PlaybackService] onIsPlayingChanged = false
+[18:39:28.325] [PlayerManager] Flushed progress to storage (444809 ms)
+[18:39:28.324] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:39:28.321] [PlaybackService] Starting 5-minute pause grace timer
+[18:39:28.320] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:39:24.972] [PlayerScreen] onIsPlayingChanged = true
+[18:39:24.952] [PlaybackService] onIsPlayingChanged = true
+[18:39:24.951] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:39:24.933] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:39:15.094] [PlayerScreen] onIsPlayingChanged = false
+[18:39:15.089] [PlaybackService] onIsPlayingChanged = false
+[18:39:15.088] [PlayerManager] Flushed progress to storage (440494 ms)
+[18:39:15.085] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:39:15.082] [PlaybackService] Starting 5-minute pause grace timer
+[18:39:15.081] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:37:46.913] [PlayerScreen] onIsPlayingChanged = true
+[18:37:46.901] [PlaybackService] onIsPlayingChanged = true
+[18:37:46.900] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:37:46.896] [PlaybackService] STATE_READY
+[18:37:46.495] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:37:46.486] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:37:46.485] [PlayerScreen] PositionDiscontinuity from 296547ms to 335331ms (reason: 1)
+[18:37:46.399] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:37:46.398] [PlaybackService] STATE_BUFFERING
+[18:37:46.397] [PlayerScreen] PositionDiscontinuity from 297920ms to 296547ms (reason: 1)
+[18:37:46.394] [PlayerScreen] onIsPlayingChanged = false
+[18:37:46.392] [PlaybackService] onIsPlayingChanged = false
+[18:37:46.392] [PlayerManager] Flushed progress to storage (297920 ms)
+[18:37:46.390] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:37:46.388] [PlaybackService] Starting 5-minute pause grace timer
+[18:37:46.387] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:36:58.530] [PlayerScreen] onIsPlayingChanged = true
+[18:36:58.516] [PlaybackService] onIsPlayingChanged = true
+[18:36:58.515] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:36:58.512] [PlaybackService] STATE_READY
+[18:36:58.106] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:36:58.096] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:36:58.095] [PlayerScreen] PositionDiscontinuity from 197183ms to 241154ms (reason: 1)
+[18:36:57.994] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:36:57.992] [PlaybackService] STATE_BUFFERING
+[18:36:57.991] [PlayerScreen] PositionDiscontinuity from 204502ms to 197183ms (reason: 1)
+[18:36:57.987] [PlayerScreen] onIsPlayingChanged = false
+[18:36:57.985] [PlaybackService] onIsPlayingChanged = false
+[18:36:57.985] [PlayerManager] Flushed progress to storage (204502 ms)
+[18:36:57.983] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:36:57.980] [PlaybackService] Starting 5-minute pause grace timer
+[18:36:57.979] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:36:50.443] [PlayerScreen] onIsPlayingChanged = true
+[18:36:50.429] [PlaybackService] onIsPlayingChanged = true
+[18:36:50.428] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:36:50.426] [PlaybackService] STATE_READY
+[18:36:50.261] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:36:50.245] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:36:50.244] [PlayerScreen] PositionDiscontinuity from 167262ms to 195789ms (reason: 1)
+[18:36:50.176] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:36:50.173] [PlaybackService] STATE_BUFFERING
+[18:36:50.172] [PlayerScreen] PositionDiscontinuity from 214006ms to 167262ms (reason: 1)
+[18:36:50.169] [PlayerScreen] onIsPlayingChanged = false
+[18:36:50.167] [PlaybackService] onIsPlayingChanged = false
+[18:36:50.167] [PlayerManager] Flushed progress to storage (214006 ms)
+[18:36:50.166] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:36:50.163] [PlaybackService] Starting 5-minute pause grace timer
+[18:36:50.162] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:34:26.467] [PlayerScreen] onIsPlayingChanged = true
+[18:34:26.447] [PlaybackService] onIsPlayingChanged = true
+[18:34:26.445] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:34:26.441] [PlaybackService] STATE_READY
+[18:34:26.356] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[18:34:26.324] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:34:26.322] [PlayerScreen] PositionDiscontinuity from 12454ms to 41864ms (reason: 1)
+[18:34:26.253] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[18:34:26.251] [PlaybackService] STATE_BUFFERING
+[18:34:26.250] [PlayerScreen] PositionDiscontinuity from 15670ms to 12454ms (reason: 1)
+[18:34:26.246] [PlayerScreen] onIsPlayingChanged = false
+[18:34:26.244] [PlaybackService] onIsPlayingChanged = false
+[18:34:26.244] [PlayerManager] Flushed progress to storage (15670 ms)
+[18:34:26.242] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[18:34:26.239] [PlaybackService] Starting 5-minute pause grace timer
+[18:34:26.238] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[18:34:15.920] [PlayerScreen] [PlayerScreen] Speed toggled to 1.2x
+[18:34:12.375] [PlayerScreen] onIsPlayingChanged = true
+[18:34:12.358] [PlaybackService] onIsPlayingChanged = true
+[18:34:12.357] [PlayerScreen] PlaybackState changed to: STATE_READY
+[18:34:12.350] [PlaybackService] STATE_READY
+[18:34:12.225] [PlayerScreen] 256x144 rot=0. isPortrait=false
+[18:34:11.809] [PlayerScreen] onTracksChanged
+[18:34:11.809] [PlaybackService] onTimelineChanged (itemCount=1) (repeated 1x more)
+[18:34:11.749] [PlaybackService] onTimelineChanged (itemCount=1)
+[18:34:11.699] [PlayerScreen] ON_RESUME
+[18:34:11.699] [PlayerScreen] ON_START
+[18:34:11.698] [PlayerScreen] ON_CREATE
+[18:34:11.697] [PlayerScreen] [PlayerScreen] Attaching PlayerScreen listeners to PlaybackService player
+[18:34:11.664] [PlaybackService] ACTION_APPLY_STAGED
+[18:34:11.655] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[18:34:11.650] [PlaybackService] STATE_BUFFERING
+[18:34:11.644] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[18:34:11.636] [PlaybackService] onTimelineChanged (itemCount=1)
+[18:34:11.527] [PlayerManager] [PlayerManager] PlaybackService creating single owned ExoPlayer
+[18:34:11.406] [PlayerScreen] ON_RESUME
+[18:34:11.406] [PlayerScreen] ON_START
+[18:34:11.405] [PlayerScreen] ON_CREATE
+[18:34:11.235] [PlayerManager] Staged playback request (1 items, idx=0, append=false)
+[18:34:11.075] [System] [System] LogCatcher initialized. Storage ready.

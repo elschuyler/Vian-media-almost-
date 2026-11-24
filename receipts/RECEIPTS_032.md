@@ -1,0 +1,63 @@
+# Project Receipts Ledger (Part 032)
+
+## Phase 156: Main Player Live-Position Horizontal Seek, Smooth Seek HUD & Slider Scrub Polish (Option A)
+* Timestamp: 2026-11-22T14:04:00Z
+* One-line summary: Fixed horizontal swipe-forward backward jumps in Main Player by reading live playback state on seek start, decoupling smooth seek HUD updates from 300ms preview throttling, and polishing `PlaybackProgressRow` slider scrubbing.
+* Files touched:
+  - app/src/main/java/shura/media/ui/screens/player/PlayerGestureModifier.kt
+  - app/src/main/java/shura/media/ui/screens/PlayerScreen.kt
+  - app/src/main/java/shura/media/ui/screens/PlaybackProgressRow.kt
+  - BLUEPRINT.md
+  - receipts/RECEIPTS_032.md
+* What was actually done:
+  - `PlayerGestureModifier.kt` (`L47–57`, `L73–84`, `L105`, `L158–198`, `L223–234`): Replaced static `startPositionMs`, `durationMs`, and `isPlaying` parameters with `getPositionMs: () -> Long`, `getDurationMs: () -> Long`, and `getIsPlaying: () -> Boolean` read at the exact moment `GestureType.SEEK` triggers (prior to `curOnSeekStart()`). Added `onSeekHudUpdate: (seekSec: Int) -> Unit` updated immediately whenever `actualSeekSec` changes, initialized `lastSeekTime = System.currentTimeMillis()` on `GestureType.SEEK` start (stopping the immediate frame-1 `seekTo` on touch-slop crossing), and guarded `curDuration > 0L` before clamping `targetPos` in both live preview and `onSeekCommit`.
+  - `PlayerScreen.kt` (`L1348–1420`, `L1469–1474`): Passed live `mediaController` getters (`currentPosition`, positive non-`TIME_UNSET` `duration`, `isPlaying`) to `playerGestureDetector`, wired `onSeekHudUpdate = { seekOffsetSec = it }`, guarded duration before clamping in `onSeekUpdate`/`onSeekCommit`, and reset `seekOffsetSec = 0` when `GestureType.NONE` is emitted.
+  - `PlaybackProgressRow.kt` (`L172–200`): Initialized `lastSeekTime = now` when `!isScrubbing`, clamped `scale` to `0f..1f`, guarded `duration > 0L` in both `onValueChange` preview seeks (`>= 300ms` after scrub start) and `onValueChangeFinished`, and set `currentPosition = targetPos` synchronously before `isScrubbing = false`.
+* How it was verified: Static verification only — Python delimiter tokenizer across all `.kt` files (`73` files scanned, `0` curly/paren/bracket errors), `grep` confirmed all updated symbols (`getPositionMs`, `getDurationMs`, `getIsPlaying`, `onSeekHudUpdate`, `lastSeekTime`), silent workspace security scan (`0` exposed keystores/credentials), and workspace `compile_applet` + `lint_applet`. Local `./gradlew` / Android SDK is not present in this container; Android Gradle compilation happens on GitHub Actions CI after export and on-device testing has not run.
+* Any deviation from what was requested: None (implemented Option A exactly as agreed).
+* Any known issue or follow-up needed: Export/push to GitHub Actions CI for `assembleDebug`/`assembleMinifiedDebug`, then execute the On-Device Verification Guide (especially idle-playback -> forward-drag seek and bottom-slider scrub).
+
+## Phase 157: Service-Owned `content://` Title Resolution & Numeric MediaStore/SAF ID Guard (Option A)
+* Timestamp: 2026-11-22T17:55:00Z
+* One-line summary: Fixed numeric `content://` IDs appearing as track titles in Main Player, Notification Player, Widget, Mini Player, and Floating Video Player by moving `DISPLAY_NAME` resolution into `PlaybackService` (`serviceScope`), replacing the single-slot override with a bounded LRU cache in `PlayerManager`, and guarding raw numeric ID fallbacks across all entry points.
+* Files touched:
+  - app/src/main/java/shura/media/data/MediaUriResolver.kt
+  - app/src/main/java/shura/media/service/PlayerManager.kt
+  - app/src/main/java/shura/media/service/PlaybackService.kt
+  - app/src/main/java/shura/media/ui/PlayerActivity.kt
+  - app/src/main/java/shura/media/MainActivity.kt
+  - app/src/main/java/shura/media/ui/screens/MainScreen.kt
+  - app/src/main/java/shura/media/widget/MediaWidgetProvider.kt
+  - app/src/main/java/shura/media/ui/screens/PlayerScreen.kt
+  - app/src/main/java/shura/media/ui/components/MiniPlayerOverlay.kt
+  - app/src/main/java/shura/media/ui/components/FloatingVideoPlayerOverlay.kt
+  - BLUEPRINT.md
+  - receipts/RECEIPTS_032.md
+* What was actually done:
+  - `MediaUriResolver.kt`: Added `isGenericTitlePlaceholder`, `isNumericMediaIdTitle`, `extractImmediateDisplayTitle`, `needsContentTitleResolution`, and a `MediaStore.MediaColumns.DATA` fallback after `DISPLAY_NAME` column queries in `queryCleanDisplayName`.
+  - `PlayerManager.kt`: Replaced scalar `activeTitleOverrideMediaId`/`activeTitleOverrideValue` with a synchronized 256-entry LRU `resolvedTitleOverrides` map; added `seedResolvedTitle`, `getTitleOverride`, `getTitleOverrideForItem`, and `secondaryUri` support in `updateActiveTitleOverride` (which refreshes `PlayerSnapshot`, `lastObservedTitle`, and triggers `PlaybackService.refreshNotificationMetadataIfActive`); updated `getResolvedTitleForItem` to prefer cached overrides and filter generic/numeric `content://` metadata; synced active-index metadata in `applyFolderQueueAroundCurrent` and replaced raw `extractCleanTitleFromUri` fallbacks in `updateSnapshot`, `flushProgressToStorage`, and player listeners with `extractImmediateDisplayTitle`.
+  - `PlaybackService.kt`: Added deduplicated `resolveMediaItemTitleIfNeededAsync` on `serviceScope` called from `applyStagedPlaybackRequest`, `onMediaItemTransition`, `ACTION_PLAY_FILE`, and companion `resolveActiveTitleIfNeeded`; synced resolved metadata across matching queue `MediaItem` entries via `replaceMediaItem` without requiring `PlayerActivity` to stay alive or hitting a 2s polling timeout, and updated `forwardingPlayer.getMediaMetadata` to mask unverified numeric `content://` titles with `"Vian Media"` until resolved.
+  - `PlayerActivity.kt` & `MainActivity.kt`: Reordered `isAudio` hint evaluation before initial title selection, checked `PlayerManager.getTitleOverride` / `extractImmediateDisplayTitle`, and removed duplicate 2000ms title-polling loops (keeping content-URI sibling subtitle detection in `PlayerActivity` on `PlayerManager.backgroundScope`).
+  - `MainScreen.kt` & `MediaWidgetProvider.kt`: Seeded cleaned MediaStore names via `PlayerManager.seedResolvedTitle` across all 5 player-launch paths and queue builders in `MainScreen`, and updated `MediaWidgetProvider` `PLAY_FILE` to use `getTitleOverride` / `extractImmediateDisplayTitle`.
+  - `PlayerScreen.kt`, `MiniPlayerOverlay.kt`, `FloatingVideoPlayerOverlay.kt`: Updated `getFastImmediateName` and `getDisplayNameFromUri` fallback to avoid numeric IDs, replaced dead `title == null` check in `onMediaItemTransition` with `needsContentTitleResolution` delegating to `PlaybackService.resolveActiveTitleIfNeeded`, synced active-index metadata in `resolveSiblingPlaylistItems`, guarded `onMediaMetadataChanged` against numeric/placeholder metadata, and wired `getResolvedTitleForItem` + `onMediaMetadataChanged` into both overlays.
+* How it was verified: Static verification only — Python delimiter/brace tokenizer across all `.kt` files, targeted `grep` audit confirming stale `activeTitleOverrideMediaId` / 2000ms title loops removed and new title helpers wired cleanly, silent workspace security scan, and workspace `compile_applet` + `lint_applet`. Local `./gradlew` / Android SDK is not installed in this container; Android Gradle compilation runs on GitHub Actions CI after export and on-device testing has not run.
+* Any deviation from what was requested: None (implemented Option A as agreed).
+* Any known issue or follow-up needed: Export/push to GitHub Actions CI for `assembleDebug`/`assembleMinifiedDebug`, then run the On-Device Verification Guide across direct open, background video/audio notification playback, reopening Main Player from Notification, Library clicks, and widget playback.
+
+## Phase 158: Floating Video Player & Mini Player TopBar Editor Button (1:B, 2:B, 3:A, 4:Both)
+* Timestamp: 2026-11-22T19:08:00Z
+* One-line summary: Added a `28.dp` (`20.dp` icon) Editor button (`AppIcons.Edit`) as the leftmost topbar action in both `FloatingVideoPlayerOverlay` and `MiniPlayerOverlay`, visible only for local video items and launching `EditorActivity` with proper URI grants and playback flush/teardown.
+* Files touched:
+  - app/src/main/java/shura/media/service/PlaybackService.kt
+  - app/src/main/java/shura/media/ui/components/FloatingVideoPlayerOverlay.kt
+  - app/src/main/java/shura/media/ui/components/MiniPlayerOverlay.kt
+  - BLUEPRINT.md
+  - receipts/RECEIPTS_032.md
+* What was actually done:
+  - `PlaybackService.kt`: Added companion helpers `resolveEditableLocalVideoUri(context, item, tracks)` and `isEditableLocalVideo(...)` requiring a local scheme (`content://`, `file://`, `/`), `MediaUriResolver.isSafeExternalUri`, non-audio/non-image MIME/extension, and a `C.TRACK_TYPE_VIDEO` group when tracks are populated (working even when Mini Player disables the video renderer via `setVideoTrackEnabled(false)`). Added `openEditorForCurrentMedia()` that flushes playback progress, builds `Intent(ACTION_EDIT)` with `"uri"`, `data`, `clipData`, `FLAG_GRANT_READ_URI_PERMISSION`, and `FLAG_ACTIVITY_NEW_TASK | FLAG_ACTIVITY_CLEAR_TOP | FLAG_ACTIVITY_SINGLE_TOP`, launches via `safeStartActivity`, and calls `hideOverlay()` when launched. Wired `onOpenEditor = { openEditorForCurrentMedia() }` into both overlay composables.
+  - `FloatingVideoPlayerOverlay.kt`: Added `onOpenEditor` parameter, tracked `currentMediaItem` and `currentTracks` via `LaunchedEffect(player)` and `Player.Listener` (`onMediaItemTransition`, `onTracksChanged`, `onTimelineChanged`), resolved `canEditVideo` on `Dispatchers.IO`, and placed the `28.dp` (`20.dp` `AppIcons.Edit`) `IconButton` immediately left of Break Aspect Ratio (`1:B`, `2:B`, `3:A`).
+  - `MiniPlayerOverlay.kt`: Added `onOpenEditor` parameter, tracked `currentMediaItem` and `currentTracks` across `LaunchedEffect(player)` and `Player.Listener` (`onMediaItemTransition`, `onTracksChanged`, `onTimelineChanged`), resolved `canEditVideo` on `Dispatchers.IO`, aligned the topbar actions `Row` with `Alignment.CenterVertically`, and placed the `28.dp` (`20.dp` `AppIcons.Edit`) `IconButton` leftmost before Switch to Floating Player (`1:B`, `2:B`, `3:A`, `4:Both`).
+* How it was verified: Static verification only — Python delimiter/brace tokenizer across all `.kt` files (`69` files scanned, `0` errors), targeted `grep` confirming `onOpenEditor`, `openEditorForCurrentMedia`, `resolveEditableLocalVideoUri`, `isEditableLocalVideo`, `canEditVideo`, and `AppIcons.Edit` wiring, silent workspace security scan (`0` exposed keystores/credentials), and workspace `compile_applet` + `lint_applet`. Local `./gradlew` / Android SDK is not installed in this container; Android Gradle compilation runs on GitHub Actions CI after export and on-device testing has not run.
+* Any deviation from what was requested: None (followed `1:B`, `2:B`, `3:A`, `4:Add to both` strictly).
+* Any known issue or follow-up needed: Export/push to GitHub Actions CI for `assembleDebug`/`assembleMinifiedDebug`, then execute the On-Device Verification Guide across Floating Player and Mini Player with local videos, audio tracks, and network streams.
+

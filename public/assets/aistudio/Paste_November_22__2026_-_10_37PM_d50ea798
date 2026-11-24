@@ -1,0 +1,858 @@
+[22:35:47.396] [Navigation] main
+[22:35:47.178] [System] [System] LogCatcher initialized. Storage ready.
+[22:14:12.623] [PlaybackService] cleaning up notification, session, and owned player
+[22:14:12.621] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[22:14:12.599] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[22:14:12.593] [PlaybackService] onTimelineChanged (itemCount=0)
+[22:14:12.589] [PlaybackService] STATE_IDLE
+[22:14:12.582] [PlaybackService] onIsPlayingChanged = false
+[22:14:12.581] [PlayerManager] Flushed progress to storage (197912 ms)
+[22:14:12.577] [PlaybackService] Starting 5-minute pause grace timer
+[22:14:12.576] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[22:14:12.574] [PlayerManager] Flushed progress to storage (197912 ms)
+[22:10:54.701] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[22:10:54.699] [PlayerManager] Flushed progress to storage (34 ms)
+[22:10:54.691] [PlayerManager] Flushed progress to storage (24 ms)
+[22:10:54.679] [PlaybackService] onMediaItemTransition (reason: REPEAT)
+[22:10:54.678] [PlayerManager] Flushed progress to storage (13 ms)
+[22:07:04.563] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[22:07:04.562] [PlayerManager] Flushed progress to storage (56 ms)
+[22:07:04.555] [PlayerManager] Flushed progress to storage (46 ms)
+[22:07:04.527] [PlaybackService] onMediaItemTransition (reason: REPEAT)
+[22:07:04.525] [PlayerManager] Flushed progress to storage (16 ms)
+[22:06:56.082] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[22:06:56.082] [PlayerManager] Flushed progress to storage (221728 ms) (repeated 1x more)
+[22:06:56.080] [PlayerManager] Flushed progress to storage (221728 ms)
+[22:06:56.067] [PlayerManager] setVideoTrackEnabled(false) - video track disabled: true
+[22:06:56.066] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[22:06:56.066] [PlayerManager] Flushed progress to storage (221714 ms)
+[22:06:56.056] [PlayerManager] Flushed progress to storage (221703 ms)
+[22:06:56.050] [PlayerScreen] ON_DESTROY
+[22:06:56.047] [PlayerManager] Flushed progress to storage (221694 ms)
+[22:06:56.046] [PlayerScreen] Detaching video surface and halting video codec for background audio playback
+[22:06:56.043] [PlayerScreen] ON_STOP
+[22:06:55.875] [PlayerManager] Flushed progress to storage (221520 ms)
+[22:06:55.873] [PlayerScreen] ON_PAUSE
+[22:06:55.870] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[22:06:55.869] [PlayerManager] Flushed progress to storage (221511 ms)
+[22:06:55.704] [PlayerScreen] [PlayerScreen] BackHandler triggered in PlayerScreen (bgPlay=true)
+[22:06:54.754] [PlayerScreen] onRepeatModeChanged = 1
+[22:06:54.753] [PlaybackService] onRepeatModeChanged = 1
+[22:06:54.752] [PlayerScreen] [PlayerScreen] Repeat mode toggled from 2 to 1
+[22:06:54.340] [PlayerScreen] onRepeatModeChanged = 2
+[22:06:54.338] [PlaybackService] onRepeatModeChanged = 2
+[22:06:54.336] [PlayerScreen] [PlayerScreen] Repeat mode toggled from 0 to 2
+[22:06:52.069] [PlayerScreen] 176x144 rot=0. isPortrait=false
+[22:06:51.793] [PlayerScreen] onTracksChanged
+[22:06:51.756] [PlayerManager] setVideoTrackEnabled(true) - video track disabled: false
+[22:06:51.753] [PlayerManager] Flushed progress to storage (217689 ms)
+[22:06:51.735] [PlayerManager] Flushed progress to storage (217667 ms)
+[22:06:51.692] [PlayerManager] Flushed progress to storage (217632 ms)
+[22:06:51.692] [PlayerScreen] ON_RESUME
+[22:06:51.692] [PlayerScreen] ON_START
+[22:06:51.691] [PlayerScreen] ON_CREATE
+[22:06:51.689] [PlayerScreen] [PlayerScreen] Attaching PlayerScreen listeners to PlaybackService player
+[22:06:51.689] [PlaybackService] onTimelineChanged (itemCount=16) (repeated 1x more)
+[22:06:49.292] [PlaybackService] onTimelineChanged (itemCount=16)
+[22:06:49.292] [PlaybackService] onTimelineChanged (itemCount=16) (repeated 1x more)
+[22:06:23.428] [PlaybackService] onTimelineChanged (itemCount=16)
+[22:03:17.615] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[22:03:17.615] [PlayerManager] Flushed progress to storage (3551 ms) (repeated 1x more)
+[22:03:17.612] [PlayerManager] Flushed progress to storage (3551 ms)
+[22:03:17.598] [PlayerManager] setVideoTrackEnabled(false) - video track disabled: true
+[22:03:17.597] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[22:03:17.596] [PlayerManager] Flushed progress to storage (3528 ms)
+[22:03:17.582] [PlayerManager] Flushed progress to storage (3518 ms)
+[22:03:17.576] [PlayerScreen] ON_DESTROY
+[22:03:17.573] [PlayerManager] Flushed progress to storage (3508 ms)
+[22:03:17.571] [PlayerScreen] Detaching video surface and halting video codec for background audio playback
+[22:03:17.571] [PlayerScreen] ON_STOP
+[22:03:17.465] [PlayerManager] Flushed progress to storage (3404 ms)
+[22:03:17.464] [PlayerScreen] ON_PAUSE
+[22:03:17.463] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[22:03:17.463] [PlayerManager] Flushed progress to storage (3394 ms)
+[22:03:17.319] [PlayerScreen] [PlayerScreen] BackHandler triggered in PlayerScreen (bgPlay=true)
+[22:03:16.786] [PlayerScreen] [PlayerScreen] Background play toggled -> true
+[22:03:16.784] [PlayerManager] backgroundPlayEnabled -> true (user=true)
+[22:03:13.885] [PlayerScreen] 176x144 rot=0. isPortrait=false
+[22:03:13.756] [PlayerScreen] onIsPlayingChanged = true
+[22:03:13.749] [PlaybackService] onIsPlayingChanged = true
+[22:03:13.748] [PlayerScreen] PlaybackState changed to: STATE_READY
+[22:03:13.746] [PlaybackService] STATE_READY
+[22:03:13.720] [PlayerScreen] onTracksChanged
+[22:03:13.720] [PlaybackService] onTimelineChanged (itemCount=16) (repeated 1x more)
+[22:03:13.676] [PlaybackService] onTimelineChanged (itemCount=16)
+[22:03:13.653] [PlayerScreen] ON_RESUME
+[22:03:13.652] [PlayerScreen] ON_START
+[22:03:13.652] [PlayerScreen] ON_CREATE
+[22:03:13.651] [PlayerScreen] [PlayerScreen] Attaching PlayerScreen listeners to PlaybackService player
+[22:03:13.651] [PlaybackService] ACTION_APPLY_STAGED (repeated 1x more)
+[22:03:13.618] [PlaybackService] ACTION_APPLY_STAGED
+[22:03:13.614] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[22:03:13.611] [PlaybackService] STATE_BUFFERING
+[22:03:13.606] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[22:03:13.585] [PlaybackService] onTimelineChanged (itemCount=16)
+[22:03:13.562] [PlayerManager] [PlayerManager] PlaybackService creating single owned ExoPlayer
+[22:03:13.520] [PlayerScreen] ON_RESUME
+[22:03:13.519] [PlayerScreen] ON_START
+[22:03:13.519] [PlayerScreen] ON_CREATE
+[22:03:13.469] [PlayerManager] Staged playback request (16 items, idx=7, append=false)
+[22:03:13.396] [PlayerManager] setPendingQueue with 16 items at index 7 (implicit=true)
+[22:03:12.798] [PlaybackService] cleaning up notification, session, and owned player
+[22:03:12.776] [PlayerScreen] ON_DESTROY
+[22:03:12.773] [PlayerScreen] ON_STOP
+[22:03:12.649] [PlayerScreen] ON_PAUSE
+[22:03:12.530] [PlayerScreen] onTracksChanged
+[22:03:12.528] [PlayerScreen] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[22:03:12.525] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[22:03:12.525] [PlayerScreen] PositionDiscontinuity from 1716ms to 0ms (reason: 4)
+[22:03:12.522] [PlaybackService] onTimelineChanged (itemCount=0)
+[22:03:12.521] [PlayerScreen] PlaybackState changed to: STATE_IDLE
+[22:03:12.518] [PlaybackService] STATE_IDLE
+[22:03:12.513] [PlayerScreen] onIsPlayingChanged = false
+[22:03:12.510] [PlaybackService] onIsPlayingChanged = false
+[22:03:12.510] [PlayerManager] Flushed progress to storage (1716 ms)
+[22:03:12.507] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[22:03:12.497] [PlaybackService] Starting 5-minute pause grace timer
+[22:03:12.496] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[22:03:12.418] [PlayerScreen] [PlayerScreen] BackHandler triggered in PlayerScreen (bgPlay=false)
+[22:03:10.875] [PlayerScreen] 176x144 rot=0. isPortrait=false
+[22:03:10.838] [PlaybackService] onTimelineChanged (itemCount=16)
+[22:03:10.830] [PlaybackService] onTimelineChanged (itemCount=7)
+[22:03:10.776] [PlayerScreen] onTracksChanged
+[22:03:10.738] [PlayerManager] setVideoTrackEnabled(true) - video track disabled: false
+[22:03:10.735] [PlayerScreen] onIsPlayingChanged = true
+[22:03:10.728] [PlaybackService] onIsPlayingChanged = true
+[22:03:10.728] [PlayerScreen] PlaybackState changed to: STATE_READY
+[22:03:10.726] [PlaybackService] STATE_READY
+[22:03:10.708] [PlayerScreen] onTracksChanged
+[22:03:10.708] [PlaybackService] onTimelineChanged (itemCount=1) (repeated 1x more)
+[22:03:10.675] [PlaybackService] onTimelineChanged (itemCount=1)
+[22:03:10.568] [PlayerScreen] ON_RESUME
+[22:03:10.567] [PlayerScreen] ON_START
+[22:03:10.567] [PlayerScreen] ON_CREATE
+[22:03:10.565] [PlayerScreen] [PlayerScreen] Attaching PlayerScreen listeners to PlaybackService player
+[22:03:10.503] [PlaybackService] onIsPlayingChanged = false
+[22:03:10.502] [PlaybackService] STATE_BUFFERING
+[22:03:10.489] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[22:03:10.465] [PlaybackService] onTimelineChanged (itemCount=1)
+[22:03:10.463] [PlayerManager] Staged playback request (1 items, idx=0, append=false)
+[22:03:10.463] [PlayerManager] initSessionBackgroundPlayForNewMedia(isAudio=false) -> false
+[22:01:56.322] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[22:01:56.322] [PlayerManager] Flushed progress to storage (4578 ms) (repeated 1x more)
+[22:01:56.319] [PlayerManager] Flushed progress to storage (4578 ms)
+[22:01:56.305] [PlayerManager] setVideoTrackEnabled(false) - video track disabled: true
+[22:01:56.304] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[22:01:56.303] [PlayerManager] Flushed progress to storage (4559 ms)
+[22:01:56.294] [PlayerManager] Flushed progress to storage (4550 ms)
+[22:01:56.288] [PlayerScreen] ON_DESTROY
+[22:01:56.286] [PlayerManager] Flushed progress to storage (4539 ms)
+[22:01:56.285] [PlayerScreen] Detaching video surface and halting video codec for background audio playback
+[22:01:56.284] [PlayerScreen] ON_STOP
+[22:01:56.155] [PlayerManager] Flushed progress to storage (4412 ms)
+[22:01:56.154] [PlayerScreen] ON_PAUSE
+[22:01:56.153] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[22:01:56.152] [PlayerManager] Flushed progress to storage (4405 ms)
+[22:01:56.007] [PlayerScreen] [PlayerScreen] BackHandler triggered in PlayerScreen (bgPlay=true)
+[22:01:55.539] [PlayerScreen] [PlayerScreen] Background play toggled -> true
+[22:01:55.538] [PlayerManager] backgroundPlayEnabled -> true (user=true)
+[22:01:51.612] [PlayerScreen] 176x144 rot=0. isPortrait=false
+[22:01:51.523] [PlayerScreen] onIsPlayingChanged = true
+[22:01:51.515] [PlaybackService] onIsPlayingChanged = true
+[22:01:51.514] [PlayerScreen] PlaybackState changed to: STATE_READY
+[22:01:51.512] [PlaybackService] STATE_READY
+[22:01:51.449] [PlayerScreen] onTracksChanged
+[22:01:51.449] [PlaybackService] onTimelineChanged (itemCount=16) (repeated 1x more)
+[22:01:51.415] [PlaybackService] onTimelineChanged (itemCount=16)
+[22:01:51.394] [PlayerScreen] ON_RESUME
+[22:01:51.394] [PlayerScreen] ON_START
+[22:01:51.394] [PlayerScreen] ON_CREATE
+[22:01:51.393] [PlayerScreen] [PlayerScreen] Attaching PlayerScreen listeners to PlaybackService player
+[22:01:51.393] [PlaybackService] ACTION_APPLY_STAGED (repeated 1x more)
+[22:01:51.358] [PlaybackService] ACTION_APPLY_STAGED
+[22:01:51.354] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[22:01:51.352] [PlaybackService] STATE_BUFFERING
+[22:01:51.349] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[22:01:51.327] [PlaybackService] onTimelineChanged (itemCount=16)
+[22:01:51.303] [PlayerManager] [PlayerManager] PlaybackService creating single owned ExoPlayer
+[22:01:51.259] [PlayerScreen] ON_RESUME
+[22:01:51.259] [PlayerScreen] ON_START
+[22:01:51.258] [PlayerScreen] ON_CREATE
+[22:01:51.203] [PlayerManager] Staged playback request (16 items, idx=15, append=false)
+[22:01:51.120] [PlayerManager] setPendingQueue with 16 items at index 15 (implicit=true)
+[22:01:33.861] [PlaybackService] cleaning up notification, session, and owned player
+[22:01:33.858] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[22:01:33.836] [PlayerScreen] ON_DESTROY
+[22:01:33.833] [PlayerScreen] Detaching video surface and halting video codec for background audio playback
+[22:01:33.832] [PlayerScreen] ON_STOP
+[22:01:33.783] [PlayerManager] auto-enabled audio background play
+[22:01:33.783] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation (repeated 1x more)
+[22:01:33.683] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[22:01:33.661] [PlaybackService] [PlaybackService] Playback ended with repeatMode OFF -> closing overlay/service & resetting widget
+[22:01:33.643] [PlayerScreen] onTracksChanged
+[22:01:33.642] [PlayerScreen] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[22:01:33.638] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[22:01:33.637] [PlayerScreen] PositionDiscontinuity from 219016ms to 0ms (reason: 4)
+[22:01:33.634] [PlaybackService] onTimelineChanged (itemCount=0)
+[22:01:33.632] [PlayerScreen] PlaybackState changed to: STATE_IDLE
+[22:01:33.630] [PlaybackService] STATE_IDLE
+[22:01:33.627] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[22:01:33.624] [PlaybackService] Starting 5-minute pause grace timer
+[22:01:33.624] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[22:01:33.621] [PlayerScreen] [PlayerScreen] Playback ended with repeatMode OFF -> closing PlayerScreen
+[22:01:33.608] [PlayerScreen] ON_PAUSE
+[22:01:33.605] [PlayerScreen] onIsPlayingChanged = false
+[22:01:33.602] [PlaybackService] onIsPlayingChanged = false
+[22:01:33.600] [PlayerScreen] [PlayerScreen] End of media item reached with repeatMode OFF -> closing player
+[22:01:33.599] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 5
+[22:01:33.596] [PlaybackService] Starting 5-minute pause grace timer
+[22:01:33.595] [PlaybackService] onPlayWhenReadyChanged = false, reason = 5
+[22:01:33.595] [PlaybackService] onTimelineChanged (itemCount=6) (repeated 1x more)
+[22:00:30.926] [PlaybackService] onTimelineChanged (itemCount=6)
+[22:00:30.926] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation (repeated 2x more)
+[21:57:54.378] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[21:57:54.368] [PlayerScreen] onIsPlayingChanged = true
+[21:57:54.361] [PlaybackService] onIsPlayingChanged = true
+[21:57:54.360] [PlayerScreen] PlaybackState changed to: STATE_READY
+[21:57:54.358] [PlaybackService] STATE_READY
+[21:57:54.356] [PlayerManager] setVideoTrackEnabled(false) - video track disabled: true
+[21:57:54.348] [PlayerScreen] onTracksChanged
+[21:57:54.348] [PlaybackService] onTimelineChanged (itemCount=6) (repeated 1x more)
+[21:57:54.317] [PlaybackService] onTimelineChanged (itemCount=6)
+[21:57:54.292] [PlayerScreen] ON_RESUME
+[21:57:54.292] [PlayerScreen] ON_START
+[21:57:54.291] [PlayerScreen] ON_CREATE
+[21:57:54.290] [PlayerScreen] [PlayerScreen] Attaching PlayerScreen listeners to PlaybackService player
+[21:57:54.290] [PlaybackService] ACTION_APPLY_STAGED (repeated 1x more)
+[21:57:54.260] [PlaybackService] ACTION_APPLY_STAGED
+[21:57:54.256] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[21:57:54.253] [PlaybackService] STATE_BUFFERING
+[21:57:54.250] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[21:57:54.230] [PlaybackService] onTimelineChanged (itemCount=6)
+[21:57:54.205] [PlayerManager] [PlayerManager] PlaybackService creating single owned ExoPlayer
+[21:57:54.160] [PlayerScreen] ON_RESUME
+[21:57:54.160] [PlayerScreen] ON_START
+[21:57:54.159] [PlayerScreen] ON_CREATE
+[21:57:54.119] [PlayerManager] Staged playback request (6 items, idx=4, append=false)
+[21:57:54.119] [PlayerManager] initSessionBackgroundPlayForNewMedia(isAudio=true) -> true
+[21:57:54.031] [PlayerManager] setPendingQueue with 6 items at index 4 (implicit=true)
+[21:57:49.319] [PlaybackService] cleaning up notification, session, and owned player
+[21:57:49.313] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[21:57:49.289] [PlayerScreen] ON_DESTROY
+[21:57:49.285] [PlayerScreen] Detaching video surface and halting video codec for background audio playback
+[21:57:49.284] [PlayerScreen] ON_STOP
+[21:57:49.225] [PlayerManager] auto-enabled audio background play
+[21:57:49.225] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation (repeated 1x more)
+[21:57:49.176] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[21:57:49.154] [PlaybackService] [PlaybackService] Playback ended with repeatMode OFF -> closing overlay/service & resetting widget
+[21:57:49.143] [PlayerScreen] onTracksChanged
+[21:57:49.141] [PlayerScreen] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[21:57:49.138] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[21:57:49.137] [PlayerScreen] PositionDiscontinuity from 248510ms to 0ms (reason: 4)
+[21:57:49.133] [PlaybackService] onTimelineChanged (itemCount=0)
+[21:57:49.131] [PlayerScreen] PlaybackState changed to: STATE_IDLE
+[21:57:49.129] [PlaybackService] STATE_IDLE
+[21:57:49.126] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[21:57:49.124] [PlaybackService] Starting 5-minute pause grace timer
+[21:57:49.123] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[21:57:49.120] [PlayerScreen] [PlayerScreen] Playback ended with repeatMode OFF -> closing PlayerScreen
+[21:57:49.108] [PlayerScreen] ON_PAUSE
+[21:57:49.104] [PlayerScreen] onIsPlayingChanged = false
+[21:57:49.100] [PlaybackService] onIsPlayingChanged = false
+[21:57:49.099] [PlayerScreen] [PlayerScreen] End of media item reached with repeatMode OFF -> closing player
+[21:57:49.098] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 5
+[21:57:49.095] [PlaybackService] Starting 5-minute pause grace timer
+[21:57:49.092] [PlaybackService] onPlayWhenReadyChanged = false, reason = 5
+[21:57:49.092] [PlaybackService] onTimelineChanged (itemCount=6) (repeated 2x more)
+[21:53:44.750] [PlaybackService] onTimelineChanged (itemCount=6)
+[21:53:44.708] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[21:53:44.708] [PlayerManager] Flushed progress to storage (4303 ms) (repeated 1x more)
+[21:53:44.691] [PlayerManager] Flushed progress to storage (4303 ms)
+[21:53:44.690] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[21:53:44.690] [PlayerManager] Flushed progress to storage (4303 ms)
+[21:53:44.689] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[21:53:44.689] [PlayerManager] Flushed progress to storage (4303 ms)
+[21:53:44.685] [PlaybackService] onTimelineChanged (itemCount=6)
+[21:53:44.681] [PlayerScreen] onIsPlayingChanged = true
+[21:53:44.673] [PlaybackService] onIsPlayingChanged = true
+[21:53:44.672] [PlayerScreen] PlaybackState changed to: STATE_READY
+[21:53:44.670] [PlaybackService] STATE_READY
+[21:53:44.644] [PlayerScreen] onTracksChanged
+[21:53:44.644] [PlayerManager] Flushed progress to storage (4303 ms) (repeated 1x more)
+[21:53:44.641] [PlayerManager] Flushed progress to storage (4303 ms)
+[21:53:44.619] [PlaybackService] onTimelineChanged (itemCount=6)
+[21:53:44.617] [PlayerManager] setVideoTrackEnabled(false) - video track disabled: true
+[21:53:44.616] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[21:53:44.614] [PlayerManager] Flushed progress to storage (4303 ms)
+[21:53:44.597] [PlaybackService] onTimelineChanged (itemCount=6)
+[21:53:44.553] [PlayerManager] Flushed progress to storage (4303 ms)
+[21:53:44.552] [PlayerScreen] ON_RESUME
+[21:53:44.552] [PlayerScreen] ON_START
+[21:53:44.552] [PlayerScreen] ON_CREATE
+[21:53:44.551] [PlayerScreen] [PlayerScreen] Attaching PlayerScreen listeners to PlaybackService player
+[21:53:44.551] [PlayerManager] Flushed progress to storage (4303 ms) (repeated 1x more)
+[21:53:44.537] [PlayerManager] Flushed progress to storage (4303 ms)
+[21:53:44.535] [PlaybackService] ACTION_APPLY_STAGED
+[21:53:44.531] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[21:53:44.529] [PlaybackService] STATE_BUFFERING
+[21:53:44.526] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[21:53:44.525] [PlayerManager] Flushed progress to storage (4303 ms)
+[21:53:44.503] [PlaybackService] onTimelineChanged (itemCount=6)
+[21:53:44.475] [PlayerManager] [PlayerManager] PlaybackService creating single owned ExoPlayer
+[21:53:44.444] [PlayerScreen] ON_RESUME
+[21:53:44.444] [PlayerScreen] ON_START
+[21:53:44.443] [PlayerScreen] ON_CREATE
+[21:53:44.400] [PlayerManager] Staged playback request (6 items, idx=2, append=false)
+[21:53:44.400] [PlayerManager] initSessionBackgroundPlayForNewMedia(isAudio=true) -> true
+[21:53:44.350] [PlayerManager] setPendingQueue with 6 items at index 2 (implicit=true)
+[21:53:41.528] [PlaybackService] cleaning up notification, session, and owned player
+[21:53:41.505] [PlayerScreen] ON_DESTROY
+[21:53:41.502] [PlayerScreen] ON_STOP
+[21:53:41.369] [PlayerScreen] ON_PAUSE
+[21:53:41.254] [PlayerScreen] onTracksChanged
+[21:53:41.253] [PlayerScreen] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[21:53:41.249] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[21:53:41.248] [PlayerScreen] PositionDiscontinuity from 42323ms to 0ms (reason: 4)
+[21:53:41.243] [PlaybackService] onTimelineChanged (itemCount=0)
+[21:53:41.242] [PlayerScreen] PlaybackState changed to: STATE_IDLE
+[21:53:41.239] [PlaybackService] STATE_IDLE
+[21:53:41.229] [PlayerScreen] onIsPlayingChanged = false
+[21:53:41.227] [PlaybackService] onIsPlayingChanged = false
+[21:53:41.226] [PlayerManager] Flushed progress to storage (42323 ms)
+[21:53:41.224] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[21:53:41.222] [PlaybackService] Starting 5-minute pause grace timer
+[21:53:41.221] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[21:53:41.144] [PlayerScreen] [PlayerScreen] BackHandler triggered in PlayerScreen (bgPlay=false)
+[21:53:38.413] [PlayerScreen] onIsPlayingChanged = true
+[21:53:38.379] [PlaybackService] onIsPlayingChanged = true
+[21:53:38.378] [PlayerScreen] PlaybackState changed to: STATE_READY
+[21:53:38.371] [PlaybackService] STATE_READY
+[21:53:38.264] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[21:53:38.250] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[21:53:38.248] [PlayerScreen] PositionDiscontinuity from 39666ms to 39666ms (reason: 1)
+[21:53:38.244] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[21:53:38.240] [PlaybackService] STATE_BUFFERING
+[21:53:38.239] [PlayerScreen] PositionDiscontinuity from 341ms to 39666ms (reason: 1)
+[21:53:38.235] [PlayerScreen] onIsPlayingChanged = false
+[21:53:38.234] [PlaybackService] onIsPlayingChanged = false
+[21:53:38.233] [PlayerManager] Flushed progress to storage (341 ms)
+[21:53:38.232] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[21:53:38.230] [PlaybackService] Starting 5-minute pause grace timer
+[21:53:38.229] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[21:53:38.037] [PlayerScreen] 256x144 rot=0. isPortrait=false
+[21:53:37.965] [PlaybackService] onTimelineChanged (itemCount=3)
+[21:53:37.959] [PlaybackService] onTimelineChanged (itemCount=2)
+[21:53:37.907] [PlayerScreen] onTracksChanged
+[21:53:37.867] [PlayerManager] setVideoTrackEnabled(true) - video track disabled: false
+[21:53:37.864] [PlayerScreen] onIsPlayingChanged = true
+[21:53:37.857] [PlaybackService] onIsPlayingChanged = true
+[21:53:37.856] [PlayerScreen] PlaybackState changed to: STATE_READY
+[21:53:37.854] [PlaybackService] STATE_READY
+[21:53:37.847] [PlayerScreen] onTracksChanged
+[21:53:37.847] [PlaybackService] onTimelineChanged (itemCount=1) (repeated 1x more)
+[21:53:37.822] [PlaybackService] onTimelineChanged (itemCount=1)
+[21:53:37.748] [PlayerScreen] ON_RESUME
+[21:53:37.748] [PlayerScreen] ON_START
+[21:53:37.747] [PlayerScreen] ON_CREATE
+[21:53:37.745] [PlayerScreen] [PlayerScreen] Attaching PlayerScreen listeners to PlaybackService player
+[21:53:37.628] [PlaybackService] onIsPlayingChanged = false
+[21:53:37.626] [PlaybackService] STATE_BUFFERING
+[21:53:37.615] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[21:53:37.591] [PlaybackService] onTimelineChanged (itemCount=1)
+[21:53:37.590] [PlayerManager] Staged playback request (1 items, idx=0, append=false)
+[21:53:37.589] [PlayerManager] initSessionBackgroundPlayForNewMedia(isAudio=false) -> false
+[21:53:36.880] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[21:53:36.880] [PlayerManager] Flushed progress to storage (4303 ms)
+[21:53:36.868] [PlayerManager] Flushed progress to storage (4293 ms)
+[21:53:36.862] [PlayerScreen] ON_DESTROY
+[21:53:36.858] [PlayerManager] Flushed progress to storage (4283 ms)
+[21:53:36.858] [PlayerScreen] Detaching video surface and halting video codec for background audio playback
+[21:53:36.857] [PlayerScreen] ON_STOP
+[21:53:36.759] [PlayerManager] Flushed progress to storage (4176 ms)
+[21:53:36.757] [PlayerScreen] ON_PAUSE
+[21:53:36.750] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[21:53:36.749] [PlayerManager] Flushed progress to storage (4166 ms)
+[21:53:36.743] [PlayerScreen] [PlayerScreen] BackHandler triggered in PlayerScreen (bgPlay=true)
+[21:53:36.743] [PlaybackService] onTimelineChanged (itemCount=6) (repeated 2x more)
+[21:53:32.450] [PlaybackService] onTimelineChanged (itemCount=6)
+[21:53:32.444] [PlaybackService] onTimelineChanged (itemCount=4)
+[21:53:32.444] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation (repeated 1x more)
+[21:53:32.303] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[21:53:32.299] [PlayerScreen] onIsPlayingChanged = true
+[21:53:32.287] [PlaybackService] onIsPlayingChanged = true
+[21:53:32.286] [PlayerScreen] PlaybackState changed to: STATE_READY
+[21:53:32.283] [PlaybackService] STATE_READY
+[21:53:32.283] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation (repeated 1x more)
+[21:53:32.226] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[21:53:32.223] [PlayerScreen] onTracksChanged
+[21:53:32.223] [PlaybackService] onTimelineChanged (itemCount=1) (repeated 1x more)
+[21:53:32.164] [PlaybackService] onTimelineChanged (itemCount=1)
+[21:53:32.093] [PlayerScreen] [PlayerScreen] Attaching PlayerScreen listeners to PlaybackService player
+[21:53:32.073] [PlayerScreen] ON_RESUME
+[21:53:32.057] [PlayerScreen] onIsPlayingChanged = false
+[21:53:32.055] [PlaybackService] onIsPlayingChanged = false
+[21:53:32.054] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[21:53:32.052] [PlaybackService] STATE_BUFFERING
+[21:53:32.050] [PlayerScreen] onTracksChanged
+[21:53:32.049] [PlayerScreen] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[21:53:32.035] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[21:53:32.033] [PlayerScreen] PositionDiscontinuity from 1619640ms to 0ms (reason: 4)
+[21:53:31.996] [PlaybackService] onTimelineChanged (itemCount=1)
+[21:53:31.994] [PlayerManager] Staged playback request (1 items, idx=0, append=false)
+[21:53:31.962] [PlayerScreen] ON_START
+[22:36:10.476] [PlayerScreen] onIsPlayingChanged = true
+[22:36:10.457] [PlaybackService] onIsPlayingChanged = true
+[22:36:10.455] [PlayerScreen] PlaybackState changed to: STATE_READY
+[22:36:10.452] [PlaybackService] STATE_READY
+[22:36:10.365] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[22:36:10.352] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[22:36:10.350] [PlayerScreen] PositionDiscontinuity from 12582ms to 17682ms (reason: 1)
+[22:36:10.295] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[22:36:10.294] [PlaybackService] STATE_BUFFERING
+[22:36:10.293] [PlayerScreen] PositionDiscontinuity from 12167ms to 12582ms (reason: 1)
+[22:36:10.291] [PlayerScreen] onIsPlayingChanged = false
+[22:36:10.289] [PlaybackService] onIsPlayingChanged = false
+[22:36:10.288] [PlayerManager] Flushed progress to storage (12167 ms)
+[22:36:10.287] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[22:36:10.285] [PlaybackService] Starting 5-minute pause grace timer
+[22:36:10.284] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[22:36:07.396] [PlayerScreen] onIsPlayingChanged = true
+[22:36:07.385] [PlaybackService] onIsPlayingChanged = true
+[22:36:07.385] [PlayerScreen] PlaybackState changed to: STATE_READY
+[22:36:07.383] [PlaybackService] STATE_READY
+[22:36:07.293] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[22:36:07.282] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[22:36:07.281] [PlayerScreen] PositionDiscontinuity from 3679ms to 9438ms (reason: 1)
+[22:36:07.228] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[22:36:07.227] [PlaybackService] STATE_BUFFERING
+[22:36:07.226] [PlayerScreen] PositionDiscontinuity from 4463ms to 3679ms (reason: 1)
+[22:36:07.224] [PlayerScreen] onIsPlayingChanged = false
+[22:36:07.222] [PlaybackService] onIsPlayingChanged = false
+[22:36:07.222] [PlayerManager] Flushed progress to storage (4463 ms)
+[22:36:07.220] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[22:36:07.218] [PlaybackService] Starting 5-minute pause grace timer
+[22:36:07.217] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[22:36:02.384] [PlayerScreen] 256x144 rot=0. isPortrait=false
+[22:36:02.358] [PlayerScreen] onIsPlayingChanged = true
+[22:36:02.344] [PlaybackService] onIsPlayingChanged = true
+[22:36:02.344] [PlayerScreen] PlaybackState changed to: STATE_READY
+[22:36:02.341] [PlaybackService] STATE_READY
+[22:36:02.225] [PlayerScreen] onTracksChanged
+[22:36:02.225] [PlaybackService] onTimelineChanged (itemCount=1) (repeated 1x more)
+[22:36:02.211] [PlaybackService] onTimelineChanged (itemCount=1)
+[22:36:02.191] [PlayerScreen] ON_RESUME
+[22:36:02.191] [PlayerScreen] ON_START
+[22:36:02.190] [PlayerScreen] ON_CREATE
+[22:36:02.188] [PlayerScreen] [PlayerScreen] Attaching PlayerScreen listeners to PlaybackService player
+[22:36:02.188] [PlaybackService] ACTION_APPLY_STAGED (repeated 1x more)
+[22:36:02.160] [PlaybackService] ACTION_APPLY_STAGED
+[22:36:02.155] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[22:36:02.153] [PlaybackService] STATE_BUFFERING
+[22:36:02.150] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[22:36:02.145] [PlaybackService] onTimelineChanged (itemCount=1)
+[22:36:02.115] [PlayerManager] [PlayerManager] PlaybackService creating single owned ExoPlayer
+[22:36:02.065] [PlayerScreen] ON_RESUME
+[22:36:02.065] [PlayerScreen] ON_START
+[22:36:02.064] [PlayerScreen] ON_CREATE
+[22:36:02.002] [PlayerManager] Staged playback request (1 items, idx=0, append=false)
+[22:35:54.028] [PlaybackService] cleaning up notification, session, and owned player
+[22:35:53.999] [PlayerScreen] ON_DESTROY
+[22:35:53.971] [PlayerScreen] ON_STOP
+[22:35:53.736] [PlayerScreen] [PlayerScreen] Playback ended with repeatMode OFF -> closing PlayerScreen
+[22:35:53.717] [PlayerScreen] ON_PAUSE
+[22:35:53.712] [PlayerScreen] onTracksChanged
+[22:35:53.711] [PlayerScreen] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[22:35:53.709] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[22:35:53.709] [PlayerScreen] PositionDiscontinuity from 779071ms to 0ms (reason: 4)
+[22:35:53.705] [PlaybackService] onTimelineChanged (itemCount=0)
+[22:35:53.704] [PlayerScreen] PlaybackState changed to: STATE_IDLE
+[22:35:53.703] [PlaybackService] STATE_IDLE
+[22:35:53.701] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[22:35:53.700] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[22:35:53.699] [PlayerScreen] onIsPlayingChanged = false
+[22:35:53.697] [PlaybackService] onIsPlayingChanged = false
+[22:35:53.697] [PlayerScreen] [PlayerScreen] End of media item reached with repeatMode OFF -> closing player
+[22:35:53.696] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 5
+[22:35:53.695] [PlaybackService] onPlayWhenReadyChanged = false, reason = 5
+[22:35:53.694] [PlayerScreen] [PlayerScreen] Player reached STATE_ENDED with repeatMode OFF -> closing player
+[22:35:53.693] [PlayerScreen] PlaybackState changed to: STATE_ENDED
+[22:35:53.666] [PlaybackService] [PlaybackService] Playback ended with repeatMode OFF -> closing overlay/service & resetting widget
+[22:35:53.665] [PlaybackService] [PlaybackService] Playback ended with repeatMode OFF -> closing player/overlay/service
+[22:35:53.665] [PlaybackService] STATE_ENDED
+[22:35:53.518] [PlayerScreen] onIsPlayingChanged = true
+[22:35:53.511] [PlaybackService] onIsPlayingChanged = true
+[22:35:53.511] [PlayerScreen] PlaybackState changed to: STATE_READY
+[22:35:53.510] [PlaybackService] STATE_READY
+[22:35:53.289] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[22:35:53.280] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[22:35:53.279] [PlayerScreen] PositionDiscontinuity from 774854ms to 779061ms (reason: 1)
+[22:35:53.175] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[22:35:53.173] [PlaybackService] STATE_BUFFERING
+[22:35:53.172] [PlayerScreen] PositionDiscontinuity from 771602ms to 774854ms (reason: 1)
+[22:35:53.171] [PlayerScreen] onIsPlayingChanged = false
+[22:35:53.169] [PlaybackService] onIsPlayingChanged = false
+[22:35:53.168] [PlayerManager] Flushed progress to storage (771602 ms)
+[22:35:53.167] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[22:35:53.165] [PlaybackService] Starting 5-minute pause grace timer
+[22:35:53.164] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[22:35:52.319] [PlayerScreen] onIsPlayingChanged = true
+[22:35:52.308] [PlaybackService] onIsPlayingChanged = true
+[22:35:52.307] [PlayerScreen] PlaybackState changed to: STATE_READY
+[22:35:52.304] [PlaybackService] STATE_READY
+[22:35:51.724] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[22:35:51.714] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[22:35:51.713] [PlayerScreen] PositionDiscontinuity from 745148ms to 770920ms (reason: 1)
+[22:35:51.650] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[22:35:51.642] [PlaybackService] STATE_BUFFERING
+[22:35:51.642] [PlayerScreen] PositionDiscontinuity from 742654ms to 745148ms (reason: 1)
+[22:35:51.639] [PlayerScreen] onIsPlayingChanged = false
+[22:35:51.637] [PlaybackService] onIsPlayingChanged = false
+[22:35:51.637] [PlayerManager] Flushed progress to storage (742654 ms)
+[22:35:51.635] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[22:35:51.632] [PlaybackService] Starting 5-minute pause grace timer
+[22:35:51.632] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[22:25:03.755] [PlayerScreen] onIsPlayingChanged = true
+[22:25:03.746] [PlaybackService] onIsPlayingChanged = true
+[22:25:03.745] [PlayerScreen] PlaybackState changed to: STATE_READY
+[22:25:03.744] [PlaybackService] STATE_READY
+[22:25:03.572] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[22:25:03.561] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[22:25:03.560] [PlayerScreen] PositionDiscontinuity from 76990ms to 94953ms (reason: 1)
+[22:25:03.429] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[22:25:03.427] [PlaybackService] STATE_BUFFERING
+[22:25:03.426] [PlayerScreen] PositionDiscontinuity from 75154ms to 76990ms (reason: 1)
+[22:25:03.422] [PlayerScreen] onIsPlayingChanged = false
+[22:25:03.419] [PlaybackService] onIsPlayingChanged = false
+[22:25:03.418] [PlayerManager] Flushed progress to storage (75154 ms)
+[22:25:03.416] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[22:25:03.413] [PlaybackService] Starting 5-minute pause grace timer
+[22:25:03.412] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[22:25:02.255] [PlayerScreen] onIsPlayingChanged = true
+[22:25:02.246] [PlaybackService] onIsPlayingChanged = true
+[22:25:02.245] [PlayerScreen] PlaybackState changed to: STATE_READY
+[22:25:02.243] [PlaybackService] STATE_READY
+[22:25:02.208] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[22:25:02.194] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[22:25:02.192] [PlayerScreen] PositionDiscontinuity from 52877ms to 74196ms (reason: 1)
+[22:25:02.055] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[22:25:02.054] [PlaybackService] STATE_BUFFERING
+[22:25:02.053] [PlayerScreen] PositionDiscontinuity from 50760ms to 52877ms (reason: 1)
+[22:25:02.051] [PlayerScreen] onIsPlayingChanged = false
+[22:25:02.049] [PlaybackService] onIsPlayingChanged = false
+[22:25:02.049] [PlayerManager] Flushed progress to storage (50760 ms)
+[22:25:02.048] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[22:25:02.046] [PlaybackService] Starting 5-minute pause grace timer
+[22:25:02.045] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[22:25:01.423] [PlayerScreen] onIsPlayingChanged = true
+[22:25:01.408] [PlaybackService] onIsPlayingChanged = true
+[22:25:01.407] [PlayerScreen] PlaybackState changed to: STATE_READY
+[22:25:01.404] [PlaybackService] STATE_READY
+[22:25:00.953] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[22:25:00.943] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[22:25:00.942] [PlayerScreen] PositionDiscontinuity from 40459ms to 50271ms (reason: 1)
+[22:25:00.857] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[22:25:00.855] [PlaybackService] STATE_BUFFERING
+[22:25:00.854] [PlayerScreen] PositionDiscontinuity from 38283ms to 40459ms (reason: 1)
+[22:25:00.851] [PlayerScreen] onIsPlayingChanged = false
+[22:25:00.849] [PlaybackService] onIsPlayingChanged = false
+[22:25:00.849] [PlayerManager] Flushed progress to storage (38283 ms)
+[22:25:00.848] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[22:25:00.846] [PlaybackService] Starting 5-minute pause grace timer
+[22:25:00.845] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[22:24:58.658] [PlayerScreen] onIsPlayingChanged = true
+[22:24:58.648] [PlaybackService] onIsPlayingChanged = true
+[22:24:58.647] [PlayerScreen] PlaybackState changed to: STATE_READY
+[22:24:58.643] [PlaybackService] STATE_READY
+[22:24:58.455] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[22:24:58.443] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[22:24:58.442] [PlayerScreen] PositionDiscontinuity from 33922ms to 36443ms (reason: 1)
+[22:24:58.405] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[22:24:58.404] [PlaybackService] STATE_BUFFERING
+[22:24:58.403] [PlayerScreen] PositionDiscontinuity from 68480ms to 33922ms (reason: 1)
+[22:24:58.401] [PlayerScreen] onIsPlayingChanged = false
+[22:24:58.399] [PlaybackService] onIsPlayingChanged = false
+[22:24:58.398] [PlayerManager] Flushed progress to storage (68480 ms)
+[22:24:58.397] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[22:24:58.395] [PlaybackService] Starting 5-minute pause grace timer
+[22:24:58.395] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[22:24:16.404] [PlayerScreen] onIsPlayingChanged = true
+[22:24:16.393] [PlaybackService] onIsPlayingChanged = true
+[22:24:16.393] [PlayerScreen] PlaybackState changed to: STATE_READY
+[22:24:16.390] [PlaybackService] STATE_READY
+[22:24:16.301] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[22:24:16.291] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[22:24:16.290] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[22:24:16.288] [PlaybackService] STATE_BUFFERING
+[22:24:16.287] [PlayerScreen] PositionDiscontinuity from 19524ms to 26651ms (reason: 1)
+[22:24:16.269] [PlayerScreen] PlaybackState changed to: STATE_READY
+[22:24:16.267] [PlaybackService] STATE_READY
+[22:24:16.185] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[22:24:16.183] [PlaybackService] STATE_BUFFERING
+[22:24:16.182] [PlayerScreen] PositionDiscontinuity from 20233ms to 19524ms (reason: 1)
+[22:24:16.179] [PlayerScreen] onIsPlayingChanged = false
+[22:24:16.177] [PlaybackService] onIsPlayingChanged = false
+[22:24:16.177] [PlayerManager] Flushed progress to storage (20233 ms)
+[22:24:16.176] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[22:24:16.173] [PlaybackService] Starting 5-minute pause grace timer
+[22:24:16.172] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[22:24:09.278] [PlayerScreen] onIsPlayingChanged = true
+[22:24:09.267] [PlaybackService] onIsPlayingChanged = true
+[22:24:09.266] [PlayerScreen] PlaybackState changed to: STATE_READY
+[22:24:09.263] [PlaybackService] STATE_READY
+[22:24:09.181] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[22:24:09.170] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[22:24:09.168] [PlayerScreen] PositionDiscontinuity from 9230ms to 13508ms (reason: 1)
+[22:24:09.114] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[22:24:09.112] [PlaybackService] STATE_BUFFERING
+[22:24:09.112] [PlayerScreen] PositionDiscontinuity from 22168ms to 9230ms (reason: 1)
+[22:24:09.110] [PlayerScreen] onIsPlayingChanged = false
+[22:24:09.108] [PlaybackService] onIsPlayingChanged = false
+[22:24:09.107] [PlayerManager] Flushed progress to storage (22168 ms)
+[22:24:09.106] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[22:24:09.103] [PlaybackService] Starting 5-minute pause grace timer
+[22:24:09.103] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[22:23:54.608] [PlayerScreen] onIsPlayingChanged = true
+[22:23:54.594] [PlaybackService] onIsPlayingChanged = true
+[22:23:54.592] [PlayerScreen] PlaybackState changed to: STATE_READY
+[22:23:54.589] [PlaybackService] STATE_READY
+[22:23:54.202] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[22:23:54.190] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[22:23:54.183] [PlayerScreen] PositionDiscontinuity from 5688ms to 7795ms (reason: 1)
+[22:23:54.128] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[22:23:54.127] [PlaybackService] STATE_BUFFERING
+[22:23:54.126] [PlayerScreen] PositionDiscontinuity from 5916ms to 5688ms (reason: 1)
+[22:23:54.124] [PlayerScreen] onIsPlayingChanged = false
+[22:23:54.122] [PlaybackService] onIsPlayingChanged = false
+[22:23:54.121] [PlayerManager] Flushed progress to storage (5916 ms)
+[22:23:54.120] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[22:23:54.118] [PlaybackService] Starting 5-minute pause grace timer
+[22:23:54.117] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[22:23:51.908] [PlayerScreen] onIsPlayingChanged = true
+[22:23:51.898] [PlaybackService] onIsPlayingChanged = true
+[22:23:51.897] [PlayerScreen] PlaybackState changed to: STATE_READY
+[22:23:51.893] [PlaybackService] STATE_READY
+[22:23:51.494] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[22:23:51.472] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[22:23:51.468] [PlayerScreen] PositionDiscontinuity from 20826ms to 4210ms (reason: 1)
+[22:23:51.378] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[22:23:51.376] [PlaybackService] STATE_BUFFERING
+[22:23:51.375] [PlayerScreen] PositionDiscontinuity from 26112ms to 20826ms (reason: 1)
+[22:23:51.373] [PlayerScreen] onIsPlayingChanged = false
+[22:23:51.371] [PlaybackService] onIsPlayingChanged = false
+[22:23:51.371] [PlayerManager] Flushed progress to storage (26112 ms)
+[22:23:51.370] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[22:23:51.367] [PlaybackService] Starting 5-minute pause grace timer
+[22:23:51.367] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[22:23:41.612] [PlayerScreen] onIsPlayingChanged = true
+[22:23:41.594] [PlaybackService] onIsPlayingChanged = true
+[22:23:41.594] [PlayerScreen] PlaybackState changed to: STATE_READY
+[22:23:41.591] [PlaybackService] STATE_READY
+[22:23:41.351] [PlayerScreen] onPlayWhenReadyChanged = true, reason = 1
+[22:23:41.335] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[22:23:41.333] [PlayerScreen] PositionDiscontinuity from 4042ms to 16756ms (reason: 1)
+[22:23:41.266] [PlayerScreen] PlaybackState changed to: STATE_BUFFERING
+[22:23:41.261] [PlaybackService] STATE_BUFFERING
+[22:23:41.260] [PlayerScreen] PositionDiscontinuity from 509ms to 4042ms (reason: 1)
+[22:23:41.256] [PlayerScreen] onIsPlayingChanged = false
+[22:23:41.253] [PlaybackService] onIsPlayingChanged = false
+[22:23:41.252] [PlayerManager] Flushed progress to storage (509 ms)
+[22:23:41.251] [PlayerScreen] onPlayWhenReadyChanged = false, reason = 1
+[22:23:41.249] [PlaybackService] Starting 5-minute pause grace timer
+[22:23:41.248] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[22:23:40.551] [PlayerScreen] onIsPlayingChanged = true
+[22:23:40.524] [PlaybackService] onIsPlayingChanged = true
+[22:23:40.522] [PlayerScreen] PlaybackState changed to: STATE_READY
+[22:23:40.516] [PlaybackService] STATE_READY
+[22:23:40.257] [PlayerScreen] 256x144 rot=0. isPortrait=false
+[22:23:40.054] [PlayerScreen] onTracksChanged
+[22:23:40.054] [PlaybackService] onTimelineChanged (itemCount=1) (repeated 1x more)
+[22:23:40.013] [PlaybackService] onTimelineChanged (itemCount=1)
+[22:23:39.981] [PlayerScreen] ON_RESUME
+[22:23:39.981] [PlayerScreen] ON_START
+[22:23:39.981] [PlayerScreen] ON_CREATE
+[22:23:39.979] [PlayerScreen] [PlayerScreen] Attaching PlayerScreen listeners to PlaybackService player
+[22:23:39.979] [PlaybackService] ACTION_APPLY_STAGED (repeated 1x more)
+[22:23:39.945] [PlaybackService] ACTION_APPLY_STAGED
+[22:23:39.938] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[22:23:39.932] [PlaybackService] STATE_BUFFERING
+[22:23:39.928] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[22:23:39.924] [PlaybackService] onTimelineChanged (itemCount=1)
+[22:23:39.883] [PlayerManager] [PlayerManager] PlaybackService creating single owned ExoPlayer
+[22:23:39.809] [PlayerScreen] ON_RESUME
+[22:23:39.808] [PlayerScreen] ON_START
+[22:23:39.808] [PlayerScreen] ON_CREATE
+[22:23:39.701] [PlayerManager] Staged playback request (1 items, idx=0, append=false)
+[22:23:22.719] [PlaybackService] cleaning up notification, session, and owned player
+[22:23:22.717] [PlayerManager] setVideoTrackEnabled(false) - video track disabled: true
+[22:23:22.715] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[22:23:22.606] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[22:23:22.602] [PlaybackService] onTimelineChanged (itemCount=0)
+[22:23:22.598] [PlaybackService] STATE_IDLE
+[22:23:22.593] [PlaybackService] onIsPlayingChanged = false
+[22:23:22.592] [PlayerManager] Flushed progress to storage (659150 ms)
+[22:23:22.588] [PlaybackService] Starting 5-minute pause grace timer
+[22:23:22.586] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[22:14:09.516] [PlaybackService] onIsPlayingChanged = true
+[22:14:09.512] [PlaybackService] STATE_READY
+[22:14:09.411] [PlaybackService] onIsPlayingChanged = false
+[22:14:09.410] [PlayerManager] Flushed progress to storage (3923 ms)
+[22:14:09.407] [PlaybackService] STATE_BUFFERING
+[22:14:06.431] [PlaybackService] onIsPlayingChanged = true
+[22:14:06.428] [PlaybackService] STATE_READY
+[22:14:06.296] [PlaybackService] onIsPlayingChanged = false
+[22:14:06.295] [PlayerManager] Flushed progress to storage (11099 ms)
+[22:14:06.290] [PlaybackService] STATE_BUFFERING
+[22:14:04.902] [PlaybackService] onIsPlayingChanged = true
+[22:14:04.891] [PlaybackService] STATE_READY
+[22:14:04.891] [PlaybackService] onTimelineChanged (itemCount=1) (repeated 1x more)
+[22:14:04.602] [PlaybackService] onTimelineChanged (itemCount=1)
+[22:14:04.543] [PlaybackService] ACTION_VIDEO_OVERLAY
+[22:14:04.536] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[22:14:04.532] [PlaybackService] STATE_BUFFERING
+[22:14:04.528] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[22:14:04.521] [PlaybackService] onTimelineChanged (itemCount=1)
+[22:14:04.438] [PlayerManager] [PlayerManager] PlaybackService creating single owned ExoPlayer
+[22:14:04.408] [PlayerManager] Staged playback request (1 items, idx=0, append=false)
+[22:14:04.393] [MainActivity] isMini=false, isPip=true, urisCount=1
+[22:14:04.365] [System] [System] LogCatcher initialized. Storage ready.
+[22:13:37.520] [PlaybackService] cleaning up notification, session, and owned player
+[22:13:37.519] [PlayerManager] setVideoTrackEnabled(false) - video track disabled: true
+[22:13:37.516] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[22:13:37.394] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[22:13:37.388] [PlaybackService] onTimelineChanged (itemCount=0)
+[22:13:37.386] [PlaybackService] STATE_IDLE
+[22:13:37.383] [PlaybackService] onIsPlayingChanged = false
+[22:13:37.382] [PlayerManager] Flushed progress to storage (644805 ms)
+[22:13:37.378] [PlaybackService] Starting 5-minute pause grace timer
+[22:13:37.378] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[22:07:51.108] [PlaybackService] onIsPlayingChanged = true
+[22:07:51.094] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[22:07:45.732] [PlaybackService] onIsPlayingChanged = false
+[22:07:45.731] [PlayerManager] Flushed progress to storage (298531 ms)
+[22:07:45.728] [PlaybackService] Starting 5-minute pause grace timer
+[22:07:45.727] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[22:06:36.624] [PlaybackService] onIsPlayingChanged = true
+[22:06:36.621] [PlaybackService] STATE_READY
+[22:06:36.407] [PlaybackService] onIsPlayingChanged = false
+[22:06:36.406] [PlayerManager] Flushed progress to storage (229570 ms)
+[22:06:36.402] [PlaybackService] STATE_BUFFERING
+[22:06:35.458] [PlaybackService] onIsPlayingChanged = true
+[22:06:35.454] [PlaybackService] STATE_READY
+[22:06:35.276] [PlaybackService] onIsPlayingChanged = false
+[22:06:35.275] [PlayerManager] Flushed progress to storage (218774 ms)
+[22:06:35.268] [PlaybackService] STATE_BUFFERING
+[22:03:06.126] [PlaybackService] onIsPlayingChanged = true
+[22:03:06.122] [PlaybackService] STATE_READY
+[22:03:06.122] [PlaybackService] onTimelineChanged (itemCount=1) (repeated 1x more)
+[22:03:05.456] [PlaybackService] onTimelineChanged (itemCount=1)
+[22:03:05.346] [PlaybackService] ACTION_VIDEO_OVERLAY
+[22:03:05.337] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[22:03:05.331] [PlaybackService] STATE_BUFFERING
+[22:03:05.327] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[22:03:05.318] [PlaybackService] onTimelineChanged (itemCount=1)
+[22:03:05.115] [PlayerManager] [PlayerManager] PlaybackService creating single owned ExoPlayer
+[22:03:05.076] [PlayerManager] Staged playback request (1 items, idx=0, append=false)
+[22:03:05.060] [MainActivity] isMini=false, isPip=true, urisCount=1
+[22:03:05.024] [System] [System] LogCatcher initialized. Storage ready.
+[22:02:38.659] [PlaybackService] cleaning up notification, session, and owned player
+[22:02:38.657] [PlayerManager] setVideoTrackEnabled(false) - video track disabled: true
+[22:02:38.654] [PlayerManager] [PlayerManager] Video surface successfully cleared for audio-only remote operation
+[22:02:38.058] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[22:02:38.045] [PlaybackService] onTimelineChanged (itemCount=0)
+[22:02:38.034] [PlaybackService] STATE_IDLE
+[22:02:37.986] [PlaybackService] onIsPlayingChanged = false
+[22:02:37.985] [PlayerManager] Flushed progress to storage (849985 ms)
+[22:02:37.947] [PlaybackService] Starting 5-minute pause grace timer
+[22:02:37.945] [PlaybackService] onPlayWhenReadyChanged = false, reason = 1
+[22:02:37.945] [PlaybackService] onTimelineChanged (itemCount=43) (repeated 1x more)
+[22:02:19.218] [PlaybackService] onTimelineChanged (itemCount=43)
+[22:00:17.773] [PlaybackService] onIsPlayingChanged = true
+[22:00:17.766] [PlaybackService] STATE_READY
+[22:00:17.616] [PlaybackService] onIsPlayingChanged = false
+[22:00:17.615] [PlayerManager] Flushed progress to storage (709949 ms)
+[22:00:17.610] [PlaybackService] STATE_BUFFERING
+[22:00:15.853] [PlaybackService] onIsPlayingChanged = true
+[22:00:15.841] [PlaybackService] STATE_READY
+[22:00:15.297] [PlaybackService] onIsPlayingChanged = false
+[22:00:15.296] [PlayerManager] Flushed progress to storage (698334 ms)
+[22:00:15.216] [PlaybackService] STATE_BUFFERING
+[21:58:00.659] [PlaybackService] onIsPlayingChanged = true
+[21:58:00.656] [PlaybackService] STATE_READY
+[21:58:00.532] [PlaybackService] onIsPlayingChanged = false
+[21:58:00.531] [PlayerManager] Flushed progress to storage (553923 ms)
+[21:58:00.523] [PlaybackService] STATE_BUFFERING
+[21:57:58.642] [PlaybackService] onIsPlayingChanged = true
+[21:57:58.640] [PlaybackService] STATE_READY
+[21:57:58.562] [PlaybackService] onIsPlayingChanged = false
+[21:57:58.560] [PlayerManager] Flushed progress to storage (542234 ms)
+[21:57:58.555] [PlaybackService] STATE_BUFFERING
+[21:57:19.715] [PlaybackService] onIsPlayingChanged = true
+[21:57:19.707] [PlaybackService] STATE_READY
+[21:57:19.098] [PlaybackService] onIsPlayingChanged = false
+[21:57:19.097] [PlayerManager] Flushed progress to storage (493506 ms)
+[21:57:18.996] [PlaybackService] STATE_BUFFERING
+[21:51:59.503] [PlaybackService] onIsPlayingChanged = true
+[21:51:59.499] [PlaybackService] STATE_READY
+[21:51:59.185] [PlaybackService] onIsPlayingChanged = false
+[21:51:59.185] [PlayerManager] Flushed progress to storage (164198 ms)
+[21:51:59.178] [PlaybackService] STATE_BUFFERING
+[21:51:57.937] [PlaybackService] onIsPlayingChanged = true
+[21:51:57.933] [PlaybackService] STATE_READY
+[21:51:57.800] [PlaybackService] onIsPlayingChanged = false
+[21:51:57.799] [PlayerManager] Flushed progress to storage (153098 ms)
+[21:51:57.795] [PlaybackService] STATE_BUFFERING
+[21:51:56.166] [PlaybackService] onIsPlayingChanged = true
+[21:51:56.163] [PlaybackService] STATE_READY
+[21:51:55.634] [PlaybackService] onIsPlayingChanged = false
+[21:51:55.633] [PlayerManager] Flushed progress to storage (141646 ms)
+[21:51:55.629] [PlaybackService] STATE_BUFFERING
+[21:51:53.769] [PlaybackService] onIsPlayingChanged = true
+[21:51:53.766] [PlaybackService] STATE_READY
+[21:51:53.355] [PlaybackService] onIsPlayingChanged = false
+[21:51:53.353] [PlayerManager] Flushed progress to storage (129974 ms)
+[21:51:53.347] [PlaybackService] STATE_BUFFERING
+[21:51:52.374] [PlaybackService] onIsPlayingChanged = true
+[21:51:52.370] [PlaybackService] STATE_READY
+[21:51:52.026] [PlaybackService] onIsPlayingChanged = false
+[21:51:52.025] [PlayerManager] Flushed progress to storage (119169 ms)
+[21:51:52.010] [PlaybackService] STATE_BUFFERING
+[21:51:50.533] [PlaybackService] onIsPlayingChanged = true
+[21:51:50.531] [PlaybackService] STATE_READY
+[21:51:50.406] [PlaybackService] onIsPlayingChanged = false
+[21:51:50.404] [PlayerManager] Flushed progress to storage (107874 ms)
+[21:51:50.399] [PlaybackService] STATE_BUFFERING
+[21:50:16.074] [PlayerManager] Flushed progress to storage (3550 ms)
+[21:50:16.058] [PlayerScreen] ON_DESTROY
+[21:50:16.053] [PlayerScreen] Preserving video surface for floating video overlay
+[21:50:16.051] [PlayerScreen] ON_STOP
+[21:50:15.807] [PlayerManager] Flushed progress to storage (3289 ms)
+[21:50:15.790] [PlayerManager] Flushed progress to storage (3270 ms)
+[21:50:15.789] [PlayerScreen] ON_PAUSE
+[21:50:15.789] [PlayerManager] Flushed progress to storage (3045 ms) (repeated 1x more)
+[21:50:15.559] [PlayerManager] Flushed progress to storage (3045 ms)
+[21:50:12.264] [PlayerScreen] onIsPlayingChanged = true
+[21:50:12.240] [PlaybackService] onIsPlayingChanged = true
+[21:50:12.239] [PlayerScreen] PlaybackState changed to: STATE_READY
+[21:50:12.235] [PlaybackService] STATE_READY
+[21:50:12.050] [PlayerScreen] 256x144 rot=0. isPortrait=false
+[21:50:11.676] [PlayerScreen] onTracksChanged
+[21:50:11.676] [PlaybackService] onTimelineChanged (itemCount=43) (repeated 1x more)
+[21:50:11.616] [PlaybackService] onTimelineChanged (itemCount=43)
+[21:50:11.569] [PlayerScreen] ON_RESUME
+[21:50:11.569] [PlayerScreen] ON_START
+[21:50:11.568] [PlayerScreen] ON_CREATE
+[21:50:11.567] [PlayerScreen] [PlayerScreen] Attaching PlayerScreen listeners to PlaybackService player
+[21:50:11.567] [PlaybackService] ACTION_APPLY_STAGED (repeated 1x more)
+[21:50:11.524] [PlaybackService] ACTION_APPLY_STAGED
+[21:50:11.515] [PlaybackService] onPlayWhenReadyChanged = true, reason = 1
+[21:50:11.509] [PlaybackService] STATE_BUFFERING
+[21:50:11.504] [PlaybackService] onMediaItemTransition (reason: PLAYLIST_CHANGED)
+[21:50:11.475] [PlaybackService] onTimelineChanged (itemCount=43)
+[21:50:11.374] [PlayerManager] [PlayerManager] PlaybackService creating single owned ExoPlayer
+[21:50:11.280] [PlayerScreen] ON_RESUME
+[21:50:11.280] [PlayerScreen] ON_START
+[21:50:11.280] [PlayerScreen] ON_CREATE
+[21:50:11.146] [PlayerManager] Staged playback request (43 items, idx=3, append=false)
+[21:50:11.075] [PlayerManager] setPendingQueue with 43 items at index 3 (implicit=true)
+[21:49:48.504] [Navigation] main
+[21:49:48.178] [System] [System] LogCatcher initialized. Storage ready.
