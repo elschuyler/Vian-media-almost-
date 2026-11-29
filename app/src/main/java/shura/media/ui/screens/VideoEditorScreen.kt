@@ -304,7 +304,7 @@ fun VideoEditorScreen(
     }
     var resolvedMimeType by remember(currentMainUri) { mutableStateOf<String?>(null) }
     var mimeChecked by remember(currentMainUri) { mutableStateOf(isLocalFileSchemeInitial) }
-    val extRawInitial = remember(uriString) { uriString.substringAfterLast('.', "").substringBefore('?').lowercase() }
+    val extRawInitial = remember(currentMainUri) { currentMainUri.substringAfterLast('.', "").substringBefore('?').lowercase() }
     val extNeedsConversion = remember(extRawInitial) {
         extRawInitial in setOf("gif", "webp", "m4s", "ts", "m2ts", "mts", "tp", "trp")
     }
@@ -313,8 +313,8 @@ fun VideoEditorScreen(
             (!isLocalFileSchemeInitial && !mimeChecked)
     }
 
-    var convertedUri by remember { mutableStateOf<String?>(null) }
-    var isConverting by remember(uriString) { mutableStateOf(extNeedsConversion) }
+    var convertedUri by remember(currentMainUri) { mutableStateOf<String?>(null) }
+    var isConverting by remember(currentMainUri) { mutableStateOf(extNeedsConversion) }
     var playerError by remember { mutableStateOf<String?>(null) }
     var exportedPreviewUri by remember { mutableStateOf<String?>(null) }
     val isExportPreviewOpen = exportedPreviewUri != null
@@ -382,11 +382,12 @@ fun VideoEditorScreen(
             joinDurationMs = 0L
         }
     }
-    val uri = remember(effectiveUri) { if (!effectiveUri.isNullOrBlank()) Uri.parse(effectiveUri) else Uri.parse(uriString) }
+    val uri = remember(effectiveUri, currentMainUri) { if (!effectiveUri.isNullOrBlank()) Uri.parse(effectiveUri) else Uri.parse(currentMainUri) }
 
-    LaunchedEffect(uriString) {
-        val targetUri = Uri.parse(uriString)
-        val extRaw = uriString.substringAfterLast('.', "").substringBefore('?').lowercase()
+    LaunchedEffect(currentMainUri) {
+        val activeSourceUriStr = currentMainUri
+        val targetUri = Uri.parse(activeSourceUriStr)
+        val extRaw = activeSourceUriStr.substringAfterLast('.', "").substringBefore('?').lowercase()
         val (mimeType, containerType) = withContext(Dispatchers.IO) {
             val m = try { context.contentResolver.getType(targetUri) } catch (_: Exception) { null }
             val c = shura.media.data.detectStreamContainer(context, targetUri)
@@ -396,7 +397,7 @@ fun VideoEditorScreen(
         mimeChecked = true
 
         val isStreamContainer = (containerType != shura.media.data.StreamContainerType.STANDARD)
-        val isM4s = extRaw == "m4s" || (mimeType == "video/mp4" && uriString.endsWith(".m4s", true)) || containerType == shura.media.data.StreamContainerType.FRAGMENTED_MP4
+        val isM4s = extRaw == "m4s" || (mimeType == "video/mp4" && activeSourceUriStr.endsWith(".m4s", true)) || containerType == shura.media.data.StreamContainerType.FRAGMENTED_MP4
         val isTs = extRaw in setOf("ts", "m2ts", "mts", "tp", "trp") || containerType == shura.media.data.StreamContainerType.MPEG_TS
 
         LogKeeper.log("Starting pre-conversion check: mimeType=$mimeType ext=$extRaw containerType=$containerType", "VideoEditor")
@@ -414,13 +415,13 @@ fun VideoEditorScreen(
                     else -> "m4s"
                 }
                 val inputFile = withContext(Dispatchers.IO) {
-                    val isLocalFile = targetUri.scheme == "file" || uriString.startsWith("file:") || uriString.startsWith("/")
-                    val localCandidate = if (isLocalFile && !shura.media.data.MediaUriResolver.isAppPrivatePath(context, uriString, allowApprovedCacheTemp = true)) {
+                    val isLocalFile = targetUri.scheme == "file" || activeSourceUriStr.startsWith("file:") || activeSourceUriStr.startsWith("/")
+                    val localCandidate = if (isLocalFile && !shura.media.data.MediaUriResolver.isAppPrivatePath(context, activeSourceUriStr, allowApprovedCacheTemp = true)) {
                         val directPath = when {
-                            uriString.startsWith("file://") -> uriString.removePrefix("file://")
-                            uriString.startsWith("file:/") -> uriString.removePrefix("file:")
-                            uriString.startsWith("file:") -> uriString.removePrefix("file:")
-                            else -> targetUri.path ?: uriString
+                            activeSourceUriStr.startsWith("file://") -> activeSourceUriStr.removePrefix("file://")
+                            activeSourceUriStr.startsWith("file:/") -> activeSourceUriStr.removePrefix("file:")
+                            activeSourceUriStr.startsWith("file:") -> activeSourceUriStr.removePrefix("file:")
+                            else -> targetUri.path ?: activeSourceUriStr
                         }
                         listOfNotNull(
                             java.io.File(directPath),
@@ -436,7 +437,7 @@ fun VideoEditorScreen(
                     } else {
                         shouldDeleteInputFile = true
                         val f = java.io.File(context.cacheDir, "editor_in_${System.currentTimeMillis()}.$ext")
-                        shura.media.data.MediaUriResolver.openInputStreamSafely(context, uriString).use { input ->
+                        shura.media.data.MediaUriResolver.openInputStreamSafely(context, activeSourceUriStr).use { input ->
                             f.outputStream().use { output -> input.copyTo(output) }
                         }
                         f
@@ -666,6 +667,7 @@ fun VideoEditorScreen(
 
     val scope = rememberCoroutineScope()
     fun repairVideo() {
+        val activeRepairUriStr = currentMainUri
         scope.launch {
             playerError = null
             isConverting = true
@@ -673,14 +675,14 @@ fun VideoEditorScreen(
             var inputFile: java.io.File? = null
             try {
                 inputFile = withContext(Dispatchers.IO) {
-                    val parsedRepair = Uri.parse(uriString)
-                    val isLocal = parsedRepair.scheme == "file" || uriString.startsWith("file:") || uriString.startsWith("/")
-                    val localCandidate = if (isLocal && !shura.media.data.MediaUriResolver.isAppPrivatePath(context, uriString, allowApprovedCacheTemp = true)) {
+                    val parsedRepair = Uri.parse(activeRepairUriStr)
+                    val isLocal = parsedRepair.scheme == "file" || activeRepairUriStr.startsWith("file:") || activeRepairUriStr.startsWith("/")
+                    val localCandidate = if (isLocal && !shura.media.data.MediaUriResolver.isAppPrivatePath(context, activeRepairUriStr, allowApprovedCacheTemp = true)) {
                         val directPath = when {
-                            uriString.startsWith("file://") -> uriString.removePrefix("file://")
-                            uriString.startsWith("file:/") -> uriString.removePrefix("file:")
-                            uriString.startsWith("file:") -> uriString.removePrefix("file:")
-                            else -> parsedRepair.path ?: uriString
+                            activeRepairUriStr.startsWith("file://") -> activeRepairUriStr.removePrefix("file://")
+                            activeRepairUriStr.startsWith("file:/") -> activeRepairUriStr.removePrefix("file:")
+                            activeRepairUriStr.startsWith("file:") -> activeRepairUriStr.removePrefix("file:")
+                            else -> parsedRepair.path ?: activeRepairUriStr
                         }
                         listOfNotNull(
                             java.io.File(directPath),
@@ -696,7 +698,7 @@ fun VideoEditorScreen(
                     } else {
                         shouldDeleteRepairInput = true
                         val f = java.io.File(context.cacheDir, "editor_in_${System.currentTimeMillis()}.mp4")
-                        shura.media.data.MediaUriResolver.openInputStreamSafely(context, uriString).use { input ->
+                        shura.media.data.MediaUriResolver.openInputStreamSafely(context, activeRepairUriStr).use { input ->
                             f.outputStream().use { output -> input.copyTo(output) }
                         }
                         f
@@ -4200,6 +4202,15 @@ fun VideoEditorScreen(
                             exportedPreviewUri = null
                             if (newUri != null) {
                                 savedEditorPlayPosMs = 0L
+                                currentPositionMs = 0L
+                                durationMs = 1L
+                                joinDurationMs = 0L
+                                videoWidth = 1
+                                videoHeight = 1
+                                videoHasAudio = true
+                                isPlaying = false
+                                currentTool = VideoEditorTool.NONE
+                                backupEditState = null
                                 currentMainUri = newUri
                                 convertedUri = null
                                 isConverting = false
@@ -4411,9 +4422,16 @@ fun VideoEditorScreen(
                                 OutlinedButton(
                                     onClick = {
                                         val oldMain = currentMainUri
+                                        savedEditorPlayPosMs = 0L
+                                        currentPositionMs = 0L
+                                        durationMs = 1L
+                                        playerError = null
                                         currentMainUri = targetUriStr
+                                        convertedUri = null
                                         val updated = activeJoins.map { if (it == targetUriStr) oldMain else it }
                                         editState = editState.copy(
+                                            trimStartMs = 0L,
+                                            trimEndMs = 0L,
                                             joinVideoUris = updated,
                                             joinVideoUri = updated.firstOrNull()
                                         )

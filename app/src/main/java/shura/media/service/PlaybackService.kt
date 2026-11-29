@@ -68,6 +68,8 @@ private var isServiceDestroying = false
 private var pauseGraceJob: Job? = null
 @Volatile
 private var isWithinPauseGraceWindow: Boolean = false
+@Volatile
+private var lastPlaybackMediaKey: String? = null
 private val pendingTitleResolutions = java.util.Collections.synchronizedSet(mutableSetOf<String>())
 
 private fun requestStopSelf() {
@@ -377,6 +379,46 @@ private fun resolveMediaItemTitleIfNeededAsync(item: MediaItem?) {
     }
 }
 
+private fun resolveMediaKey(item: MediaItem?): String? {
+    return item?.localConfiguration?.uri?.toString()?.takeIf { it.isNotBlank() }
+        ?: item?.mediaId?.takeIf { it.isNotBlank() }
+}
+
+private fun applyInitialMediaSettings(
+    player: ExoPlayer,
+    mediaItem: MediaItem?,
+    resetSkipSilence: Boolean = true
+) {
+    if (resetSkipSilence && player.skipSilenceEnabled) {
+        player.skipSilenceEnabled = false
+    }
+    val targetUriStr = resolveMediaKey(mediaItem).orEmpty()
+    val settings = shura.media.data.SettingsManager.getInstance(applicationContext)
+    val savedSpeed = if (targetUriStr.isNotBlank()) settings.getPlaybackSpeed(targetUriStr) else 1.0f
+    if (kotlin.math.abs(player.playbackParameters.speed - savedSpeed) > 0.01f) {
+        player.setPlaybackSpeed(savedSpeed)
+    }
+    if (!settings.isHistoryLoaded() && targetUriStr.isNotBlank()) {
+        val expectedId = mediaItem?.mediaId ?: targetUriStr
+        serviceScope.launch(Dispatchers.Main) {
+            settings.ensureHistoryLoaded()
+            val currentPlayer = PlayerManager.exoPlayer ?: return@launch
+            if (isServiceDestroying || instance != this@PlaybackService) return@launch
+            val activeItem = currentPlayer.currentMediaItem ?: return@launch
+            val activeId = activeItem.mediaId
+            val activeUri = activeItem.localConfiguration?.uri?.toString()
+            if (activeId == expectedId || activeUri == targetUriStr) {
+                val asyncSavedSpeed = settings.getPlaybackSpeed(targetUriStr)
+                if (kotlin.math.abs(currentPlayer.playbackParameters.speed - asyncSavedSpeed) > 0.01f &&
+                    kotlin.math.abs(currentPlayer.playbackParameters.speed - 1.0f) <= 0.01f
+                ) {
+                    currentPlayer.setPlaybackSpeed(asyncSavedSpeed)
+                }
+            }
+        }
+    }
+}
+
 internal fun applyStagedPlaybackRequest() {
     val req = PlayerManager.consumeStagedPlaybackRequest() ?: return
     val player = PlayerManager.exoPlayer ?: return
@@ -390,6 +432,9 @@ internal fun applyStagedPlaybackRequest() {
     if (req.appendIfActive && player.mediaItemCount > 0) {
         PlayerManager.appendOrTransitionQueue(applicationContext, req.mediaItems)
     } else {
+        val startItem = req.mediaItems.getOrNull(req.startIndex)
+        lastPlaybackMediaKey = resolveMediaKey(startItem)
+        applyInitialMediaSettings(player, startItem, resetSkipSilence = true)
         player.setMediaItems(req.mediaItems, req.startIndex, req.startPositionMs)
         player.pauseAtEndOfMediaItems = (player.repeatMode == Player.REPEAT_MODE_OFF)
         player.prepare()
@@ -581,6 +626,16 @@ override fun onMediaItemTransition(mediaItem: androidx.media3.common.MediaItem?,
     decoderServiceRetryCount = 0
     isRecoveringCodecError = false
     codecRecoveryJob?.cancel()
+    val player = PlayerManager.exoPlayer
+    val nextKey = resolveMediaKey(mediaItem)
+    if (player != null && nextKey != null && nextKey != lastPlaybackMediaKey &&
+        reason != Player.MEDIA_ITEM_TRANSITION_REASON_REPEAT
+    ) {
+        lastPlaybackMediaKey = nextKey
+        applyInitialMediaSettings(player, mediaItem, resetSkipSilence = true)
+    } else if (nextKey != null) {
+        lastPlaybackMediaKey = nextKey
+    }
     resolveMediaItemTitleIfNeededAsync(mediaItem)
     updateWidgetUI()
     if (mediaItem != null && PlayerManager.exoPlayer?.playWhenReady == true) {
@@ -624,16 +679,20 @@ override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
     var currentCause: Throwable? = error.cause
     var securityCauseMessage: String? = null
     while (currentCause != null && !isPermissionError && !isNotFoundError) {
+        val causeMessage = currentCause.message
         if (currentCause is SecurityException ||
-            currentCause.message?.contains("SecurityException", ignoreCase = true) == true ||
-            currentCause.message?.contains("Permission Denial", ignoreCase = true) == true) {
+            causeMessage?.contains("SecurityException", ignoreCase = true) == true ||
+            causeMessage?.contains("Permission Denial", ignoreCase = true) == true) {
             isPermissionError = true
-            securityCauseMessage = currentCause.message
+            securityCauseMessage = causeMessage
             break
         }
-        if (currentCause is java.io.FileNotFoundException) {
+        if (currentCause is java.io.FileNotFoundException ||
+            causeMessage?.contains("FileNotFoundException", ignoreCase = true) == true ||
+            causeMessage?.contains("Missing file for", ignoreCase = true) == true ||
+            causeMessage?.contains("ENOENT", ignoreCase = true) == true) {
             isNotFoundError = true
-            securityCauseMessage = currentCause.message
+            securityCauseMessage = causeMessage
             break
         }
         currentCause = currentCause.cause
@@ -1876,6 +1935,8 @@ isOverlayVideoMode = false
                             PlayerManager.initSessionBackgroundPlayForNewMedia(isAudio, settings.defaultAudioBackgroundPlay, resolvedStr)
                             val lastPos = settings.getPlaybackPosition(resolvedStr, fileName)
                             val startPos = if (lastPos > 0 && !settings.isFinished(resolvedStr, fileName)) lastPos else 0L
+                            lastPlaybackMediaKey = resolveMediaKey(mediaItem)
+                            applyInitialMediaSettings(player, mediaItem, resetSkipSilence = true)
                             player.setMediaItem(mediaItem, startPos)
                             player.prepare()
                             player.play()

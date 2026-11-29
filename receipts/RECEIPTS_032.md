@@ -61,3 +61,22 @@
 * Any deviation from what was requested: None (followed `1:B`, `2:B`, `3:A`, `4:Add to both` strictly).
 * Any known issue or follow-up needed: Export/push to GitHub Actions CI for `assembleDebug`/`assembleMinifiedDebug`, then execute the On-Device Verification Guide across Floating Player and Mini Player with local videos, audio tracks, and network streams.
 
+## Phase 159: Video Editor "Edit Finished File" In-Place Reload, Main Player Speed/Skip-Silence Hygiene & SAF Missing-File Handling
+* Timestamp: 2026-11-28T14:24:00-08:00
+* One-line summary: Fixed Video Editor `"Edit Finished File"` `content://` deadlock via `currentMainUri` keying, reset `skipSilenceEnabled` and synced playback speed across `PlaybackService`/`PlayerScreen` (Option A), and handled wrapped SAF `FileNotFoundException` errors gracefully in `PlaybackService.onPlayerError`.
+* Files touched:
+  - app/src/main/java/shura/media/ui/screens/VideoEditorScreen.kt
+  - app/src/main/java/shura/media/data/SettingsManager.kt
+  - app/src/main/java/shura/media/service/PlaybackService.kt
+  - app/src/main/java/shura/media/ui/screens/PlayerScreen.kt
+  - BLUEPRINT.md
+  - receipts/RECEIPTS_032.md
+* What was actually done:
+  - `VideoEditorScreen.kt`: Re-keyed `extRawInitial`, `convertedUri`, `isConverting`, `uri`, `LaunchedEffect(currentMainUri)`, and `repairVideo()` from `uriString` to `currentMainUri`; reset `currentPositionMs`, `durationMs`, `joinDurationMs`, `videoWidth`, `videoHeight`, `videoHasAudio`, `isPlaying`, `currentTool`, and `backupEditState` in the `"Edit Finished File"` button click; reset `savedEditorPlayPosMs`, `currentPositionMs`, `durationMs`, `playerError`, `convertedUri`, and trim bounds on `"Make Primary (Main) Video"`.
+  - `SettingsManager.kt`: Added non-blocking `isHistoryLoaded()` helper exposing `initialLoadDeferred.isCompleted`.
+  - `PlaybackService.kt`: Added `lastPlaybackMediaKey`, `resolveMediaKey()`, and `applyInitialMediaSettings()` resetting `skipSilenceEnabled = false` and applying per-URI saved speed (with async completion if Room history is still loading) across `applyStagedPlaybackRequest()`, `ACTION_PLAY_FILE`, and non-repeat `onMediaItemTransition()` on key changes; expanded `onPlayerError` `isNotFoundError` check to inspect `causeMessage` for `"FileNotFoundException"`, `"Missing file for"`, and `"ENOENT"`.
+  - `PlayerScreen.kt`: Keyed `playbackSpeed` and `userAdjustedSpeedInSession` on `activeMediaUriString`, added `LaunchedEffect(activeMediaUriString, mediaController)` waiting for `SettingsManager.ensureHistoryLoaded()` without overriding manual adjustments, deferred `controller.setPlaybackSpeed(playbackSpeed)` in `DisposableEffect` unless history is loaded, added `onPlaybackParametersChanged` listener, synced `skipSilence` from `controller.skipSilenceEnabled` on attach/transition/sheet open, and kept speed-button short-tap strictly speed-only.
+* How it was verified: Static verification only — Python delimiter tokenizer across all `.kt` files (`73` files scanned, `0` delimiter errors), targeted `grep` audit confirming all updated symbols/keys, silent security scan (`0` findings), and workspace `compile_applet` + `lint_applet`. Local `./gradlew` / Android SDK is not present in this container; Android Gradle compilation happens on GitHub Actions CI after export and on-device testing has not run.
+* Any deviation from what was requested: Included resetting `convertedUri`, `durationMs`, and trim bounds on `"Make Primary (Main) Video"` (`VideoEditorScreen.kt:L4401`) alongside `"Edit Finished File"` because switching primary clip to a `content://` joined clip shares the exact same `currentMainUri` reload path.
+* Any known issue or follow-up needed: Export/push to GitHub Actions CI for `assembleDebug`/`assembleMinifiedDebug`, then run the On-Device Verification Guide for Video Editor `"Edit Finished File"`, Main Player speed / Skip Silence, and missing SAF file playback.
+

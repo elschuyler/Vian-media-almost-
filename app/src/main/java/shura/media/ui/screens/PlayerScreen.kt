@@ -615,8 +615,36 @@ fun PlayerScreen(
     }
 
     val keepScreenAwake by settingsManager.keepScreenAwake.collectAsState()
-    var playbackSpeed by remember { mutableFloatStateOf(settingsManager.getPlaybackSpeed(activeMediaUriString)) }
-    var skipSilence by remember { mutableStateOf(false) }
+    var playbackSpeed by remember(activeMediaUriString) {
+        mutableFloatStateOf(settingsManager.getPlaybackSpeed(activeMediaUriString))
+    }
+    var skipSilence by remember { mutableStateOf(mediaController?.skipSilenceEnabled ?: false) }
+    var userAdjustedSpeedInSession by remember(activeMediaUriString) { mutableStateOf(false) }
+
+    LaunchedEffect(activeMediaUriString, mediaController) {
+        if (!settingsManager.isHistoryLoaded()) {
+            settingsManager.ensureHistoryLoaded()
+        }
+        if (!userAdjustedSpeedInSession) {
+            val saved = settingsManager.getPlaybackSpeed(activeMediaUriString)
+            val controllerNow = mediaController
+            val activeMatches = controllerNow?.currentMediaItem?.let { item ->
+                item.localConfiguration?.uri?.toString() == activeMediaUriString ||
+                    item.mediaId == activeMediaUriString
+            } == true
+            val resolved = if (activeMatches && kotlin.math.abs(saved - 1.0f) <= 0.01f) {
+                controllerNow?.playbackParameters?.speed ?: saved
+            } else {
+                saved
+            }
+            if (kotlin.math.abs(resolved - playbackSpeed) > 0.01f) {
+                playbackSpeed = resolved
+            }
+            if (controllerNow != null && activeMatches && kotlin.math.abs(controllerNow.playbackParameters.speed - resolved) > 0.01f) {
+                controllerNow.setPlaybackSpeed(resolved)
+            }
+        }
+    }
     var repeatMode by remember { androidx.compose.runtime.mutableIntStateOf(androidx.media3.common.Player.REPEAT_MODE_OFF) }
         var showSpeedDialog by remember { mutableStateOf(false) }
         var showAudioDialog by remember { mutableStateOf(false) }
@@ -997,7 +1025,10 @@ fun PlayerScreen(
         if (savedGain > 0) {
             shura.media.service.PlayerManager.applyAudioBoosterSettings(settingsManager.audioBoosterEnabled, savedGain)
         }
-        controller.setPlaybackSpeed(playbackSpeed)
+        skipSilence = controller.skipSilenceEnabled
+        if (settingsManager.isHistoryLoaded()) {
+            controller.setPlaybackSpeed(playbackSpeed)
+        }
         
 
         fun updateOrientation(videoSize: androidx.media3.common.VideoSize) {
@@ -1030,6 +1061,10 @@ fun PlayerScreen(
                 isPlaying = playing
             }
 
+            override fun onPlaybackParametersChanged(playbackParameters: androidx.media3.common.PlaybackParameters) {
+                playbackSpeed = playbackParameters.speed
+            }
+
             override fun onMediaItemTransition(mediaItem: androidx.media3.common.MediaItem?, reason: Int) {
                 val newMediaId = mediaItem?.mediaId ?: mediaItem?.localConfiguration?.uri?.toString()
                 val isSameMediaReplacement = reason == androidx.media3.common.Player.MEDIA_ITEM_TRANSITION_REASON_PLAYLIST_CHANGED &&
@@ -1037,6 +1072,7 @@ fun PlayerScreen(
                     (newMediaId == currentMediaUri?.toString() || newMediaId == decodedUriString)
                 if (!isSameMediaReplacement) {
                     tracksVideoSupport = null
+                    userAdjustedSpeedInSession = false
                 }
                 val reasonStr = when (reason) {
                     androidx.media3.common.Player.MEDIA_ITEM_TRANSITION_REASON_AUTO -> "AUTO"
@@ -1058,9 +1094,14 @@ fun PlayerScreen(
                         !controller.isPlaying && !controller.playWhenReady &&
                         settingsManager.isFinished(uri.toString(), immediateName)
                     if (!isSameMediaReplacement) {
-                        val savedSpeed = settingsManager.getPlaybackSpeed(uri.toString())
-                        playbackSpeed = savedSpeed
-                        controller.setPlaybackSpeed(savedSpeed)
+                        skipSilence = controller.skipSilenceEnabled
+                        if (settingsManager.isHistoryLoaded()) {
+                            val savedSpeed = settingsManager.getPlaybackSpeed(uri.toString())
+                            playbackSpeed = savedSpeed
+                            controller.setPlaybackSpeed(savedSpeed)
+                        } else {
+                            playbackSpeed = controller.playbackParameters.speed
+                        }
                     }
                     if (!isSameMediaReplacement && !isPassiveAutoPeek && !isStoppedRewind) {
                         settingsManager.markAsOpened(uri.toString(), currentMediaTitle)
@@ -1795,6 +1836,7 @@ fun PlayerScreen(
                                 } else {
                                     1.0f
                                 }
+                                userAdjustedSpeedInSession = true
                                 playbackSpeed = nextSpeed
                                 mediaController?.setPlaybackSpeed(nextSpeed)
                                 settingsManager.savePlaybackSpeed(activeMediaUriString, nextSpeed)
@@ -1802,6 +1844,7 @@ fun PlayerScreen(
                             },
                             onSpeedLongClick = {
                                 shura.media.LogKeeper.log("Speed button long pressed - opening dialog", "PlayerScreen")
+                                skipSilence = mediaController?.skipSilenceEnabled ?: skipSilence
                                 showSpeedDialog = true
                             },
                             onAudioClick = {
@@ -2238,6 +2281,7 @@ fun PlayerScreen(
         SpeedControlsSheet(
             playbackSpeed = playbackSpeed,
             onPlaybackSpeedChange = { newSpeed ->
+                userAdjustedSpeedInSession = true
                 playbackSpeed = newSpeed
                 mediaController?.setPlaybackSpeed(newSpeed)
                 settingsManager.savePlaybackSpeed(activeMediaUriString, newSpeed)

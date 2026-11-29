@@ -276,6 +276,8 @@ class SettingsManager private constructor(context: Context) {
         return null
     }
 
+    fun isHistoryLoaded(): Boolean = initialLoadDeferred.isCompleted
+
     suspend fun ensureHistoryLoaded() {
         initialLoadDeferred.await()
     }
