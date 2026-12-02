@@ -546,15 +546,17 @@ class SettingsManager private constructor(context: Context) {
         persistUpsert(updated)
     }
 
-    fun savePlaybackSpeed(uri: String, speed: Float) {
+    fun savePlaybackSpeed(uri: String, speed: Float, fileName: String? = null) {
         val normUri = normalizeUriKey(uri)
         if (normUri.isEmpty()) return
         val updated = synchronized(historyLock) {
             deletedUris.remove(normUri)
             dirtyUris.add(normUri)
             val existing = historyByUri[normUri]
-            val resolvedFnKey = existing?.fileNameKey?.ifEmpty { extractSafeFileNameKey(null, normUri) }
-                ?: extractSafeFileNameKey(null, normUri)
+            val resolvedFnKey = extractSafeFileNameKey(fileName, normUri).ifEmpty {
+                existing?.fileNameKey?.ifEmpty { extractSafeFileNameKey(null, normUri) }
+                    ?: extractSafeFileNameKey(null, normUri)
+            }
             val next = (existing ?: PlaybackHistoryEntity(mediaUri = normUri)).copy(
                 fileNameKey = resolvedFnKey,
                 playbackSpeed = speed
@@ -566,11 +568,11 @@ class SettingsManager private constructor(context: Context) {
         persistUpsert(updated)
     }
 
-    fun getPlaybackSpeed(uri: String): Float {
+    fun getPlaybackSpeed(uri: String, fileName: String? = null): Float {
         val normUri = normalizeUriKey(uri)
-        if (normUri.isEmpty()) return 1.0f
+        if (normUri.isEmpty() && fileName.isNullOrBlank()) return 1.0f
         return synchronized(historyLock) {
-            historyByUri[normUri]?.playbackSpeed ?: 1.0f
+            findHistoryEntityLocked(normUri, fileName)?.playbackSpeed ?: 1.0f
         }
     }
 

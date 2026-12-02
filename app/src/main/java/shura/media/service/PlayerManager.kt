@@ -348,6 +348,7 @@ object PlayerManager {
 
     private val playerScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO + kotlinx.coroutines.SupervisorJob())
     private var progressTickerJob: Job? = null
+    private var periodicProgressSaveJob: Job? = null
     private var appContext: Context? = null
 
     private fun handleNaturalItemCompletion(
@@ -363,6 +364,7 @@ object PlayerManager {
         pendingAutoEndedTitle = null
         pendingAutoEndedDuration = 0L
         stopProgressTicker()
+        stopPeriodicProgressSave()
         if (!uriStr.isNullOrBlank()) {
             val parsedUri = try { android.net.Uri.parse(uriStr) } catch (_: Exception) { null }
             val resolvedTitle = title?.takeIf { it.isNotBlank() }
@@ -498,6 +500,7 @@ object PlayerManager {
                     if (overlayTickerActive) startProgressTicker()
                 } else if (playbackState == Player.STATE_IDLE || playbackState == Player.STATE_ENDED) {
                     stopProgressTicker()
+                    stopPeriodicProgressSave()
                     if (playbackState == Player.STATE_ENDED) {
                         val p = exoPlayer
                         if (p != null && p.repeatMode == Player.REPEAT_MODE_OFF) {
@@ -536,9 +539,11 @@ object PlayerManager {
             override fun onIsPlayingChanged(isPlaying: Boolean) {
                 if (isPlaying) {
                     isHandlingNaturalEnd = false
+                    startPeriodicProgressSave()
                     if (overlayTickerActive) startProgressTicker()
                 } else {
                     stopProgressTicker()
+                    stopPeriodicProgressSave()
                     if (!isHandlingNaturalEnd) {
                         flushProgressToStorage()
                     }
@@ -919,6 +924,25 @@ object PlayerManager {
         progressTickerJob = null
     }
 
+    private fun startPeriodicProgressSave() {
+        if (periodicProgressSaveJob?.isActive == true) return
+        periodicProgressSaveJob = playerScope.launch(kotlinx.coroutines.Dispatchers.Main) {
+            while (true) {
+                delay(10_000L)
+                val player = exoPlayer ?: break
+                if (!player.isPlaying) break
+                if (!isPlayerScreenVisible && !isHandlingNaturalEnd) {
+                    flushProgressToStorage(player)
+                }
+            }
+        }
+    }
+
+    private fun stopPeriodicProgressSave() {
+        periodicProgressSaveJob?.cancel()
+        periodicProgressSaveJob = null
+    }
+
     fun flushProgressToStorage(targetPlayer: ExoPlayer? = exoPlayer) {
         try {
             if (isHandlingNaturalEnd) return
@@ -952,6 +976,8 @@ object PlayerManager {
         pendingQueueIndex = 0
         progressTickerJob?.cancel()
         progressTickerJob = null
+        periodicProgressSaveJob?.cancel()
+        periodicProgressSaveJob = null
         _playbackState.value = PlayerSnapshot()
         _ownedPlayerFlow.value = null
         val player = exoPlayer

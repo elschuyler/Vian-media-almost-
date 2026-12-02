@@ -80,3 +80,43 @@
 * Any deviation from what was requested: Included resetting `convertedUri`, `durationMs`, and trim bounds on `"Make Primary (Main) Video"` (`VideoEditorScreen.kt:L4401`) alongside `"Edit Finished File"` because switching primary clip to a `content://` joined clip shares the exact same `currentMainUri` reload path.
 * Any known issue or follow-up needed: Export/push to GitHub Actions CI for `assembleDebug`/`assembleMinifiedDebug`, then run the On-Device Verification Guide for Video Editor `"Edit Finished File"`, Main Player speed / Skip Silence, and missing SAF file playback.
 
+## Phase 160: Notification Player Thumbnail Restoration Across All Players (Option A)
+* Timestamp: 2026-11-30T12:31:50-08:00
+* One-line summary: Restored notification player thumbnails across Main, Floating, Mini, and Background players (Option A) by eliminating `Bitmap.Config.HARDWARE` propagation in `MyBitmapLoader`/`VideoThumbnailFetcher`, enabling `MediaStore.Files` video detection, adding a serialized deferred `MediaMetadataRetriever` fallback for `file://`/SAF/unindexed videos, and adding sanitized `LogKeeper` failure logs.
+* Files touched:
+  - app/src/main/java/shura/media/MyBitmapLoader.kt
+  - app/src/main/java/shura/media/VideoThumbnailFetcher.kt
+  - BLUEPRINT.md
+  - receipts/RECEIPTS_032.md
+* What was actually done:
+  - `MyBitmapLoader.kt`: Added `.allowHardware(false)` + `Bitmap.Config.ARGB_8888` to Coil `ImageRequest`, added `ensureSoftwareNotificationBitmap(..., maxDim = 256)` across `decodeBitmap()` and all `loadBitmap()` stages to copy API 26+ `Bitmap.Config.HARDWARE` bitmaps to software `ARGB_8888` and scale oversized bitmaps to `<=256px`, added `isStaticImageHint()` + `setRetrieverDataSource()`, restored a last-resort `MediaMetadataRetriever` (`embeddedPicture` -> `getScaledFrameAtTime`/`frameAtTime`) video fallback serialized via `videoRetrieverMutex` and deferred up to `800ms` while `PlayerManager.playbackState.value` is `STATE_BUFFERING`/`STATE_IDLE` when Coil and `loadThumbnail` fail, and logged sanitized `LogKeeper.logWarn` failure diagnostics (scheme, stage, exception class only).
+  - `VideoThumbnailFetcher.kt`: Converted `Bitmap.Config.HARDWARE` thumbnails returned by `contentResolver.loadThumbnail` to software `ARGB_8888` when `!options.allowHardware` (keeping `MainScreen.kt` `allowHardware(true)` GPU thumbnails fast), excluded MediaStore `/audio/` and `/images/` early, and allowed `MediaStore.Files` video URIs via guarded `contentResolver.getType(data)?.startsWith("video/")`.
+* How it was verified: Static verification only — Python delimiter tokenizer across all `.kt` files (`73` files scanned, `0` errors), symbol/reference `grep` across `MyBitmapLoader.kt` and `VideoThumbnailFetcher.kt`, silent workspace security scan (`0` exposed keystores/credentials), and workspace `compile_applet` + `lint_applet`. Local `./gradlew` / Android SDK is absent; Android Gradle compilation runs on GitHub Actions CI after export and on-device testing has not run.
+* Any deviation from what was requested: None (implemented Option A strictly as approved).
+* Any known issue or follow-up needed: Export/push to GitHub Actions CI for `assembleDebug`/`assembleMinifiedDebug`, then execute the On-Device Verification Guide across Library MediaStore videos, `file://`/SAF videos, audio files, Floating/Mini/Main players, and background notification playback.
+
+## Phase 161: GIF Export Temp Preservation, Floating Player Progress Persistence & Floating↔Main Speed Sync (1:A, 2:A, 3:A)
+* Timestamp: 2026-12-02T11:37:00-08:00
+* One-line summary: Fixed GIF export `FileNotFoundException` in `FFmpegService`, added Floating Player progress persistence parity (`10s` periodic save + `[X]`/`onTaskRemoved`/`stopPlaybackAndRelease` flushes), and aligned Floating ↔ Main playback speed preservation and URI/filename lookup.
+* Files touched:
+  - app/src/main/java/shura/media/service/FFmpegService.kt
+  - app/src/main/java/shura/media/ui/screens/VideoEditorScreen.kt
+  - app/src/main/java/shura/media/service/PlayerManager.kt
+  - app/src/main/java/shura/media/service/PlaybackService.kt
+  - app/src/main/java/shura/media/data/SettingsManager.kt
+  - app/src/main/java/shura/media/ui/components/FloatingVideoPlayerOverlay.kt
+  - app/src/main/java/shura/media/ui/screens/PlayerScreen.kt
+  - BLUEPRINT.md
+  - receipts/RECEIPTS_032.md
+* What was actually done:
+  - `FFmpegService.kt`: Removed `editor_*`, `join_*`, and `audio_add_*` from `onCreate()`'s pre-run cache sweep (`L93`) so `VideoEditorScreen`'s live `editor_converted_*.mp4`, `join_*`, and `audio_add_*` temp files are not deleted before `processFiles()` reads them.
+  - `VideoEditorScreen.kt`: Added `isGif` (`mimeType == "image/gif" || extRaw == "gif"`) and `isWebp` checks (`L403–415`, `L450`, `L554`) so `file://` GIFs/WebPs pre-convert even when `contentResolver.getType()` returns `null`, and added existence verification for `convertedUri` cache files on Save with fallback to `currentMainUri` (`L3981–3995`).
+  - `PlayerManager.kt`: Added `periodicProgressSaveJob` (`startPeriodicProgressSave()` / `stopPeriodicProgressSave()`, triggered on `onIsPlayingChanged` and stopped on pause/idle/end/release) calling `flushProgressToStorage(player)` every `10_000L` while playing outside `PlayerScreen`.
+  - `PlaybackService.kt`: Added `PlayerManager.flushProgressToStorage()` in `onTaskRemoved()` (`L1163`), changed `stopPlaybackAndRelease()` teardown to `performFullPlaybackTeardown(flushProgress = true)` (`L2136`), and passed resolved title into `settings.getPlaybackSpeed()` in `applyInitialMediaSettings()` (`L398, L410`).
+  - `SettingsManager.kt`: Added optional `fileName: String? = null` to `savePlaybackSpeed()` and `getPlaybackSpeed()` (`L549–574`), using `findHistoryEntityLocked(normUri, fileName)` for `historyByFileName` fallback on speed lookup.
+  - `FloatingVideoPlayerOverlay.kt`: Updated speed pill click (`L647–658`) to persist speed with resolved title under both `localConfiguration.uri` and `mediaId` (when distinct), and added `PlayerManager.flushProgressToStorage()` to the `[X]` Close button (`L670`).
+  - `PlayerScreen.kt`: Initialized `playbackSpeed` from matching live `mediaController.playbackParameters.speed` when active (`L619–626`), preserved live non-default speed in `LaunchedEffect` and `DisposableEffect` attach instead of overwriting matching `ExoPlayer` speed with `1.0f` (`L635–640`, `L1026–1038`), passed `currentMediaTitle`/`immediateName` to speed reads/writes (`L628`, `L1095`, `L1837`, `L2281`), and synced distinct `mediaId` speed writes.
+* How it was verified: Static verification only — Python delimiter/brace tokenizer across all `.kt` files (`69` files scanned, `0` errors), targeted symbol `grep`, silent workspace security scan (`0` exposed keystores/credentials), and workspace `compile_applet` + `lint_applet`. Local `./gradlew` / Android SDK is not present in this container; Android Gradle compilation happens on GitHub Actions CI after export and on-device testing has not run.
+* Any deviation from what was requested: None (implemented `1:A`, `2:A`, `3:A` as approved).
+* Any known issue or follow-up needed: Export/push to GitHub Actions CI for `assembleDebug`/`assembleMinifiedDebug`, then run the On-Device Verification Guide across GIF edit save, Floating Player progress resume/close, and Floating ↔ Main playback speed transfer.
+

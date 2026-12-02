@@ -644,8 +644,17 @@ fun FloatingVideoPlayerOverlay(
                                                     }
                                                     currentSpeed = nextSpeed
                                                     player?.setPlaybackSpeed(nextSpeed)
-                                                    player?.currentMediaItem?.mediaId?.let { uriStr ->
-                                                        settingsManager.savePlaybackSpeed(uriStr, nextSpeed)
+                                                    player?.currentMediaItem?.let { item ->
+                                                        val itemTitle = shura.media.service.PlayerManager.getResolvedTitleForItem(item) ?: title
+                                                        val primaryKey = item.localConfiguration?.uri?.toString()?.takeIf { it.isNotBlank() }
+                                                            ?: item.mediaId.takeIf { it.isNotBlank() }
+                                                        if (!primaryKey.isNullOrBlank()) {
+                                                            settingsManager.savePlaybackSpeed(primaryKey, nextSpeed, itemTitle)
+                                                        }
+                                                        val mediaIdKey = item.mediaId.takeIf { it.isNotBlank() && (it.contains("://") || it.startsWith("/")) }
+                                                        if (!mediaIdKey.isNullOrBlank() && mediaIdKey != primaryKey) {
+                                                            settingsManager.savePlaybackSpeed(mediaIdKey, nextSpeed, itemTitle)
+                                                        }
                                                     }
                                                 }
                                                 .padding(horizontal = 6.dp, vertical = 2.dp),
@@ -668,6 +677,7 @@ fun FloatingVideoPlayerOverlay(
                                     ) {
                                         // Exit (Close) button
                                         IconButton(onClick = {
+                                            shura.media.service.PlayerManager.flushProgressToStorage()
                                             shura.media.service.PlayerManager.isFloatingVideoActive = false
                                             onClose()
                                         }, modifier = Modifier.size(32.dp)) {

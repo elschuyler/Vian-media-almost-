@@ -87,10 +87,12 @@ class FFmpegService : Service() {
             androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED
         )
 
-        // Cleanup orphaned temp files from previous crashed/killed sessions
+        // Cleanup orphaned FFmpeg-internal temp files from previous crashed/killed sessions
+        // Note: Do NOT delete editor_*, join_*, or audio_add_* here because VideoEditorScreen
+        // creates and passes those active temp inputs right before starting FFmpegService.
         cacheDir.listFiles()?.forEach { file ->
             val n = file.name
-            if (n.startsWith("ffmpeg_") || n.startsWith("editor_") || n.startsWith("join_") || n.startsWith("preconverted_") || n.startsWith("audio_add_")) {
+            if (n.startsWith("ffmpeg_") || n.startsWith("preconverted_")) {
                 if (file.isDirectory) file.deleteRecursively() else file.delete()
             }
         }

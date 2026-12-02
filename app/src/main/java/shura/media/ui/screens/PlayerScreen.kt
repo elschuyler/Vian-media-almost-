@@ -616,7 +616,14 @@ fun PlayerScreen(
 
     val keepScreenAwake by settingsManager.keepScreenAwake.collectAsState()
     var playbackSpeed by remember(activeMediaUriString) {
-        mutableFloatStateOf(settingsManager.getPlaybackSpeed(activeMediaUriString))
+        val liveMatchingSpeed = mediaController?.currentMediaItem?.let { item ->
+            val matches = item.localConfiguration?.uri?.toString() == activeMediaUriString ||
+                item.mediaId == activeMediaUriString
+            if (matches) mediaController?.playbackParameters?.speed else null
+        }
+        mutableFloatStateOf(
+            liveMatchingSpeed ?: settingsManager.getPlaybackSpeed(activeMediaUriString, currentMediaTitle)
+        )
     }
     var skipSilence by remember { mutableStateOf(mediaController?.skipSilenceEnabled ?: false) }
     var userAdjustedSpeedInSession by remember(activeMediaUriString) { mutableStateOf(false) }
@@ -626,14 +633,18 @@ fun PlayerScreen(
             settingsManager.ensureHistoryLoaded()
         }
         if (!userAdjustedSpeedInSession) {
-            val saved = settingsManager.getPlaybackSpeed(activeMediaUriString)
+            val saved = settingsManager.getPlaybackSpeed(activeMediaUriString, currentMediaTitle)
             val controllerNow = mediaController
             val activeMatches = controllerNow?.currentMediaItem?.let { item ->
                 item.localConfiguration?.uri?.toString() == activeMediaUriString ||
                     item.mediaId == activeMediaUriString
             } == true
-            val resolved = if (activeMatches && kotlin.math.abs(saved - 1.0f) <= 0.01f) {
-                controllerNow?.playbackParameters?.speed ?: saved
+            val liveSpeed = controllerNow?.playbackParameters?.speed
+            val resolved = if (activeMatches && liveSpeed != null && kotlin.math.abs(saved - 1.0f) <= 0.01f) {
+                if (kotlin.math.abs(liveSpeed - 1.0f) > 0.01f) {
+                    settingsManager.savePlaybackSpeed(activeMediaUriString, liveSpeed, currentMediaTitle)
+                }
+                liveSpeed
             } else {
                 saved
             }
@@ -1026,7 +1037,17 @@ fun PlayerScreen(
             shura.media.service.PlayerManager.applyAudioBoosterSettings(settingsManager.audioBoosterEnabled, savedGain)
         }
         skipSilence = controller.skipSilenceEnabled
-        if (settingsManager.isHistoryLoaded()) {
+        val speedActiveItem = controller.currentMediaItem
+        val speedActiveMatches = speedActiveItem != null && (
+            speedActiveItem.localConfiguration?.uri?.toString() == activeMediaUriString ||
+                speedActiveItem.mediaId == activeMediaUriString
+            )
+        val liveSpeed = controller.playbackParameters.speed
+        if (speedActiveMatches) {
+            if (kotlin.math.abs(liveSpeed - playbackSpeed) > 0.01f) {
+                playbackSpeed = liveSpeed
+            }
+        } else if (settingsManager.isHistoryLoaded()) {
             controller.setPlaybackSpeed(playbackSpeed)
         }
         
@@ -1096,7 +1117,7 @@ fun PlayerScreen(
                     if (!isSameMediaReplacement) {
                         skipSilence = controller.skipSilenceEnabled
                         if (settingsManager.isHistoryLoaded()) {
-                            val savedSpeed = settingsManager.getPlaybackSpeed(uri.toString())
+                            val savedSpeed = settingsManager.getPlaybackSpeed(uri.toString(), immediateName)
                             playbackSpeed = savedSpeed
                             controller.setPlaybackSpeed(savedSpeed)
                         } else {
@@ -1839,7 +1860,13 @@ fun PlayerScreen(
                                 userAdjustedSpeedInSession = true
                                 playbackSpeed = nextSpeed
                                 mediaController?.setPlaybackSpeed(nextSpeed)
-                                settingsManager.savePlaybackSpeed(activeMediaUriString, nextSpeed)
+                                settingsManager.savePlaybackSpeed(activeMediaUriString, nextSpeed, currentMediaTitle)
+                                val altId = mediaController?.currentMediaItem?.mediaId?.takeIf {
+                                    it.isNotBlank() && it != activeMediaUriString && (it.contains("://") || it.startsWith("/"))
+                                }
+                                if (!altId.isNullOrBlank()) {
+                                    settingsManager.savePlaybackSpeed(altId, nextSpeed, currentMediaTitle)
+                                }
                                 shura.media.LogKeeper.log("Speed toggled to ${nextSpeed}x", "PlayerScreen")
                             },
                             onSpeedLongClick = {
@@ -2284,7 +2311,13 @@ fun PlayerScreen(
                 userAdjustedSpeedInSession = true
                 playbackSpeed = newSpeed
                 mediaController?.setPlaybackSpeed(newSpeed)
-                settingsManager.savePlaybackSpeed(activeMediaUriString, newSpeed)
+                settingsManager.savePlaybackSpeed(activeMediaUriString, newSpeed, currentMediaTitle)
+                val altId = mediaController?.currentMediaItem?.mediaId?.takeIf {
+                    it.isNotBlank() && it != activeMediaUriString && (it.contains("://") || it.startsWith("/"))
+                }
+                if (!altId.isNullOrBlank()) {
+                    settingsManager.savePlaybackSpeed(altId, newSpeed, currentMediaTitle)
+                }
             },
             skipSilence = skipSilence,
             onSkipSilenceChange = { newSkip ->

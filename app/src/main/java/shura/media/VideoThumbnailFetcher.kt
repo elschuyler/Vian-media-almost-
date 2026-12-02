@@ -56,9 +56,29 @@ class VideoThumbnailFetcher(
             null
         }
 
-        if (bitmap != null) {
+        val safeBitmap = if (bitmap != null &&
+            !options.allowHardware &&
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+            bitmap.config == Bitmap.Config.HARDWARE
+        ) {
+            val copy = try {
+                bitmap.copy(Bitmap.Config.ARGB_8888, false)
+            } catch (_: Throwable) {
+                null
+            }
+            if (copy != null) {
+                try { bitmap.recycle() } catch (_: Exception) {}
+                copy
+            } else {
+                bitmap
+            }
+        } else {
+            bitmap
+        }
+
+        if (safeBitmap != null) {
             DrawableResult(
-                drawable = BitmapDrawable(context.resources, bitmap),
+                drawable = BitmapDrawable(context.resources, safeBitmap),
                 isSampled = true,
                 dataSource = DataSource.DISK
             )
@@ -76,11 +96,23 @@ class VideoThumbnailFetcher(
             if (ext in shura.media.data.COMMON_IMAGE_EXTENSIONS || ext in shura.media.data.COMMON_AUDIO_EXTENSIONS) {
                 return null
             }
-            val isMediaStoreVideo = (authority == MediaStore.AUTHORITY || authority == "media") && pathLower.contains("/video/")
+            val isMediaStoreAuthority = authority == MediaStore.AUTHORITY || authority == "media"
+            if (isMediaStoreAuthority && (pathLower.contains("/audio/") || pathLower.contains("/images/"))) {
+                return null
+            }
+            val isMediaStoreVideo = isMediaStoreAuthority && pathLower.contains("/video/")
+            val hasVideoMime = if (isMediaStoreVideo) {
+                false
+            } else {
+                try {
+                    options.context.contentResolver.getType(data)?.startsWith("video/") == true
+                } catch (_: Exception) {
+                    false
+                }
+            }
             val isVideoUri = isMediaStoreVideo ||
                 ext in shura.media.data.COMMON_VIDEO_EXTENSIONS ||
-                (authority != MediaStore.AUTHORITY && authority != "media" &&
-                    options.context.contentResolver.getType(data)?.startsWith("video/") == true)
+                hasVideoMime
             return if (isVideoUri) {
                 VideoThumbnailFetcher(data, options)
             } else {

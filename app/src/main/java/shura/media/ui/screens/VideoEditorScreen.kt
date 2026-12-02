@@ -400,17 +400,20 @@ fun VideoEditorScreen(
         val isM4s = extRaw == "m4s" || (mimeType == "video/mp4" && activeSourceUriStr.endsWith(".m4s", true)) || containerType == shura.media.data.StreamContainerType.FRAGMENTED_MP4
         val isTs = extRaw in setOf("ts", "m2ts", "mts", "tp", "trp") || containerType == shura.media.data.StreamContainerType.MPEG_TS
 
+        val isGif = mimeType == "image/gif" || extRaw == "gif"
+        val isWebp = mimeType == "image/webp" || extRaw == "webp"
+
         LogKeeper.log("Starting pre-conversion check: mimeType=$mimeType ext=$extRaw containerType=$containerType", "VideoEditor")
         
-        if (mimeType == "image/gif" || mimeType == "image/webp" || isM4s || isTs || isStreamContainer) {
+        if (isGif || isWebp || isM4s || isTs || isStreamContainer) {
             isConverting = true
             var shouldDeleteInputFile = false
             var tempInputToDelete: java.io.File? = null
             try {
                 // Step 1: Use local readable file directly if safe, otherwise copy URI to cache file on IO thread
                 val ext = when {
-                    mimeType == "image/gif" -> "gif"
-                    mimeType == "image/webp" -> "webp"
+                    isGif -> "gif"
+                    isWebp -> "webp"
                     isTs -> "ts"
                     else -> "m4s"
                 }
@@ -449,7 +452,7 @@ fun VideoEditorScreen(
                 val outputFile = java.io.File(context.cacheDir, "editor_converted_${System.currentTimeMillis()}.mp4")
                 sessionTempFiles.add(outputFile)
                 
-                if (mimeType == "image/webp") {
+                if (isWebp) {
                     val framesDir = java.io.File(context.cacheDir, "editor_frames_${System.currentTimeMillis()}")
                     framesDir.mkdirs()
                     var frameCount = 0
@@ -554,7 +557,7 @@ fun VideoEditorScreen(
                             framesDir.deleteRecursively()
                         }
                     } 
-                } else if (mimeType == "image/gif") {
+                } else if (isGif) {
                     withContext(Dispatchers.IO) {
                         val session = com.arthenica.ffmpegkit.FFmpegKit.executeWithArguments(
                             arrayOf(
@@ -3982,7 +3985,21 @@ fun VideoEditorScreen(
                         } catch (e: Exception) {}
 
                         // 3. Start FFmpegService
-                        val exportTargetUri = effectiveUri ?: currentMainUri
+                        val validConvertedUri = convertedUri?.let { cUriStr ->
+                            val parsedC = Uri.parse(cUriStr)
+                            val cPath = parsedC.path
+                            val cExists = if (parsedC.scheme == "file" || cUriStr.startsWith("file:") || cUriStr.startsWith("/")) {
+                                cPath != null && java.io.File(cPath).let { it.exists() && it.canRead() }
+                            } else true
+                            if (cExists) {
+                                cUriStr
+                            } else {
+                                LogKeeper.logWarn("VideoEditor", "Pre-converted cache file missing on export; falling back to source URI")
+                                convertedUri = null
+                                null
+                            }
+                        }
+                        val exportTargetUri = validConvertedUri ?: effectiveUri ?: currentMainUri
                         if (exportTargetUri.isNullOrBlank()) {
                             android.widget.Toast.makeText(context, "Cannot export: media URI is not available", android.widget.Toast.LENGTH_LONG).show()
                             return@Button

@@ -393,8 +393,9 @@ private fun applyInitialMediaSettings(
         player.skipSilenceEnabled = false
     }
     val targetUriStr = resolveMediaKey(mediaItem).orEmpty()
+    val resolvedItemTitle = PlayerManager.getResolvedTitleForItem(mediaItem)
     val settings = shura.media.data.SettingsManager.getInstance(applicationContext)
-    val savedSpeed = if (targetUriStr.isNotBlank()) settings.getPlaybackSpeed(targetUriStr) else 1.0f
+    val savedSpeed = if (targetUriStr.isNotBlank()) settings.getPlaybackSpeed(targetUriStr, resolvedItemTitle) else 1.0f
     if (kotlin.math.abs(player.playbackParameters.speed - savedSpeed) > 0.01f) {
         player.setPlaybackSpeed(savedSpeed)
     }
@@ -408,7 +409,10 @@ private fun applyInitialMediaSettings(
             val activeId = activeItem.mediaId
             val activeUri = activeItem.localConfiguration?.uri?.toString()
             if (activeId == expectedId || activeUri == targetUriStr) {
-                val asyncSavedSpeed = settings.getPlaybackSpeed(targetUriStr)
+                val asyncSavedSpeed = settings.getPlaybackSpeed(
+                    targetUriStr,
+                    PlayerManager.getResolvedTitleForItem(activeItem) ?: resolvedItemTitle
+                )
                 if (kotlin.math.abs(currentPlayer.playbackParameters.speed - asyncSavedSpeed) > 0.01f &&
                     kotlin.math.abs(currentPlayer.playbackParameters.speed - 1.0f) <= 0.01f
                 ) {
@@ -1160,6 +1164,9 @@ return mediaSession
         super.onTaskRemoved(rootIntent)
         shura.media.LogKeeper.log("onTaskRemoved called", "PlaybackService")
         val player = mediaSession?.player
+        if (player != null) {
+            PlayerManager.flushProgressToStorage(player as? ExoPlayer ?: PlayerManager.exoPlayer)
+        }
         // Only stop if the queue is empty or playback has naturally ended with repeat OFF (unless Mini Player is open/folded).
         // Paused background playback must remain alive in the notification shade so the user can unpause.
         if (player != null && !isMiniPlayerActiveNow() && (player.mediaItemCount == 0 || (player.playbackState == androidx.media3.common.Player.STATE_ENDED && player.repeatMode == androidx.media3.common.Player.REPEAT_MODE_OFF))) {
@@ -2134,7 +2141,7 @@ isOverlayVideoMode = false
                 val inst = instance
                 if (inst != null) {
                     try {
-                        inst.performFullPlaybackTeardown(flushProgress = false)
+                        inst.performFullPlaybackTeardown(flushProgress = true)
                     } catch (e: Exception) {
                         shura.media.LogKeeper.logError("PlaybackService", "Error in stopPlaybackAndRelease", e)
                         shura.media.widget.MediaWidgetProvider.resetAllWidgetsToIdle(context)
