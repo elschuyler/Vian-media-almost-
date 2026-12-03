@@ -29,6 +29,7 @@ class SettingsManager private constructor(context: Context) {
     private val historyByUri = ConcurrentHashMap<String, PlaybackHistoryEntity>()
     private val historyByFileName = ConcurrentHashMap<String, PlaybackHistoryEntity>()
     private val dirtyUris = mutableSetOf<String>()
+    private val dirtySpeedUris = mutableSetOf<String>()
     private val deletedUris = mutableSetOf<String>()
     private val deletedFileNameKeys = mutableSetOf<String>()
     private var writesSincePrune = 0
@@ -255,7 +256,18 @@ class SettingsManager private constructor(context: Context) {
         val key = entity.fileNameKey
         if (!isSafeFileNameKey(key)) return
         val existing = historyByFileName[key]
-        if (existing == null || entity.lastPlayedTime >= existing.lastPlayedTime) {
+        if (existing == null || existing.mediaUri == entity.mediaUri) {
+            historyByFileName[key] = entity
+            return
+        }
+        if (entity.positionMs <= 0L && existing.positionMs > 0L) {
+            return
+        }
+        if (existing.positionMs <= 0L && entity.positionMs > 0L) {
+            historyByFileName[key] = entity
+            return
+        }
+        if (entity.lastPlayedTime >= existing.lastPlayedTime) {
             historyByFileName[key] = entity
         }
     }
@@ -266,14 +278,43 @@ class SettingsManager private constructor(context: Context) {
         uriMap: Map<String, PlaybackHistoryEntity> = historyByUri,
         fnMap: Map<String, PlaybackHistoryEntity> = historyByFileName
     ): PlaybackHistoryEntity? {
-        if (normUri.isNotEmpty()) {
-            uriMap[normUri]?.let { return it }
-        }
+        val direct = if (normUri.isNotEmpty()) uriMap[normUri] else null
         val fnKey = extractSafeFileNameKey(fileName, normUri)
-        if (fnKey.isNotEmpty()) {
-            return fnMap[fnKey]
+        val byFn = if (fnKey.isNotEmpty()) fnMap[fnKey] else null
+        if (direct != null) {
+            if (direct.positionMs > 0L ||
+                direct.durationMs > 0L ||
+                kotlin.math.abs(direct.playbackSpeed - 1.0f) > 0.01f ||
+                byFn == null
+            ) {
+                return direct
+            }
         }
-        return null
+        return byFn ?: direct
+    }
+
+    private fun mergeDirtyWithRoomRowLocked(
+        dirty: PlaybackHistoryEntity,
+        roomRow: PlaybackHistoryEntity
+    ): PlaybackHistoryEntity {
+        val mergedFnKey = dirty.fileNameKey.ifEmpty { roomRow.fileNameKey }
+        val mergedPos = if (dirty.positionMs > 0L) dirty.positionMs else roomRow.positionMs
+        val mergedDur = if (dirty.durationMs > 0L) dirty.durationMs else roomRow.durationMs
+        val mergedTime = maxOf(dirty.lastPlayedTime, roomRow.lastPlayedTime)
+        val mergedSpeed = if (dirty.mediaUri in dirtySpeedUris) dirty.playbackSpeed else roomRow.playbackSpeed
+        val mergedPortrait = dirty.isPortrait ?: roomRow.isPortrait
+        val mergedAudioIdx = if (dirty.audioTrackIndex != -1) dirty.audioTrackIndex else roomRow.audioTrackIndex
+        val mergedSubIdx = if (dirty.subtitleTrackIndex != -1) dirty.subtitleTrackIndex else roomRow.subtitleTrackIndex
+        return roomRow.copy(
+            fileNameKey = mergedFnKey,
+            positionMs = mergedPos,
+            durationMs = mergedDur,
+            lastPlayedTime = mergedTime,
+            playbackSpeed = mergedSpeed,
+            isPortrait = mergedPortrait,
+            audioTrackIndex = mergedAudioIdx,
+            subtitleTrackIndex = mergedSubIdx
+        )
     }
 
     fun isHistoryLoaded(): Boolean = initialLoadDeferred.isCompleted
@@ -312,12 +353,22 @@ class SettingsManager private constructor(context: Context) {
                         if (normUri.isEmpty()) continue
                         if (normUri in deletedUris || row.mediaUri in deletedUris) continue
                         if (row.fileNameKey.isNotEmpty() && row.fileNameKey in deletedFileNameKeys) continue
-                        if (normUri in dirtyUris || row.mediaUri in dirtyUris) continue
-
                         val normalizedRow = if (normUri == row.mediaUri) row else row.copy(mediaUri = normUri)
+                        if (normUri in dirtyUris || row.mediaUri in dirtyUris) {
+                            val dirty = historyByUri[normUri]
+                            if (dirty != null) {
+                                val merged = mergeDirtyWithRoomRowLocked(dirty, normalizedRow)
+                                historyByUri[normUri] = merged
+                                indexFileNameLocked(merged)
+                            }
+                            continue
+                        }
+
                         historyByUri.putIfAbsent(normUri, normalizedRow)
                         indexFileNameLocked(normalizedRow)
                     }
+                    dirtyUris.clear()
+                    dirtySpeedUris.clear()
                 }
             } catch (e: Exception) {
                 shura.media.LogKeeper.logError("SettingsManager", "Failed initializing Room playback history", e)
@@ -470,7 +521,14 @@ class SettingsManager private constructor(context: Context) {
         historyScope.launch {
             historyDbMutex.withLock {
                 try {
-                    historyDao.upsert(entity)
+                    val entityToPersist = synchronized(historyLock) {
+                        if (entity.mediaUri in deletedUris) {
+                            null
+                        } else {
+                            historyByUri[entity.mediaUri] ?: entity
+                        }
+                    } ?: return@withLock
+                    historyDao.upsert(entityToPersist)
                 } catch (e: Exception) {
                     shura.media.LogKeeper.logError("SettingsManager", "Failed persisting playback history", e)
                 }
@@ -534,9 +592,21 @@ class SettingsManager private constructor(context: Context) {
             dirtyUris.add(normUri)
             val existing = historyByUri[normUri]
             val resolvedFnKey = extractSafeFileNameKey(fileName, normUri).ifEmpty { existing?.fileNameKey ?: "" }
-            val next = (existing ?: PlaybackHistoryEntity(mediaUri = normUri)).copy(
+            val fnFallback = if (resolvedFnKey.isNotEmpty() && (existing == null || existing.positionMs <= 0L)) {
+                historyByFileName[resolvedFnKey]?.takeIf { it.mediaUri != normUri }
+            } else null
+            val base = existing ?: PlaybackHistoryEntity(mediaUri = normUri)
+            val next = base.copy(
                 fileNameKey = resolvedFnKey,
-                lastPlayedTime = now
+                positionMs = if (base.positionMs > 0L) base.positionMs else (fnFallback?.positionMs ?: 0L),
+                durationMs = if (base.durationMs > 0L) base.durationMs else (fnFallback?.durationMs ?: -1L),
+                lastPlayedTime = now,
+                playbackSpeed = if (kotlin.math.abs(base.playbackSpeed - 1.0f) > 0.01f) {
+                    base.playbackSpeed
+                } else {
+                    fnFallback?.playbackSpeed ?: base.playbackSpeed
+                },
+                isPortrait = base.isPortrait ?: fnFallback?.isPortrait
             )
             historyByUri[normUri] = next
             indexFileNameLocked(next)
@@ -552,6 +622,7 @@ class SettingsManager private constructor(context: Context) {
         val updated = synchronized(historyLock) {
             deletedUris.remove(normUri)
             dirtyUris.add(normUri)
+            dirtySpeedUris.add(normUri)
             val existing = historyByUri[normUri]
             val resolvedFnKey = extractSafeFileNameKey(fileName, normUri).ifEmpty {
                 existing?.fileNameKey?.ifEmpty { extractSafeFileNameKey(null, normUri) }
@@ -686,6 +757,7 @@ class SettingsManager private constructor(context: Context) {
         val fnKey = synchronized(historyLock) {
             val removed = historyByUri.remove(normUri)
             dirtyUris.remove(normUri)
+            dirtySpeedUris.remove(normUri)
             deletedUris.add(normUri)
             val candidateFnKey = removed?.fileNameKey?.ifEmpty { extractSafeFileNameKey(fileName, normUri) }
                 ?: extractSafeFileNameKey(fileName, normUri)

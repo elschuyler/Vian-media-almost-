@@ -141,6 +141,7 @@ class PlayerActivity : ComponentActivity() {
                 val (queueItems, queueIndex, isImplicit) = pending
                 val activeItem = queueItems.getOrNull(queueIndex)
                 val activeName = PlayerManager.getResolvedTitleForItem(activeItem) ?: fastName
+                val historyReady = settings.isHistoryLoaded()
                 val lastPos = settings.getPlaybackPosition(decodedStr, activeName)
                 val startPos = if (lastPos > 0 && !settings.isFinished(decodedStr, activeName)) lastPos else 0L
                 PlayerManager.stagePlaybackRequest(
@@ -148,7 +149,8 @@ class PlayerActivity : ComponentActivity() {
                     startIndex = queueIndex,
                     startPositionMs = startPos,
                     isImplicit = isImplicit,
-                    appendIfActive = false
+                    appendIfActive = false,
+                    checkAsyncResumeIfZero = !historyReady && startPos == 0L
                 )
                 settings.markAsOpened(decodedStr, activeName)
             } else {
@@ -171,6 +173,7 @@ class PlayerActivity : ComponentActivity() {
                     itemBuilder.setSubtitleConfigurations(siblingSubs)
                 }
                 val mediaItem = itemBuilder.build()
+                val historyReady = settings.isHistoryLoaded()
                 val lastPos = settings.getPlaybackPosition(decodedStr, fastName)
                 val startPos = if (lastPos > 0 && !settings.isFinished(decodedStr, fastName)) lastPos else 0L
                 PlayerManager.stagePlaybackRequest(
@@ -178,7 +181,8 @@ class PlayerActivity : ComponentActivity() {
                     startIndex = 0,
                     startPositionMs = startPos,
                     isImplicit = true,
-                    appendIfActive = false
+                    appendIfActive = false,
+                    checkAsyncResumeIfZero = !historyReady && startPos == 0L
                 )
                 settings.markAsOpened(decodedStr, fastName)
             }

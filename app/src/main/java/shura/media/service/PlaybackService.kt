@@ -70,6 +70,10 @@ private var pauseGraceJob: Job? = null
 private var isWithinPauseGraceWindow: Boolean = false
 @Volatile
 private var lastPlaybackMediaKey: String? = null
+@Volatile
+private var allowAsyncResumeSeekForKey: String? = null
+@Volatile
+private var isPerformingInternalResumeSeek: Boolean = false
 private val pendingTitleResolutions = java.util.Collections.synchronizedSet(mutableSetOf<String>())
 
 private fun requestStopSelf() {
@@ -364,13 +368,33 @@ private fun resolveMediaItemTitleIfNeededAsync(item: MediaItem?) {
                 } else null
             }
             if (!resolvedName.isNullOrBlank()) {
+                val settings = shura.media.data.SettingsManager.getInstance(appCtx)
                 try {
-                    shura.media.data.SettingsManager.getInstance(appCtx).markAsOpened(mediaId, resolvedName)
+                    settings.ensureHistoryLoaded()
+                    settings.markAsOpened(mediaId, resolvedName)
+                    if (uriStr.isNotBlank() && uriStr != mediaId) {
+                        settings.markAsOpened(uriStr, resolvedName)
+                    }
                 } catch (_: Exception) {}
                 kotlinx.coroutines.withContext(Dispatchers.Main) {
                     if (isServiceDestroying || instance != this@PlaybackService) return@withContext
                     PlayerManager.updateActiveTitleOverride(mediaId, resolvedName, uriStr)
                     applyResolvedTitleToQueueOnMain(mediaId, uriStr, resolvedName)
+                    val currentPlayer = PlayerManager.exoPlayer
+                    val curItem = currentPlayer?.currentMediaItem
+                    val curId = curItem?.mediaId
+                    val curUri = curItem?.localConfiguration?.uri?.toString()
+                    if (currentPlayer != null && curItem != null &&
+                        (curId == mediaId || curId == uriStr || curUri == uriStr || curUri == mediaId)
+                    ) {
+                        if (kotlin.math.abs(currentPlayer.playbackParameters.speed - 1.0f) <= 0.01f) {
+                            val savedSpeed = settings.getPlaybackSpeed(curUri ?: curId.orEmpty(), resolvedName)
+                            if (kotlin.math.abs(savedSpeed - 1.0f) > 0.01f) {
+                                currentPlayer.setPlaybackSpeed(savedSpeed)
+                            }
+                        }
+                        tryApplyDeferredResumeSeekOnMain(mediaId, uriStr, resolvedName)
+                    }
                 }
             }
         } finally {
@@ -384,10 +408,72 @@ private fun resolveMediaKey(item: MediaItem?): String? {
         ?: item?.mediaId?.takeIf { it.isNotBlank() }
 }
 
+private fun tryApplyDeferredResumeSeekOnMain(
+    expectedId: String?,
+    expectedUriStr: String?,
+    resolvedTitle: String? = null
+) {
+    val player = PlayerManager.exoPlayer ?: return
+    if (isServiceDestroying) return
+    val activeItem = player.currentMediaItem ?: return
+    val activeId = activeItem.mediaId
+    val activeUri = activeItem.localConfiguration?.uri?.toString()
+    val activeKey = resolveMediaKey(activeItem)
+    val matchesTarget = (expectedId != null && (activeId == expectedId || activeUri == expectedId)) ||
+        (expectedUriStr != null && (activeUri == expectedUriStr || activeId == expectedUriStr))
+    if (!matchesTarget) return
+    val pendingKey = allowAsyncResumeSeekForKey ?: return
+    if (pendingKey != activeKey && pendingKey != activeId && pendingKey != activeUri) return
+    if (player.playbackState == Player.STATE_ENDED) {
+        allowAsyncResumeSeekForKey = null
+        return
+    }
+    val currentPos = player.currentPosition.coerceAtLeast(0L)
+    if (currentPos > 5000L) {
+        allowAsyncResumeSeekForKey = null
+        return
+    }
+    val settings = shura.media.data.SettingsManager.getInstance(applicationContext)
+    val title = resolvedTitle ?: PlayerManager.getResolvedTitleForItem(activeItem)
+    val lookupUri = activeUri ?: activeId
+    val lastPos = settings.getPlaybackPosition(lookupUri, title).let { primaryPos ->
+        if (primaryPos > 0L) primaryPos
+        else if (activeId.isNotBlank() && activeId != lookupUri) settings.getPlaybackPosition(activeId, title)
+        else 0L
+    }
+    val isAlreadyFinished = settings.isFinished(lookupUri, title) ||
+        (activeId.isNotBlank() && activeId != lookupUri && settings.isFinished(activeId, title))
+    val awaitingTitle = resolvedTitle == null && activeItem.localConfiguration?.uri?.let { u ->
+        shura.media.data.MediaUriResolver.needsContentTitleResolution(
+            u,
+            activeItem.mediaMetadata.title,
+            activeItem.mediaMetadata.displayTitle
+        )
+    } == true
+
+    if (isAlreadyFinished) {
+        allowAsyncResumeSeekForKey = null
+        return
+    }
+    if (lastPos > currentPos) {
+        allowAsyncResumeSeekForKey = null
+        isPerformingInternalResumeSeek = true
+        try {
+            player.seekTo(lastPos)
+            PlayerManager.updateSnapshot(rebuildPlaylist = false)
+        } finally {
+            isPerformingInternalResumeSeek = false
+        }
+    } else if (!awaitingTitle) {
+        allowAsyncResumeSeekForKey = null
+    }
+}
+
 private fun applyInitialMediaSettings(
     player: ExoPlayer,
     mediaItem: MediaItem?,
-    resetSkipSilence: Boolean = true
+    resetSkipSilence: Boolean = true,
+    checkAsyncResumeIfZero: Boolean = false
 ) {
     if (resetSkipSilence && player.skipSilenceEnabled) {
         player.skipSilenceEnabled = false
@@ -409,14 +495,15 @@ private fun applyInitialMediaSettings(
             val activeId = activeItem.mediaId
             val activeUri = activeItem.localConfiguration?.uri?.toString()
             if (activeId == expectedId || activeUri == targetUriStr) {
-                val asyncSavedSpeed = settings.getPlaybackSpeed(
-                    targetUriStr,
-                    PlayerManager.getResolvedTitleForItem(activeItem) ?: resolvedItemTitle
-                )
+                val liveTitle = PlayerManager.getResolvedTitleForItem(activeItem) ?: resolvedItemTitle
+                val asyncSavedSpeed = settings.getPlaybackSpeed(targetUriStr, liveTitle)
                 if (kotlin.math.abs(currentPlayer.playbackParameters.speed - asyncSavedSpeed) > 0.01f &&
                     kotlin.math.abs(currentPlayer.playbackParameters.speed - 1.0f) <= 0.01f
                 ) {
                     currentPlayer.setPlaybackSpeed(asyncSavedSpeed)
+                }
+                if (checkAsyncResumeIfZero) {
+                    tryApplyDeferredResumeSeekOnMain(expectedId, targetUriStr, liveTitle)
                 }
             }
         }
@@ -436,10 +523,43 @@ internal fun applyStagedPlaybackRequest() {
     if (req.appendIfActive && player.mediaItemCount > 0) {
         PlayerManager.appendOrTransitionQueue(applicationContext, req.mediaItems)
     } else {
+        if (player.mediaItemCount > 0) {
+            PlayerManager.flushProgressToStorage(player)
+        }
         val startItem = req.mediaItems.getOrNull(req.startIndex)
-        lastPlaybackMediaKey = resolveMediaKey(startItem)
-        applyInitialMediaSettings(player, startItem, resetSkipSilence = true)
-        player.setMediaItems(req.mediaItems, req.startIndex, req.startPositionMs)
+        val startUriKey = resolveMediaKey(startItem)
+        val settings = shura.media.data.SettingsManager.getInstance(applicationContext)
+        val startTitle = PlayerManager.getResolvedTitleForItem(startItem)
+        var effectiveStartPos = req.startPositionMs
+        if (effectiveStartPos == 0L &&
+            (req.checkAsyncResumeIfZero || settings.isHistoryLoaded()) &&
+            settings.isHistoryLoaded() &&
+            !startUriKey.isNullOrBlank()
+        ) {
+            val lastPos = settings.getPlaybackPosition(startUriKey, startTitle)
+            if (lastPos > 0L && !settings.isFinished(startUriKey, startTitle)) {
+                effectiveStartPos = lastPos
+            }
+        }
+        val needsTitle = startItem?.localConfiguration?.uri?.let { u ->
+            shura.media.data.MediaUriResolver.needsContentTitleResolution(
+                u,
+                startItem.mediaMetadata.title,
+                startItem.mediaMetadata.displayTitle
+            )
+        } == true
+        val shouldWatchAsyncResume = effectiveStartPos == 0L &&
+            !startUriKey.isNullOrBlank() &&
+            (req.checkAsyncResumeIfZero || !settings.isHistoryLoaded() || needsTitle)
+        allowAsyncResumeSeekForKey = if (shouldWatchAsyncResume) startUriKey else null
+        lastPlaybackMediaKey = startUriKey
+        applyInitialMediaSettings(
+            player,
+            startItem,
+            resetSkipSilence = true,
+            checkAsyncResumeIfZero = shouldWatchAsyncResume
+        )
+        player.setMediaItems(req.mediaItems, req.startIndex, effectiveStartPos)
         player.pauseAtEndOfMediaItems = (player.repeatMode == Player.REPEAT_MODE_OFF)
         player.prepare()
         player.play()
@@ -632,6 +752,9 @@ override fun onMediaItemTransition(mediaItem: androidx.media3.common.MediaItem?,
     codecRecoveryJob?.cancel()
     val player = PlayerManager.exoPlayer
     val nextKey = resolveMediaKey(mediaItem)
+    if (nextKey != null && allowAsyncResumeSeekForKey != null && allowAsyncResumeSeekForKey != nextKey) {
+        allowAsyncResumeSeekForKey = null
+    }
     if (player != null && nextKey != null && nextKey != lastPlaybackMediaKey &&
         reason != Player.MEDIA_ITEM_TRANSITION_REASON_REPEAT
     ) {
@@ -644,6 +767,15 @@ override fun onMediaItemTransition(mediaItem: androidx.media3.common.MediaItem?,
     updateWidgetUI()
     if (mediaItem != null && PlayerManager.exoPlayer?.playWhenReady == true) {
         promoteSessionNotificationNow(forceForeground = true)
+    }
+}
+override fun onPositionDiscontinuity(
+    oldPosition: Player.PositionInfo,
+    newPosition: Player.PositionInfo,
+    reason: Int
+) {
+    if (reason == Player.DISCONTINUITY_REASON_SEEK && !isPerformingInternalResumeSeek) {
+        allowAsyncResumeSeekForKey = null
     }
 }
 override fun onRepeatModeChanged(repeatMode: Int) {
@@ -1937,13 +2069,30 @@ isOverlayVideoMode = false
                                         .build()
                                 )
                                 .build()
+                            if (player.mediaItemCount > 0 && !isClosingOnEnd) {
+                                PlayerManager.flushProgressToStorage(player)
+                            }
                             val settings = shura.media.data.SettingsManager.getInstance(applicationContext)
                             val isAudio = PlayerManager.isAudioOnlyHint(applicationContext, resolvedUri) || PlayerManager.isAudioOnlyHint(applicationContext, rawUri)
                             PlayerManager.initSessionBackgroundPlayForNewMedia(isAudio, settings.defaultAudioBackgroundPlay, resolvedStr)
+                            val historyReady = settings.isHistoryLoaded()
                             val lastPos = settings.getPlaybackPosition(resolvedStr, fileName)
                             val startPos = if (lastPos > 0 && !settings.isFinished(resolvedStr, fileName)) lastPos else 0L
-                            lastPlaybackMediaKey = resolveMediaKey(mediaItem)
-                            applyInitialMediaSettings(player, mediaItem, resetSkipSilence = true)
+                            val mediaKey = resolveMediaKey(mediaItem)
+                            val needsTitle = shura.media.data.MediaUriResolver.needsContentTitleResolution(
+                                resolvedUri,
+                                mediaItem.mediaMetadata.title,
+                                mediaItem.mediaMetadata.displayTitle
+                            )
+                            val shouldWatchAsyncResume = startPos == 0L && (!historyReady || needsTitle)
+                            allowAsyncResumeSeekForKey = if (shouldWatchAsyncResume) mediaKey else null
+                            lastPlaybackMediaKey = mediaKey
+                            applyInitialMediaSettings(
+                                player,
+                                mediaItem,
+                                resetSkipSilence = true,
+                                checkAsyncResumeIfZero = shouldWatchAsyncResume
+                            )
                             player.setMediaItem(mediaItem, startPos)
                             player.prepare()
                             player.play()

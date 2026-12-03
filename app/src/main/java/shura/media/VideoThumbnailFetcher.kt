@@ -57,7 +57,7 @@ class VideoThumbnailFetcher(
         }
 
         val safeBitmap = if (bitmap != null &&
-            !options.allowHardware &&
+            options.config == Bitmap.Config.ARGB_8888 &&
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
             bitmap.config == Bitmap.Config.HARDWARE
         ) {

@@ -817,6 +817,7 @@ fun PlayerScreen(
                     val activeUri = activeItem?.localConfiguration?.uri ?: decodedUri
                     val activeUriString = activeUri.toString()
                     val activeName = shura.media.service.PlayerManager.getResolvedTitleForItem(activeItem) ?: fileName
+                    val historyReady = settingsManager.isHistoryLoaded()
                     val lastPos = settingsManager.getPlaybackPosition(activeUriString, activeName)
                     val startPos = if (lastPos > 0 && !settingsManager.isFinished(activeUriString, activeName)) lastPos else 0L
 
@@ -825,7 +826,8 @@ fun PlayerScreen(
                         startIndex = queueIndex,
                         startPositionMs = startPos,
                         isImplicit = isImplicit,
-                        appendIfActive = false
+                        appendIfActive = false,
+                        checkAsyncResumeIfZero = !historyReady && startPos == 0L
                     )
                     settingsManager.markAsOpened(activeUriString, activeName)
 
@@ -860,6 +862,7 @@ fun PlayerScreen(
                     }
                     val initialMediaItem = initialMediaItemBuilder.build()
 
+                    val historyReady = settingsManager.isHistoryLoaded()
                     val lastPos = settingsManager.getPlaybackPosition(decodedUriString, fileName)
                     val startPos = if (lastPos > 0 && !settingsManager.isFinished(decodedUriString, fileName)) lastPos else 0L
 
@@ -868,7 +871,8 @@ fun PlayerScreen(
                         startIndex = 0,
                         startPositionMs = startPos,
                         isImplicit = true,
-                        appendIfActive = false
+                        appendIfActive = false,
+                        checkAsyncResumeIfZero = !historyReady && startPos == 0L
                     )
                     settingsManager.markAsOpened(decodedUriString, fileName)
                 }
@@ -1379,13 +1383,17 @@ fun PlayerScreen(
                             .setMediaMetadata(mediaMetadataBuilder.build())
                             .build()
 
-                        val savedPos = shura.media.data.SettingsManager.getInstance(context).getPlaybackPosition(decodedUriString, fileName)
+                        val resumeSettings = shura.media.data.SettingsManager.getInstance(context)
+                        val historyReady = resumeSettings.isHistoryLoaded()
+                        val lastPos = resumeSettings.getPlaybackPosition(decodedUriString, fileName)
+                        val savedPos = if (lastPos > 0L && !resumeSettings.isFinished(decodedUriString, fileName)) lastPos else 0L
                         shura.media.service.PlayerManager.stagePlaybackRequest(
                             mediaItems = listOf(initialMediaItem),
                             startIndex = 0,
                             startPositionMs = savedPos.coerceAtLeast(0L),
                             isImplicit = true,
-                            appendIfActive = false
+                            appendIfActive = false,
+                            checkAsyncResumeIfZero = !historyReady && savedPos == 0L
                         )
                         shura.media.service.PlaybackService.applyStagedPlaybackOrStart(context)
                     }

@@ -120,3 +120,24 @@
 * Any deviation from what was requested: None (implemented `1:A`, `2:A`, `3:A` as approved).
 * Any known issue or follow-up needed: Export/push to GitHub Actions CI for `assembleDebug`/`assembleMinifiedDebug`, then run the On-Device Verification Guide across GIF edit save, Floating Player progress resume/close, and Floating ↔ Main playback speed transfer.
 
+## Phase 162: CI Coil 2 `VideoThumbnailFetcher` Fix & External-App Cold-Start Main Player Timeline Persistence/Resume (Option A)
+* Timestamp: 2026-12-03T09:07:35-08:00
+* One-line summary: Fixed the GitHub Actions CI compilation failure in `VideoThumbnailFetcher.kt` (Coil 2 `Options` API compatibility) and resolved cold-start Room history overwrite/`0L` shadowing and deferred external-app resume seeking across `SettingsManager.kt`, `PlayerManager.kt`, `PlaybackService.kt`, `PlayerActivity.kt`, and `PlayerScreen.kt`.
+* Files touched:
+  - app/src/main/java/shura/media/VideoThumbnailFetcher.kt
+  - app/src/main/java/shura/media/data/SettingsManager.kt
+  - app/src/main/java/shura/media/service/PlayerManager.kt
+  - app/src/main/java/shura/media/service/PlaybackService.kt
+  - app/src/main/java/shura/media/ui/PlayerActivity.kt
+  - app/src/main/java/shura/media/ui/screens/PlayerScreen.kt
+  - BLUEPRINT.md
+  - receipts/RECEIPTS_032.md
+* What was actually done:
+  - `VideoThumbnailFetcher.kt` (`L60`): Replaced `!options.allowHardware` (Coil 3 API, failing CI under `io.coil-kt:coil-*:2.7.0`) with `options.config == Bitmap.Config.ARGB_8888`, preserving software `ARGB_8888` conversion for API 26+ hardware thumbnails requested by `MyBitmapLoader` without forcing extra copies on `MainScreen`'s `RGB_565` requests.
+  - `SettingsManager.kt` (`L32`, `L253-387`, `L492-640`, `L758-763`): Added `dirtySpeedUris` and `mergeDirtyWithRoomRowLocked()` inside `initializeHistoryFromPrefsAndRoom()` so pre-load mutations (`markAsOpened`, `savePlaybackSpeed`, etc.) merge with Room rows instead of being skipped and clobbering `positionMs` to `0L`; updated `persistUpsert()` to persist the live merged entity (skipping deleted URIs); guarded `indexFileNameLocked()` against overwriting non-zero saved positions with `0L` from new URIs; updated `markAsOpened()` to inherit non-zero `positionMs`/`durationMs`/`playbackSpeed`/`isPortrait` from `historyByFileName` when a URI lacks direct progress; updated `findHistoryEntityLocked()` to fall through empty stubs to `historyByFileName`.
+  - `PlayerManager.kt` (`L71`, `L265-282`, `L947-971`): Added `checkAsyncResumeIfZero` on `PendingPlaybackRequest`/`stagePlaybackRequest` and updated `flushProgressToStorage()` to also persist distinct non-blank `mediaId` keys alongside `localConfiguration?.uri`.
+  - `PlayerActivity.kt` (`L144-189`) & `PlayerScreen.kt` (`L820-876`, `L1378-1388`): Passed `checkAsyncResumeIfZero = !historyReady && startPos == 0L` when staging playback while `SettingsManager` history is still loading, and checked `!isFinished(...)` on `PlayerScreen` `ON_RESUME` re-prepare.
+  - `PlaybackService.kt` (`L74-77`, `L366-573`, `L755-780`, `L2080-2104`): Added `allowAsyncResumeSeekForKey`/`isPerformingInternalResumeSeek`, `tryApplyDeferredResumeSeekOnMain()`, synchronous `effectiveStartPos` re-check in `applyStagedPlaybackRequest()`, async `ensureHistoryLoaded()` resume check in `applyInitialMediaSettings()`, awaits of `ensureHistoryLoaded()` prior to `markAsOpened()` + speed/resume sync in `resolveMediaItemTitleIfNeededAsync()`, outgoing `flushProgressToStorage(player)` before replacing active queue items in `applyStagedPlaybackRequest()` / `ACTION_PLAY_FILE`, and `onPositionDiscontinuity` `DISCONTINUITY_REASON_SEEK` cancellation of pending deferred seeks on manual user scrubs.
+* How it was verified: Static verification only — Python delimiter/brace tokenizer across all `.kt` files (`69` files scanned, `0` errors), targeted symbol `grep`, silent workspace security scan (`0` exposed keystores/credentials), and workspace `compile_applet` + `lint_applet`. Local Android SDK / `./gradlew` is not present in this container; Android Gradle CI compilation and on-device testing have not run.
+* Any deviation from what was requested: None (implemented Option A for both items cleanly, including the direct outgoing-item `flushProgressToStorage` before item replacement in `PlaybackService`).
+* Any known issue or follow-up needed: Export/push to GitHub Actions CI to confirm `:app:compileDebugKotlin` and `:app:compileMinifiedDebugKotlin` pass cleanly, then verify cold-start external-app playback resume and progress persistence on-device.

@@ -68,6 +68,7 @@ data class PendingPlaybackRequest(
     val startPositionMs: Long,
     val isImplicit: Boolean,
     val appendIfActive: Boolean = false,
+    val checkAsyncResumeIfZero: Boolean = false,
     val createdAtMs: Long = System.currentTimeMillis()
 )
 
@@ -262,7 +263,8 @@ object PlayerManager {
         startIndex: Int = 0,
         startPositionMs: Long = 0L,
         isImplicit: Boolean = true,
-        appendIfActive: Boolean = false
+        appendIfActive: Boolean = false,
+        checkAsyncResumeIfZero: Boolean = false
     ) {
         if (mediaItems.isEmpty()) return
         stagedPlaybackRequest = PendingPlaybackRequest(
@@ -270,7 +272,8 @@ object PlayerManager {
             startIndex = startIndex.coerceIn(0, mediaItems.size - 1),
             startPositionMs = startPositionMs.coerceAtLeast(0L),
             isImplicit = isImplicit,
-            appendIfActive = appendIfActive
+            appendIfActive = appendIfActive,
+            checkAsyncResumeIfZero = checkAsyncResumeIfZero
         )
         shura.media.LogKeeper.log("PlayerManager: Staged playback request (${mediaItems.size} items, idx=$startIndex, append=$appendIfActive)", "PlayerManager")
     }
@@ -950,6 +953,7 @@ object PlayerManager {
             val currentItem = player.currentMediaItem ?: return
             val uri = currentItem.localConfiguration?.uri ?: currentItem.mediaId.let { android.net.Uri.parse(it) } ?: return
             val uriStr = uri.toString()
+            val mediaIdStr = currentItem.mediaId.takeIf { it.isNotBlank() }
             val pos = player.currentPosition
             val dur = player.duration
             val title = getResolvedTitleForItem(currentItem)
@@ -958,8 +962,13 @@ object PlayerManager {
 
             if (pos > 0L) {
                 val settings = shura.media.data.SettingsManager.getInstance(ctx)
-                if (!settings.isFinished(uriStr, title)) {
+                val alreadyFinished = settings.isFinished(uriStr, title) ||
+                    (mediaIdStr != null && mediaIdStr != uriStr && settings.isFinished(mediaIdStr, title))
+                if (!alreadyFinished) {
                     settings.savePlaybackState(uriStr, pos, dur, title)
+                    if (mediaIdStr != null && mediaIdStr != uriStr) {
+                        settings.savePlaybackState(mediaIdStr, pos, dur, title)
+                    }
                     shura.media.LogKeeper.log("PlayerManager: Flushed progress to storage ($pos ms)", "PlayerManager")
                 } else {
                     shura.media.LogKeeper.log("PlayerManager: Skipping progress flush because video is already marked finished", "PlayerManager")
