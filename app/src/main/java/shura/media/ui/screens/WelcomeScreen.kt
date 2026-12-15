@@ -59,6 +59,7 @@ fun WelcomeScreen(onPermissionsGranted: () -> Unit, onSkip: () -> Unit) {
                     arrayOf(
                         Manifest.permission.READ_MEDIA_AUDIO,
                         Manifest.permission.READ_MEDIA_VIDEO,
+                        Manifest.permission.READ_MEDIA_IMAGES,
                         Manifest.permission.POST_NOTIFICATIONS
                     )
                 } else {

@@ -186,7 +186,7 @@ object LogCatcher {
     private val STORAGE_PATH_REGEX = Regex("""(?i)(?:/storage/[^\s"'<>]+|/data/[^\s"'<>]+|/sdcard/[^\s"'<>]+)""")
     private val QUOTED_FILE_REGEX = Regex("""(?i)(?:['"])[^'"]+?\.(?:mp4|mkv|mov|avi|webm|flv|wmv|3gp|ts|m4s|mp3|m4a|aac|wav|flac|ogg|opus|wma|jpg|jpeg|png|webp|gif|bmp|svg|srt|vtt|ass|sub|txt|json|pdf|log)(?:['"])""")
     private val UNIX_PATH_REGEX = Regex("""(?i)/(?:[^\s"'<>\/]+/)+[^\s"'<>\/]+?\.(?:mp4|mkv|mov|avi|webm|flv|wmv|3gp|ts|m4s|mp3|m4a|aac|wav|flac|ogg|opus|wma|jpg|jpeg|png|webp|gif|bmp|svg|srt|vtt|ass|sub|txt|json|pdf|log)\b""")
-    private val FILE_NAME_REGEX = Regex("""(?i)\b[^\\/:*?"<>|\r\n\t]+?\.(?:mp4|mkv|mov|avi|webm|flv|wmv|3gp|ts|m4s|mp3|m4a|aac|wav|flac|ogg|opus|wma|jpg|jpeg|png|webp|gif|bmp|svg|srt|vtt|ass|sub|txt|json|pdf|log)\b""")
+    private val FILE_NAME_REGEX = Regex("""(?i)(?<![.\w])(?!c2\.|omx\.|androidx\.|media3\.)(?:(?!\bc2\.|\bomx\.)[^\\/:*?"<>|\r\n\t])+?\.(?:mp4|mkv|mov|avi|webm|flv|wmv|3gp|ts|m4s|mp3|m4a|aac|wav|flac|ogg|opus|wma|jpg|jpeg|png|webp|gif|bmp|svg|srt|vtt|ass|sub|txt|json|pdf|log)\b(?!\.(?:decoder|encoder)\b)""")
 
     fun sanitize(message: String?): String {
         if (message.isNullOrEmpty()) return ""

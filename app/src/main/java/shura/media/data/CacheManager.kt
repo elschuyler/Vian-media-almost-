@@ -88,6 +88,9 @@ object CacheManager {
         return count
     }
 
+    @Volatile
+    var isEditorSessionActive: Boolean = false
+
     /**
      * Startup cleaner to automatically delete any leftover files from crashed/killed
      * editing, converting, or compressing operations.
@@ -95,16 +98,22 @@ object CacheManager {
     fun purgeOrphanedTempFiles(context: Context) {
         shura.media.service.PlayerManager.backgroundScope.launch {
             try {
+                val editorActive = isEditorSessionActive
+                val ffmpegRunning = shura.media.service.FFmpegStatus.isRunning
+                val compressionRunning = shura.media.service.CompressionStatus.isRunning
                 val cache = context.cacheDir
                 cache?.listFiles()?.forEach { file ->
                     val name = file.name
-                    if (name.startsWith("editor_") ||
+                    val isEditorTemp = name.startsWith("editor_") ||
                         name.startsWith("join_") ||
                         name.startsWith("edited_") ||
-                        name.startsWith("ffmpeg_") ||
-                        name.startsWith("preconverted_") ||
+                        name.startsWith("audio_add_") ||
                         name.startsWith("Temp_Trim_") ||
                         name.startsWith("Temp_Input_")
+                    val isServiceTemp = name.startsWith("ffmpeg_") ||
+                        name.startsWith("preconverted_")
+                    if ((isEditorTemp && !editorActive && !ffmpegRunning && !compressionRunning) ||
+                        (isServiceTemp && !ffmpegRunning && !compressionRunning)
                     ) {
                         deleteRecursiveWithCount(file)
                     }

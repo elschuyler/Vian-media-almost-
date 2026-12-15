@@ -322,16 +322,34 @@ object PlayerManager {
     }
 
     private val blacklistedDecoders = java.util.Collections.synchronizedSet(mutableSetOf<String>())
+    @Volatile
+    private var blacklistedDecodersMediaKey: String? = null
 
-    fun blacklistDecoder(name: String) {
+    fun blacklistDecoder(name: String, mediaKey: String? = null) {
         if (name.isNotEmpty()) {
+            if (!mediaKey.isNullOrBlank()) {
+                blacklistedDecodersMediaKey = mediaKey
+            }
             blacklistedDecoders.add(name)
-            shura.media.LogKeeper.log("Blacklisted failing decoder: $name", "PlayerManager")
+            shura.media.LogKeeper.log("Blacklisted failing decoder (session/item): $name", "PlayerManager")
+        }
+    }
+
+    fun clearBlacklistedDecodersForMedia(mediaKey: String?) {
+        if (blacklistedDecoders.isEmpty()) {
+            blacklistedDecodersMediaKey = mediaKey
+            return
+        }
+        if (mediaKey == null || blacklistedDecodersMediaKey != mediaKey) {
+            blacklistedDecoders.clear()
+            blacklistedDecodersMediaKey = mediaKey
+            shura.media.LogKeeper.log("Cleared per-item decoder blacklist for next media item", "PlayerManager")
         }
     }
 
     fun clearBlacklistedDecoders() {
         blacklistedDecoders.clear()
+        blacklistedDecodersMediaKey = null
     }
 
     private val _playbackState = MutableStateFlow(PlayerSnapshot())
@@ -437,8 +455,20 @@ object PlayerManager {
                 requiresSecure,
                 requiresTunneling
             )
-            if (blacklistedDecoders.isNotEmpty()) {
-                decoders.filter { it.name !in blacklistedDecoders }
+            if (blacklistedDecoders.isNotEmpty() && decoders.isNotEmpty()) {
+                val filtered = decoders.filter { it.name !in blacklistedDecoders }
+                if (filtered.isNotEmpty()) {
+                    filtered
+                } else if (mimeType.startsWith("audio/", ignoreCase = true) && settings.decoderPriority != 0) {
+                    // Allow ExtensionRenderer (FfmpegAudioRenderer) to take over failing audio streams
+                    filtered
+                } else {
+                    decoders.filter {
+                        it.softwareOnly ||
+                            it.name.startsWith("c2.android.", ignoreCase = true) ||
+                            it.name.startsWith("OMX.google.", ignoreCase = true)
+                    }.ifEmpty { decoders }
+                }
             } else {
                 decoders
             }
@@ -816,12 +846,16 @@ object PlayerManager {
         }
     }
 
-    fun setVideoTrackEnabled(enabled: Boolean) {
+    fun setVideoTrackEnabled(enabled: Boolean, onlyIfVideoUiHidden: Boolean = false) {
         val player = exoPlayer ?: return
         flushProgressToStorage()
         try {
             val mainHandler = android.os.Handler(android.os.Looper.getMainLooper())
             mainHandler.post {
+                if (!enabled && onlyIfVideoUiHidden && (isPlayerScreenVisible || isFloatingVideoActive)) {
+                    shura.media.LogKeeper.log("PlayerManager: setVideoTrackEnabled(false) skipped because video UI became active", "PlayerManager")
+                    return@post
+                }
                 try {
                     val currentParams = player.trackSelectionParameters
                     val isCurrentlyDisabled = currentParams.disabledTrackTypes.contains(C.TRACK_TYPE_VIDEO)
@@ -1051,6 +1085,7 @@ object PlayerManager {
         synchronized(resolvedTitleOverrides) {
             resolvedTitleOverrides.clear()
         }
+        clearBlacklistedDecoders()
         resetSessionBackgroundPlay()
     }
 

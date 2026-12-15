@@ -298,13 +298,14 @@ fun VideoEditorScreen(
         }
     )
     var currentMainUri by remember(uriString) { mutableStateOf(uriString) }
-    val initialUri = remember(currentMainUri) { Uri.parse(currentMainUri) }
-    val isLocalFileSchemeInitial = remember(currentMainUri) {
+    var editorReloadNonce by remember(uriString) { mutableIntStateOf(0) }
+    val initialUri = remember(currentMainUri, editorReloadNonce) { Uri.parse(currentMainUri) }
+    val isLocalFileSchemeInitial = remember(currentMainUri, editorReloadNonce) {
         initialUri.scheme == "file" || currentMainUri.startsWith("file:") || currentMainUri.startsWith("/")
     }
-    var resolvedMimeType by remember(currentMainUri) { mutableStateOf<String?>(null) }
-    var mimeChecked by remember(currentMainUri) { mutableStateOf(isLocalFileSchemeInitial) }
-    val extRawInitial = remember(currentMainUri) { currentMainUri.substringAfterLast('.', "").substringBefore('?').lowercase() }
+    var resolvedMimeType by remember(currentMainUri, editorReloadNonce) { mutableStateOf<String?>(null) }
+    var mimeChecked by remember(currentMainUri, editorReloadNonce) { mutableStateOf(isLocalFileSchemeInitial) }
+    val extRawInitial = remember(currentMainUri, editorReloadNonce) { currentMainUri.substringAfterLast('.', "").substringBefore('?').lowercase() }
     val extNeedsConversion = remember(extRawInitial) {
         extRawInitial in setOf("gif", "webp", "m4s", "ts", "m2ts", "mts", "tp", "trp")
     }
@@ -313,8 +314,8 @@ fun VideoEditorScreen(
             (!isLocalFileSchemeInitial && !mimeChecked)
     }
 
-    var convertedUri by remember(currentMainUri) { mutableStateOf<String?>(null) }
-    var isConverting by remember(currentMainUri) { mutableStateOf(extNeedsConversion) }
+    var convertedUri by remember(currentMainUri, editorReloadNonce) { mutableStateOf<String?>(null) }
+    var isConverting by remember(currentMainUri, editorReloadNonce) { mutableStateOf(extNeedsConversion) }
     var playerError by remember { mutableStateOf<String?>(null) }
     var exportedPreviewUri by remember { mutableStateOf<String?>(null) }
     val isExportPreviewOpen = exportedPreviewUri != null
@@ -344,9 +345,11 @@ fun VideoEditorScreen(
     // Zero-Memory: Track session temporary files and delete them on screen exit
     val sessionTempFiles = remember { java.util.concurrent.CopyOnWriteArraySet<java.io.File>() }
     DisposableEffect(Unit) {
+        shura.media.data.CacheManager.isEditorSessionActive = true
         // True Single Engine: Fully stop background playback and release shared PlayerManager engine
         shura.media.service.PlaybackService.stopPlaybackAndRelease(context)
         onDispose {
+            shura.media.data.CacheManager.isEditorSessionActive = false
             if (!shura.media.service.FFmpegStatus.isRunning) {
                 sessionTempFiles.forEach { file ->
                     try {
@@ -384,7 +387,7 @@ fun VideoEditorScreen(
     }
     val uri = remember(effectiveUri, currentMainUri) { if (!effectiveUri.isNullOrBlank()) Uri.parse(effectiveUri) else Uri.parse(currentMainUri) }
 
-    LaunchedEffect(currentMainUri) {
+    LaunchedEffect(currentMainUri, editorReloadNonce) {
         val activeSourceUriStr = currentMainUri
         val targetUri = Uri.parse(activeSourceUriStr)
         val extRaw = activeSourceUriStr.substringAfterLast('.', "").substringBefore('?').lowercase()
@@ -903,7 +906,15 @@ fun VideoEditorScreen(
                 }
                 override fun onPlaybackStateChanged(playbackState: Int) {
                     if (playbackState == Player.STATE_READY) {
-                        // Duration is now fetched via MediaMetadataRetriever to avoid playlist issues
+                        val pDur = exoPlayer.duration
+                        if (pDur > 0L && pDur != androidx.media3.common.C.TIME_UNSET && exoPlayer.mediaItemCount <= 1) {
+                            if (durationMs <= 1L) {
+                                durationMs = pDur
+                            }
+                            if (editState.trimEndMs == 0L) {
+                                editState = editState.copy(trimEndMs = pDur)
+                            }
+                        }
                         LogKeeper.log("ExoPlayer is READY.", "VideoEditor")
                     }
                 }
@@ -3469,7 +3480,7 @@ fun VideoEditorScreen(
                             }
                         }
 
-                        if (format == "mp3" && !videoHasAudio && addedAudioPath == null) {
+                        if (format == "mp3" && joinPaths.isEmpty() && !videoHasAudio && addedAudioPath == null) {
                             android.widget.Toast.makeText(context, "Cannot export MP3: source video has no audio track", android.widget.Toast.LENGTH_LONG).show()
                             return@Button
                         }
@@ -3799,7 +3810,7 @@ fun VideoEditorScreen(
                                 }
                             }
                             commandArgs.add("%OUTPUT%")
-                        } else if (joinPaths.isNotEmpty() && format == "mp4") {
+                        } else if (joinPaths.isNotEmpty()) {
                             var fw = globalTargetW
                             var fh = globalTargetH
                             if (editState.joinAspectPreset != "Match Main") {
@@ -3859,6 +3870,11 @@ fun VideoEditorScreen(
                             val mainDurSec = ((mainRawDurMs / 1000f) / mainSpeedFactor).coerceAtLeast(0.1f)
                             val joinProbes = joinPaths.map { jp -> probeAudioAndDuration(jp, 1.0f) }
                             val anySegmentHasAudio = videoHasAudio || joinProbes.any { it.first }
+                            if (format == "mp3" && !anySegmentHasAudio && addedAudioPath == null) {
+                                android.widget.Toast.makeText(context, "Cannot export MP3: joined clips have no audio track", android.widget.Toast.LENGTH_LONG).show()
+                                return@Button
+                            }
+                            val needAudioForJoin = anySegmentHasAudio && format != "gif"
 
                             val v0Fit = editState.joinClipFitModes["main"] ?: editState.joinFitMode
                             val v0Safe = buildJoinClipFilter("0:v", "v0", v0Fit, filterList)
@@ -3871,7 +3887,7 @@ fun VideoEditorScreen(
                             }
 
                             val totalSegments = 1 + joinPaths.size
-                            val safeFilterComplex = if (anySegmentHasAudio) {
+                            val safeFilterComplex = if (needAudioForJoin) {
                                 val a0 = if (videoHasAudio) {
                                     if (audioFilterList.isNotEmpty()) {
                                         "[0:a]${audioFilterList.joinToString(",")},aresample=48000,aformat=channel_layouts=stereo[a0];"
@@ -3913,7 +3929,24 @@ fun VideoEditorScreen(
                             for (jp in joinPaths) {
                                 commandArgs.addAll(listOf("-i", jp))
                             }
-                            if (addedAudioPath != null) {
+                            if (format == "gif") {
+                                val gifJoinSuffix = if (res == "Original") "fps=$fps,scale=-2:480:flags=lanczos" else "fps=$fps"
+                                commandArgs.addAll(listOf("-filter_complex", "$safeFilterComplex;[v]$gifJoinSuffix[v_gif]", "-map", "[v_gif]", "-loop", "0", "%OUTPUT%"))
+                            } else if (format == "mp3") {
+                                if (addedAudioPath != null) {
+                                    val audioInputIdx = 1 + joinPaths.size
+                                    if (editState.loopAddedAudio) commandArgs.addAll(listOf("-stream_loop", "-1"))
+                                    commandArgs.addAll(listOf("-i", addedAudioPath))
+                                    val safeFilterWithAudio = if (editState.isAudioReplaceMode || !anySegmentHasAudio) {
+                                        "$safeFilterComplex;[$audioInputIdx:a]volume=${editState.addedAudioVolume},aresample=48000,aformat=channel_layouts=stereo[a_final]"
+                                    } else {
+                                        "$safeFilterComplex;[$audioInputIdx:a]volume=${editState.addedAudioVolume},aresample=48000,aformat=channel_layouts=stereo[a_custom];[a][a_custom]amix=inputs=2:duration=first:dropout_transition=2[a_final]"
+                                    }
+                                    commandArgs.addAll(listOf("-filter_complex", safeFilterWithAudio, "-vn", "-map", "[a_final]", "-shortest", "-acodec", "libmp3lame", "-q:a", "2", "%OUTPUT%"))
+                                } else {
+                                    commandArgs.addAll(listOf("-filter_complex", safeFilterComplex, "-vn", "-map", "[a]", "-acodec", "libmp3lame", "-q:a", "2", "%OUTPUT%"))
+                                }
+                            } else if (addedAudioPath != null) {
                                 val audioInputIdx = 1 + joinPaths.size
                                 if (editState.loopAddedAudio) commandArgs.addAll(listOf("-stream_loop", "-1"))
                                 commandArgs.addAll(listOf("-i", addedAudioPath))
@@ -3985,6 +4018,7 @@ fun VideoEditorScreen(
                         } catch (e: Exception) {}
 
                         // 3. Start FFmpegService
+                        val hadConvertedUri = convertedUri != null
                         val validConvertedUri = convertedUri?.let { cUriStr ->
                             val parsedC = Uri.parse(cUriStr)
                             val cPath = parsedC.path
@@ -3994,10 +4028,25 @@ fun VideoEditorScreen(
                             if (cExists) {
                                 cUriStr
                             } else {
-                                LogKeeper.logWarn("VideoEditor", "Pre-converted cache file missing on export; falling back to source URI")
+                                LogKeeper.logWarn("VideoEditor", "Pre-converted cache file missing on export")
                                 convertedUri = null
                                 null
                             }
+                        }
+                        val requiresPreConvertedMain = hadConvertedUri ||
+                            initialRequiresConversion ||
+                            resolvedMimeType == "image/gif" ||
+                            resolvedMimeType == "image/webp" ||
+                            extRawInitial in setOf("gif", "webp", "m4s", "ts", "m2ts", "mts", "tp", "trp")
+                        if (requiresPreConvertedMain && validConvertedUri == null) {
+                            editorReloadNonce++
+                            showExportPanel = false
+                            android.widget.Toast.makeText(
+                                context,
+                                "Temporary preview cache missing — re-preparing media, please tap SAVE once ready.",
+                                android.widget.Toast.LENGTH_LONG
+                            ).show()
+                            return@Button
                         }
                         val exportTargetUri = validConvertedUri ?: effectiveUri ?: currentMainUri
                         if (exportTargetUri.isNullOrBlank()) {
@@ -4228,11 +4277,10 @@ fun VideoEditorScreen(
                                 isPlaying = false
                                 currentTool = VideoEditorTool.NONE
                                 backupEditState = null
-                                currentMainUri = newUri
-                                convertedUri = null
-                                isConverting = false
                                 editState = VideoEditState()
                                 playerError = null
+                                currentMainUri = newUri
+                                editorReloadNonce++
                                 LogKeeper.log("Reloading VideoEditorScreen in-place with finished file: $newUri", "VideoEditor")
                             }
                         }, modifier = Modifier.fillMaxWidth()) {
@@ -4442,9 +4490,11 @@ fun VideoEditorScreen(
                                         savedEditorPlayPosMs = 0L
                                         currentPositionMs = 0L
                                         durationMs = 1L
+                                        videoWidth = 1
+                                        videoHeight = 1
+                                        videoHasAudio = true
+                                        isPlaying = false
                                         playerError = null
-                                        currentMainUri = targetUriStr
-                                        convertedUri = null
                                         val updated = activeJoins.map { if (it == targetUriStr) oldMain else it }
                                         editState = editState.copy(
                                             trimStartMs = 0L,
@@ -4452,6 +4502,8 @@ fun VideoEditorScreen(
                                             joinVideoUris = updated,
                                             joinVideoUri = updated.firstOrNull()
                                         )
+                                        currentMainUri = targetUriStr
+                                        editorReloadNonce++
                                         clipToAdjustUri = null
                                     },
                                     modifier = Modifier.fillMaxWidth()

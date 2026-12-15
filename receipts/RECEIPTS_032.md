@@ -141,3 +141,29 @@
 * How it was verified: Static verification only — Python delimiter/brace tokenizer across all `.kt` files (`69` files scanned, `0` errors), targeted symbol `grep`, silent workspace security scan (`0` exposed keystores/credentials), and workspace `compile_applet` + `lint_applet`. Local Android SDK / `./gradlew` is not present in this container; Android Gradle CI compilation and on-device testing have not run.
 * Any deviation from what was requested: None (implemented Option A for both items cleanly, including the direct outgoing-item `flushProgressToStorage` before item replacement in `PlaybackService`).
 * Any known issue or follow-up needed: Export/push to GitHub Actions CI to confirm `:app:compileDebugKotlin` and `:app:compileMinifiedDebugKotlin` pass cleanly, then verify cold-start external-app playback resume and progress persistence on-device.
+
+## Phase 163: Codec Recovery Scoping, PlaybackService FGS Startup Guarantee, GIF Export & Reload Fixes, Join GIF/MP3 & LogCatcher Filter (All Option A)
+* Timestamp: 2026-12-15T05:22:30-08:00
+* One-line summary: Scoped ExoPlayer codec blacklisting per media item with software fallback safety and track-change UI guards, enforced synchronous `startForeground()` across `PlaybackService.onStartCommand()`, added `READ_MEDIA_IMAGES`, protected editor/GIF temp caches and `"Edit Finished File"` reloads, enabled multi-clip Join for GIF/MP3 exports, and exempted `.decoder`/`.encoder` codec tokens from `LogCatcher` filename redaction.
+* Files touched:
+  - app/src/main/java/shura/media/service/PlayerManager.kt
+  - app/src/main/java/shura/media/service/PlaybackService.kt
+  - app/src/main/AndroidManifest.xml
+  - app/src/main/java/shura/media/ui/screens/WelcomeScreen.kt
+  - app/src/main/java/shura/media/ui/screens/PermissionsManagerScreen.kt
+  - app/src/main/java/shura/media/data/CacheManager.kt
+  - app/src/main/java/shura/media/service/FFmpegService.kt
+  - app/src/main/java/shura/media/ui/screens/VideoEditorScreen.kt
+  - app/src/main/java/shura/media/LogCatcher.kt
+  - BLUEPRINT.md
+  - receipts/RECEIPTS_032.md
+* What was actually done:
+  - `PlayerManager.kt`: Added per-item `blacklistedDecodersMediaKey` + `clearBlacklistedDecodersForMedia()`, cleared blacklist inside `releaseOwnedPlayer()`, preserved software fallback video decoders (`softwareOnly` / `c2.android.*` / `OMX.google.*`) inside `customMediaCodecSelector` while allowing `FfmpegAudioRenderer` takeover for failing audio streams when `decoderPriority != 0`, and added `onlyIfVideoUiHidden` guard inside `setVideoTrackEnabled()`'s main-looper runnable.
+  - `PlaybackService.kt`: Reset per-item codec blacklist on `applyStagedPlaybackRequest()`, `onMediaItemTransition()` (new item), and `ACTION_PLAY_FILE`; added `DecoderInitializationException` codec extraction and `300L` Codec2 stop-to-prepare delay in `onPlayerError()`; guarded `onTracksChanged()` against premature video teardown during `hasStagedPlaybackRequest()` or active UI; removed the `mediaItemCount > 0` early return in `ensureForegroundNotificationSlotForOverlayStart()` so `startForeground()` always executes synchronously; restructured `onStartCommand()` for overlay commands, `ACTION_HIDE_OVERLAY`, `ACTION_APPLY_STAGED`, and empty restarts; guarded `canDrawOverlays` in `openOverlay()`.
+  - `AndroidManifest.xml`, `WelcomeScreen.kt`, `PermissionsManagerScreen.kt`: Added `READ_MEDIA_IMAGES` manifest permission and API 33+ runtime checks/requests alongside audio/video.
+  - `CacheManager.kt` & `FFmpegService.kt`: Added `CacheManager.isEditorSessionActive` and `FFmpegStatus`/`CompressionStatus` guards in `purgeOrphanedTempFiles()`, removed `FFmpegService`'s premature deletion of active `editor_converted_*` files, and aborted cleanly with error tracking if `FFmpegService`'s internal GIF pre-conversion fails.
+  - `VideoEditorScreen.kt`: Scoped `CacheManager.isEditorSessionActive` across `DisposableEffect(Unit)`, added `editorReloadNonce` to key state/conversion cleanly on `"Edit Finished File"` and `"Make Primary (Main) Video"` without mutating old-key states, added ExoPlayer `STATE_READY` duration/`trimEndMs` recovery, guarded Save against missing pre-converted caches by re-preparing cleanly, and generalized `joinPaths` export to support `"gif"` and `"mp3"` formats as well as `"mp4"`.
+  - `LogCatcher.kt`: Updated `FILE_NAME_REGEX` with lookbehind/lookahead guards to keep codec identifiers like `c2.android.opus.decoder` unredacted while preserving filename/path redaction.
+* How it was verified: Static verification only — Python brace/paren/bracket tokenizer across all Kotlin sources, targeted symbol `grep` audit, silent workspace security scan, and workspace `compile_applet` + `lint_applet`. Local `./gradlew` / Android SDK is not installed in this container; Android Gradle compilation runs on GitHub Actions CI after export and on-device testing has not run.
+* Any deviation from what was requested: None (`All option a` implemented strictly as approved).
+* Any known issue or follow-up needed: Export/push to GitHub Actions CI to confirm `:app:compileDebugKotlin` and `:app:compileMinifiedDebugKotlin` pass cleanly, then run the On-Device Verification Guide for VP9/Opus playback, overlay startup, GIF export + `"Edit Finished File"`, and joined GIF/MP3 exports.

@@ -225,12 +225,7 @@ private fun promoteSessionNotificationNow(forceForeground: Boolean = false) {
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 private fun ensureForegroundNotificationSlotForOverlayStart(abortAfterSatisfyingContract: Boolean = false) {
     cancelLegacyFallbackNotification()
-    val session = mediaSession
     val player = PlayerManager.exoPlayer
-    if (!abortAfterSatisfyingContract && session != null && player != null && player.mediaItemCount > 0) {
-        promoteSessionNotificationNow(forceForeground = true)
-        return
-    }
     try {
         val channelId = androidx.media3.session.DefaultMediaNotificationProvider.DEFAULT_CHANNEL_ID
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
@@ -553,6 +548,7 @@ internal fun applyStagedPlaybackRequest() {
             (req.checkAsyncResumeIfZero || !settings.isHistoryLoaded() || needsTitle)
         allowAsyncResumeSeekForKey = if (shouldWatchAsyncResume) startUriKey else null
         lastPlaybackMediaKey = startUriKey
+        PlayerManager.clearBlacklistedDecodersForMedia(startUriKey)
         applyInitialMediaSettings(
             player,
             startItem,
@@ -755,6 +751,9 @@ override fun onMediaItemTransition(mediaItem: androidx.media3.common.MediaItem?,
     if (nextKey != null && allowAsyncResumeSeekForKey != null && allowAsyncResumeSeekForKey != nextKey) {
         allowAsyncResumeSeekForKey = null
     }
+    if (nextKey != null && nextKey != lastPlaybackMediaKey && reason != Player.MEDIA_ITEM_TRANSITION_REASON_REPEAT) {
+        PlayerManager.clearBlacklistedDecodersForMedia(nextKey)
+    }
     if (player != null && nextKey != null && nextKey != lastPlaybackMediaKey &&
         reason != Player.MEDIA_ITEM_TRANSITION_REASON_REPEAT
     ) {
@@ -786,14 +785,16 @@ override fun onRepeatModeChanged(repeatMode: Int) {
 override fun onTracksChanged(tracks: androidx.media3.common.Tracks) {
     val player = PlayerManager.exoPlayer ?: return
     val hasVideo = PlayerManager.hasSupportedVideoTrack(tracks)
-    val shouldDisableVideo = (!tracks.isEmpty && !hasVideo) ||
-        (!PlayerManager.isPlayerScreenVisible && !PlayerManager.isFloatingVideoActive)
-    if (shouldDisableVideo) {
-        if (!hasVideo && !tracks.isEmpty) {
+    val noVideoTrackInStream = !tracks.isEmpty && !hasVideo
+    val videoUiHidden = !PlayerManager.hasStagedPlaybackRequest() &&
+        !PlayerManager.isPlayerScreenVisible &&
+        !PlayerManager.isFloatingVideoActive
+    if (noVideoTrackInStream || videoUiHidden) {
+        if (noVideoTrackInStream) {
             PlayerManager.isFloatingVideoActive = false
         }
         PlayerManager.detachVideoSurface()
-        PlayerManager.setVideoTrackEnabled(false)
+        PlayerManager.setVideoTrackEnabled(false, onlyIfVideoUiHidden = !noVideoTrackInStream)
     }
 }
 override fun onShuffleModeEnabledChanged(shuffleModeEnabled: Boolean) {
@@ -877,14 +878,17 @@ override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
         
         val decoderEx = error.cause as? androidx.media3.exoplayer.mediacodec.MediaCodecDecoderException
         val videoEx = error.cause as? androidx.media3.exoplayer.video.MediaCodecVideoDecoderException
-        val failedCodecName = decoderEx?.codecInfo?.name 
-            ?: videoEx?.codecInfo?.name 
+        val initEx = error.cause as? androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.DecoderInitializationException
+        val failedCodecName = (decoderEx?.codecInfo?.name
+            ?: videoEx?.codecInfo?.name
+            ?: initEx?.codecInfo?.name
             ?: if (error.message?.contains("Decoder failed:") == true) {
                 error.message?.substringAfter("Decoder failed:")?.trim()?.substringBefore(' ')
-            } else null
+            } else null)?.trim()?.takeIf { it.isNotBlank() }
 
+        val activeKey = resolveMediaKey(player.currentMediaItem)
         if (!failedCodecName.isNullOrEmpty()) {
-            PlayerManager.blacklistDecoder(failedCodecName)
+            PlayerManager.blacklistDecoder(failedCodecName, activeKey)
         }
 
         if (!isRecoveringCodecError && decoderServiceRetryCount < 2) {
@@ -895,7 +899,7 @@ override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
             try { player.stop() } catch (_: Exception) {}
             codecRecoveryJob?.cancel()
             codecRecoveryJob = serviceScope.launch(Dispatchers.Main) {
-                delay(150L)
+                delay(300L)
                 val activePlayer = PlayerManager.exoPlayer
                 if (instance == this@PlaybackService && !isServiceDestroying && activePlayer != null && activePlayer.mediaItemCount > 0 && !isClosingOnEnd) {
                     isRecoveringCodecError = false
@@ -1864,37 +1868,83 @@ isOverlayVideoMode = false
 
     override fun onStartCommand(intent: android.content.Intent?, flags: Int, startId: Int): Int {
         isServiceStopping = false
-        applyStagedPlaybackRequest()
         val cmd = intent?.getStringExtra("command")
         if (cmd != null) {
             shura.media.LogKeeper.log("PlaybackService onStartCommand with command: $cmd", "PlaybackService")
         }
-        if (cmd == "ACTION_VIDEO_OVERLAY") {
-            if (android.provider.Settings.canDrawOverlays(this)) {
-                ensureForegroundNotificationSlotForOverlayStart(abortAfterSatisfyingContract = false)
-                showOverlay(true)
-            } else {
-                shura.media.service.PlayerManager.isOverlayActive = false
-                shura.media.service.PlayerManager.isMiniPlayerOverlayActive = false
-                ensureForegroundNotificationSlotForOverlayStart(abortAfterSatisfyingContract = true)
-                isServiceStopping = true
-                stopSelfResult(startId)
-                return START_NOT_STICKY
+        when (cmd) {
+            "ACTION_VIDEO_OVERLAY" -> {
+                if (android.provider.Settings.canDrawOverlays(this)) {
+                    ensureForegroundNotificationSlotForOverlayStart(abortAfterSatisfyingContract = false)
+                    applyStagedPlaybackRequest()
+                    showOverlay(true)
+                    promoteSessionNotificationNow(forceForeground = true)
+                } else {
+                    shura.media.service.PlayerManager.isOverlayActive = false
+                    shura.media.service.PlayerManager.isMiniPlayerOverlayActive = false
+                    ensureForegroundNotificationSlotForOverlayStart(abortAfterSatisfyingContract = true)
+                    isServiceStopping = true
+                    stopSelfResult(startId)
+                    return START_NOT_STICKY
+                }
             }
-        } else if (cmd == "ACTION_MINIPLAYER" || cmd == "ACTION_OVERLAY") {
-            if (android.provider.Settings.canDrawOverlays(this)) {
-                ensureForegroundNotificationSlotForOverlayStart(abortAfterSatisfyingContract = false)
-                showOverlay(false)
-            } else {
-                shura.media.service.PlayerManager.isOverlayActive = false
-                shura.media.service.PlayerManager.isMiniPlayerOverlayActive = false
-                ensureForegroundNotificationSlotForOverlayStart(abortAfterSatisfyingContract = true)
-                isServiceStopping = true
-                stopSelfResult(startId)
-                return START_NOT_STICKY
+            "ACTION_MINIPLAYER", "ACTION_OVERLAY" -> {
+                if (android.provider.Settings.canDrawOverlays(this)) {
+                    ensureForegroundNotificationSlotForOverlayStart(abortAfterSatisfyingContract = false)
+                    applyStagedPlaybackRequest()
+                    showOverlay(false)
+                    promoteSessionNotificationNow(forceForeground = true)
+                } else {
+                    shura.media.service.PlayerManager.isOverlayActive = false
+                    shura.media.service.PlayerManager.isMiniPlayerOverlayActive = false
+                    ensureForegroundNotificationSlotForOverlayStart(abortAfterSatisfyingContract = true)
+                    isServiceStopping = true
+                    stopSelfResult(startId)
+                    return START_NOT_STICKY
+                }
             }
-        } else if (cmd == "ACTION_HIDE_OVERLAY") {
-            hideOverlay()
+            "ACTION_HIDE_OVERLAY" -> {
+                ensureForegroundNotificationSlotForOverlayStart(abortAfterSatisfyingContract = false)
+                applyStagedPlaybackRequest()
+                hideOverlay()
+                val p = PlayerManager.exoPlayer
+                if (p == null || p.mediaItemCount == 0) {
+                    try {
+                        androidx.core.app.ServiceCompat.stopForeground(this, androidx.core.app.ServiceCompat.STOP_FOREGROUND_REMOVE)
+                        cancelMediaNotifications()
+                    } catch (_: Exception) {}
+                }
+            }
+            "ACTION_APPLY_STAGED" -> {
+                ensureForegroundNotificationSlotForOverlayStart(abortAfterSatisfyingContract = false)
+                applyStagedPlaybackRequest()
+                val p = PlayerManager.exoPlayer
+                if ((p == null || p.mediaItemCount == 0) && composeView == null && !PlayerManager.isOverlayActive) {
+                    try {
+                        androidx.core.app.ServiceCompat.stopForeground(this, androidx.core.app.ServiceCompat.STOP_FOREGROUND_REMOVE)
+                        cancelMediaNotifications()
+                    } catch (_: Exception) {}
+                }
+            }
+            else -> {
+                applyStagedPlaybackRequest()
+                val p = PlayerManager.exoPlayer
+                val hasActiveState = (p != null && p.mediaItemCount > 0 &&
+                    p.playbackState != Player.STATE_IDLE &&
+                    p.playbackState != Player.STATE_ENDED) ||
+                    composeView != null ||
+                    PlayerManager.isOverlayActive
+                if (hasActiveState) {
+                    ensureForegroundNotificationSlotForOverlayStart(abortAfterSatisfyingContract = false)
+                } else {
+                    ensureForegroundNotificationSlotForOverlayStart(abortAfterSatisfyingContract = true)
+                    if (intent?.action == null) {
+                        isServiceStopping = true
+                        stopSelfResult(startId)
+                        return START_NOT_STICKY
+                    }
+                }
+            }
         }
         return super.onStartCommand(intent, flags, startId)
     }
@@ -2079,6 +2129,10 @@ isOverlayVideoMode = false
                             val lastPos = settings.getPlaybackPosition(resolvedStr, fileName)
                             val startPos = if (lastPos > 0 && !settings.isFinished(resolvedStr, fileName)) lastPos else 0L
                             val mediaKey = resolveMediaKey(mediaItem)
+                            decoderServiceRetryCount = 0
+                            isRecoveringCodecError = false
+                            codecRecoveryJob?.cancel()
+                            PlayerManager.clearBlacklistedDecodersForMedia(mediaKey)
                             val needsTitle = shura.media.data.MediaUriResolver.needsContentTitleResolution(
                                 resolvedUri,
                                 mediaItem.mediaMetadata.title,
@@ -2249,8 +2303,10 @@ isOverlayVideoMode = false
                         } catch (_: Exception) {}
                     }
                     inst.applyStagedPlaybackRequest()
-                    inst.showOverlay(videoMode)
-                    inst.promoteSessionNotificationNow(forceForeground = true)
+                    if (android.provider.Settings.canDrawOverlays(context)) {
+                        inst.showOverlay(videoMode)
+                        inst.promoteSessionNotificationNow(forceForeground = true)
+                    }
                 } else {
                     try {
                         val serviceIntent = android.content.Intent(context.applicationContext, PlaybackService::class.java).apply {

@@ -402,8 +402,18 @@ class FFmpegService : Service() {
                         preConvertedFile.absolutePath
                     )
                 )
-                if (ReturnCode.isSuccess(session.returnCode) && preConvertedFile.exists()) {
+                if (ReturnCode.isSuccess(session.returnCode) && preConvertedFile.exists() && preConvertedFile.length() > 0L) {
                     actualInputFile = preConvertedFile
+                } else {
+                    if (preConvertedFile.exists()) preConvertedFile.delete()
+                    if (copiedTempInFile != null && copiedTempInFile.exists()) copiedTempInFile.delete()
+                    val tailLogs = LogKeeper.sanitize(session.allLogsAsString.orEmpty().lines().takeLast(25).joinToString("\n"))
+                    LogKeeper.logError("FFmpegService", "Internal GIF pre-conversion failed: ${session.returnCode}\nLogs:\n$tailLogs", Exception())
+                    failedCount++
+                    processedCount++
+                    val updatedProcessed = processedCount
+                    mainHandler.post { FFmpegStatus.currentFile = updatedProcessed }
+                    continue
                 }
             }
 
@@ -539,31 +549,12 @@ class FFmpegService : Service() {
                 failedCount++
             }
 
-            // Cleanup temps
+            // Cleanup service-owned temps (keep editor_converted_* alive while VideoEditorScreen is open)
             if (copiedTempInFile != null && copiedTempInFile.exists()) copiedTempInFile.delete()
             if (actualInputFile != localSourceFile && actualInputFile != copiedTempInFile && actualInputFile.exists()) {
                 actualInputFile.delete()
             }
             if (tempOutFile.exists()) tempOutFile.delete()
-            // Zero-Memory: Delete any internal editor converted temp files ONLY if export succeeded
-            if (itemExportSucceeded && isFileUri) {
-                try {
-                    val p = when {
-                        uriStr.startsWith("file://") -> uriStr.removePrefix("file://")
-                        uriStr.startsWith("file:/") -> uriStr.removePrefix("file:")
-                        uriStr.startsWith("file:") -> uriStr.removePrefix("file:")
-                        else -> uri.path ?: uriStr
-                    }
-                    val candidate1 = java.io.File(p)
-                    val candidate2 = java.io.File(Uri.decode(p))
-                    val candidate3 = uri.path?.let { java.io.File(it) }
-                    val candidate4 = uri.path?.let { java.io.File(Uri.decode(it)) }
-                    val f = listOfNotNull(candidate1, candidate2, candidate3, candidate4).firstOrNull { it.exists() }
-                    if (f != null && f.name.startsWith("editor_converted_") && f.parentFile?.absolutePath == cacheDir.absolutePath) {
-                        f.delete()
-                    }
-                } catch (e: Exception) {}
-            }
 
             processedCount++
             val notification = NotificationCompat.Builder(this@FFmpegService, CHANNEL_ID)

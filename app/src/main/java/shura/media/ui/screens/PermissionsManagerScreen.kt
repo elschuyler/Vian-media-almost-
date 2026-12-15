@@ -80,7 +80,13 @@ fun PermissionsManagerScreen(onNavigateBack: () -> Unit) {
                             try {
                                 shura.media.service.PlayerManager.suppressNextAppReturnAutoOpen = true
                                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                                    storageLauncher.launch(arrayOf(Manifest.permission.READ_MEDIA_AUDIO, Manifest.permission.READ_MEDIA_VIDEO))
+                                    storageLauncher.launch(
+                                        arrayOf(
+                                            Manifest.permission.READ_MEDIA_AUDIO,
+                                            Manifest.permission.READ_MEDIA_VIDEO,
+                                            Manifest.permission.READ_MEDIA_IMAGES
+                                        )
+                                    )
                                 } else {
                                     storageLauncher.launch(arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE))
                                 }
@@ -96,7 +102,7 @@ fun PermissionsManagerScreen(onNavigateBack: () -> Unit) {
                         "Library Scan: To find audio and video files.",
                         "Media Player: To play selected media files.",
                         "Audio Trimmer: To read audio files for editing.",
-                        "Video Editor: To read video files for editing."
+                        "Video & GIF Editor: To read video, GIF, and image files for editing."
                     )
                 )
             }
@@ -243,7 +249,8 @@ fun PermissionItem(
 private fun checkStoragePermission(context: android.content.Context): Boolean {
     return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
         ContextCompat.checkSelfPermission(context, Manifest.permission.READ_MEDIA_AUDIO) == PackageManager.PERMISSION_GRANTED &&
-        ContextCompat.checkSelfPermission(context, Manifest.permission.READ_MEDIA_VIDEO) == PackageManager.PERMISSION_GRANTED
+        ContextCompat.checkSelfPermission(context, Manifest.permission.READ_MEDIA_VIDEO) == PackageManager.PERMISSION_GRANTED &&
+        ContextCompat.checkSelfPermission(context, Manifest.permission.READ_MEDIA_IMAGES) == PackageManager.PERMISSION_GRANTED
     } else {
         ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
     }
