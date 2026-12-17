@@ -167,3 +167,16 @@
 * How it was verified: Static verification only — Python brace/paren/bracket tokenizer across all Kotlin sources, targeted symbol `grep` audit, silent workspace security scan, and workspace `compile_applet` + `lint_applet`. Local `./gradlew` / Android SDK is not installed in this container; Android Gradle compilation runs on GitHub Actions CI after export and on-device testing has not run.
 * Any deviation from what was requested: None (`All option a` implemented strictly as approved).
 * Any known issue or follow-up needed: Export/push to GitHub Actions CI to confirm `:app:compileDebugKotlin` and `:app:compileMinifiedDebugKotlin` pass cleanly, then run the On-Device Verification Guide for VP9/Opus playback, overlay startup, GIF export + `"Edit Finished File"`, and joined GIF/MP3 exports.
+
+## Phase 164: MediaStyle Notification Player Restoration Across All Players (Option A)
+* Timestamp: 2026-12-17T05:33:00-08:00
+* One-line summary: Restored Media3's rich `MediaStyle` Notification Player (`1001`) across Main, Floating Video, Mini, Widget, and Background players (Option A) by stopping `PlaybackService.onStartCommand()` from overwriting `1001` with the plain fallback notification or killing idle/recovery self-intents.
+* Files touched:
+  - app/src/main/java/shura/media/service/PlaybackService.kt
+  - BLUEPRINT.md
+  - receipts/RECEIPTS_032.md
+* What was actually done:
+  - `PlaybackService.kt` (`L213–225`, `L1875–1949`): Changed `promoteSessionNotificationNow(forceForeground)` to return `Boolean` (`true` only when `mediaSession != null`, `player.mediaItemCount > 0`, and `onUpdateNotification` succeeds). Updated `onStartCommand()` `"ACTION_VIDEO_OVERLAY"`, `"ACTION_MINIPLAYER"`, and `"ACTION_OVERLAY"` to run `applyStagedPlaybackRequest()`, `showOverlay(...)`, and `promoteSessionNotificationNow(forceForeground = true)` directly, calling `ensureForegroundNotificationSlotForOverlayStart(abortAfterSatisfyingContract = true)` only if `promoteSessionNotificationNow` returns `false` (empty queue) or `canDrawOverlays` is false. Removed `ensureForegroundNotificationSlotForOverlayStart()` from `"ACTION_APPLY_STAGED"` and `"ACTION_HIDE_OVERLAY"`, and updated `else ->` so only `intent == null` (OS sticky restart while completely idle) performs teardown while Media3's internal `intent != null` bare self-intents run `applyStagedPlaybackRequest()` and pass straight through to `super.onStartCommand()`.
+* How it was verified: Static verification only — Python brace/paren/bracket delimiter tokenizer across all `.kt` files under `app/src/main/java` (`69` files scanned, `0` errors), targeted `grep` audit of `PlaybackService.kt`, silent workspace security scan (`0` exposed keystores/credentials), and workspace `compile_applet` + `lint_applet`. Local `./gradlew` / Android SDK is not installed in this container; Android Gradle compilation runs on GitHub Actions CI after export and on-device testing has not run.
+* Any deviation from what was requested: None (implemented Option A strictly as approved).
+* Any known issue or follow-up needed: Export/push to GitHub Actions CI for `assembleDebug`/`assembleMinifiedDebug`, then run the On-Device Verification Guide across Main Player, Floating Video Player, Mini Player, Background Play, and empty-queue Widget overlay launch.

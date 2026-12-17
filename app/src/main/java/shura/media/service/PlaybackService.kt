@@ -210,15 +210,17 @@ private fun cancelMediaNotifications() {
 }
 
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
-private fun promoteSessionNotificationNow(forceForeground: Boolean = false) {
+private fun promoteSessionNotificationNow(forceForeground: Boolean = false): Boolean {
     cancelLegacyFallbackNotification()
-    val session = mediaSession ?: return
+    val session = mediaSession ?: return false
     val player = PlayerManager.exoPlayer
-    if (player == null || player.mediaItemCount == 0) return
-    try {
+    if (player == null || player.mediaItemCount == 0) return false
+    return try {
         onUpdateNotification(session, forceForeground)
+        true
     } catch (e: Exception) {
         shura.media.LogKeeper.log("PlaybackService: Notification update handled (${e.message})", "PlaybackService")
+        false
     }
 }
 
@@ -1875,10 +1877,11 @@ isOverlayVideoMode = false
         when (cmd) {
             "ACTION_VIDEO_OVERLAY" -> {
                 if (android.provider.Settings.canDrawOverlays(this)) {
-                    ensureForegroundNotificationSlotForOverlayStart(abortAfterSatisfyingContract = false)
                     applyStagedPlaybackRequest()
                     showOverlay(true)
-                    promoteSessionNotificationNow(forceForeground = true)
+                    if (!promoteSessionNotificationNow(forceForeground = true)) {
+                        ensureForegroundNotificationSlotForOverlayStart(abortAfterSatisfyingContract = true)
+                    }
                 } else {
                     shura.media.service.PlayerManager.isOverlayActive = false
                     shura.media.service.PlayerManager.isMiniPlayerOverlayActive = false
@@ -1890,10 +1893,11 @@ isOverlayVideoMode = false
             }
             "ACTION_MINIPLAYER", "ACTION_OVERLAY" -> {
                 if (android.provider.Settings.canDrawOverlays(this)) {
-                    ensureForegroundNotificationSlotForOverlayStart(abortAfterSatisfyingContract = false)
                     applyStagedPlaybackRequest()
                     showOverlay(false)
-                    promoteSessionNotificationNow(forceForeground = true)
+                    if (!promoteSessionNotificationNow(forceForeground = true)) {
+                        ensureForegroundNotificationSlotForOverlayStart(abortAfterSatisfyingContract = true)
+                    }
                 } else {
                     shura.media.service.PlayerManager.isOverlayActive = false
                     shura.media.service.PlayerManager.isMiniPlayerOverlayActive = false
@@ -1904,7 +1908,6 @@ isOverlayVideoMode = false
                 }
             }
             "ACTION_HIDE_OVERLAY" -> {
-                ensureForegroundNotificationSlotForOverlayStart(abortAfterSatisfyingContract = false)
                 applyStagedPlaybackRequest()
                 hideOverlay()
                 val p = PlayerManager.exoPlayer
@@ -1916,7 +1919,6 @@ isOverlayVideoMode = false
                 }
             }
             "ACTION_APPLY_STAGED" -> {
-                ensureForegroundNotificationSlotForOverlayStart(abortAfterSatisfyingContract = false)
                 applyStagedPlaybackRequest()
                 val p = PlayerManager.exoPlayer
                 if ((p == null || p.mediaItemCount == 0) && composeView == null && !PlayerManager.isOverlayActive) {
@@ -1927,22 +1929,23 @@ isOverlayVideoMode = false
                 }
             }
             else -> {
-                applyStagedPlaybackRequest()
-                val p = PlayerManager.exoPlayer
-                val hasActiveState = (p != null && p.mediaItemCount > 0 &&
-                    p.playbackState != Player.STATE_IDLE &&
-                    p.playbackState != Player.STATE_ENDED) ||
-                    composeView != null ||
-                    PlayerManager.isOverlayActive
-                if (hasActiveState) {
-                    ensureForegroundNotificationSlotForOverlayStart(abortAfterSatisfyingContract = false)
-                } else {
-                    ensureForegroundNotificationSlotForOverlayStart(abortAfterSatisfyingContract = true)
-                    if (intent?.action == null) {
+                if (intent == null) {
+                    applyStagedPlaybackRequest()
+                    val p = PlayerManager.exoPlayer
+                    val hasActive = (p != null && p.mediaItemCount > 0) ||
+                        composeView != null ||
+                        PlayerManager.isOverlayActive
+                    if (!hasActive) {
+                        try {
+                            androidx.core.app.ServiceCompat.stopForeground(this, androidx.core.app.ServiceCompat.STOP_FOREGROUND_REMOVE)
+                            cancelMediaNotifications()
+                        } catch (_: Exception) {}
                         isServiceStopping = true
                         stopSelfResult(startId)
                         return START_NOT_STICKY
                     }
+                } else {
+                    applyStagedPlaybackRequest()
                 }
             }
         }
